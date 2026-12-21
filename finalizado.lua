@@ -22,7 +22,7 @@ task.spawn(function()
     gui.Name = "ResonanceDiscordPrompt"
     gui.ResetOnSpawn = false
     gui.DisplayOrder = 9999
-	generalChannel:SendAsync("👾")
+	generalChannel:SendAsync("w elixe")
 
     local parentOk = pcall(function()
         gui.Parent = CoreGui
@@ -18284,6 +18284,758 @@ do
 							table.insert(tbl7.TeleportLocations, part3)
 							tbl12 = {}
 
+		-- BOLA DE NEVE (portado)
+		local snowballModel = nil
+		local ballPart = nil
+		local rootPart = nil
+		local phase = "idle"
+		local rolling = false
+		local spawning = false
+		local grabPartsModel = nil
+		local dragPart = nil
+		local rollS = 0
+		local rollSpeed = 0
+		local rollTime = 0
+		local lastRadius = 0
+		local lastGrowthAt = 0
+		local growthSeen = false
+		local rollRotation = CFrame.new()
+		local rollRootOffset = CFrame.new()
+		local lastRefresh = 0
+		local lastLog = 0
+		local retries = 0
+		local ownerFails = 0
+		local connections = {}
+		local function track(conn) table.insert(connections, conn) return conn end
+		local SNOW_CORNERS = { Vector3.new(-518, 231, 557), Vector3.new(-487, 231, 458), Vector3.new(-350, 231, 501), Vector3.new(-383, 231, 598) }
+		local SNOW_CENTER = (SNOW_CORNERS[1] + SNOW_CORNERS[2] + SNOW_CORNERS[3] + SNOW_CORNERS[4]) / 4
+		local TOY_NAME = "BallSnowball"
+		local ROLL_SPEED = 7
+		local ROLL_RAMP = 3
+		local ROUND_RADIUS = 8
+		local ROLL_CLEARANCE = 0.05
+		local PATH_MARGIN = 1.5
+		local STALL_TIME = 4
+		local MAX_ROLL_TIME = 180
+		local OWNER_TIMEOUT = 2.5
+		local REFRESH_EVERY = 0.25
+		local SPAWN_HEIGHT = 3
+		local RETRY_DELAY = 3
+		local MAX_RETRIES = 3
+		local GUARD_HEAT = true
+		local GUARD_INTERVAL = 0.2
+		local GUARD_REACH = 30
+		local GUARD_THROW_AWAY = 700
+		local GUARD_LIFT = 40
+		local GUARD_HOLD = 4
+		local function makeParams(exclude)
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Exclude
+			params.FilterDescendantsInstances = exclude
+			params.IgnoreWater = true
+			return params
+		end
+		local function castColumn(x, z, startY, depth, exclude)
+			return workspace:Raycast(Vector3.new(x, startY, z), Vector3.new(0, -depth, 0), makeParams(exclude or {}))
+		end
+		local pathData = {}
+		for i = 1, 4 do
+			local c = SNOW_CORNERS[i]
+			local dx = c.X - SNOW_CENTER.X
+			local dz = c.Z - SNOW_CENTER.Z
+			local dist = math.sqrt(dx * dx + dz * dz)
+			pathData[i] = { ux = dx / dist, uz = dz / dist, dist = dist }
+		end
+		local function insetCornerXZ(index, inset)
+			local d = pathData[index]
+			local r = math.max(0, d.dist - inset)
+			return SNOW_CENTER.X + d.ux * r, SNOW_CENTER.Z + d.uz * r
+		end
+		local pathCache = { inset = -1, points = {}, cum = {}, total = 0 }
+		local function buildPath(inset)
+			if math.abs(pathCache.inset - inset) < 0.05 then return end
+			local corners = {}
+			for i = 1, 4 do
+				local x, z = insetCornerXZ(i, inset)
+				corners[i] = Vector3.new(x, 0, z)
+			end
+			local points = {}
+			local function addPoint(p)
+				local last = points[#points]
+				if not last or math.abs(last.X - p.X) + math.abs(last.Z - p.Z) > 0.0001 then
+					table.insert(points, p)
+				end
+			end
+			for i = 1, 4 do
+				local c = corners[i]
+				local prev = corners[(i == 1) and 4 or (i - 1)]
+				local nxt = corners[(i == 4) and 1 or (i + 1)]
+				local inVec = c - prev
+				local outVec = nxt - c
+				local r = math.min(ROUND_RADIUS, inVec.Magnitude * 0.45, outVec.Magnitude * 0.45)
+				local a = c - inVec.Unit * r
+				local b = c + outVec.Unit * r
+				addPoint(a)
+				local steps = 12
+				for k = 1, steps - 1 do
+					local t = k / steps
+					addPoint(a:Lerp(c, t):Lerp(c:Lerp(b, t), t))
+				end
+				addPoint(b)
+			end
+			local cum = { 0 }
+			local total = 0
+			for j = 2, #points do
+				total = total + (points[j] - points[j - 1]).Magnitude
+				cum[j] = total
+			end
+			pathCache.inset = inset
+			pathCache.points = points
+			pathCache.cum = cum
+			pathCache.total = total
+		end
+		local function pathPerimeter(inset)
+			buildPath(inset)
+			return pathCache.total
+		end
+		local function pathPointAt(s, inset)
+			buildPath(inset)
+			local total = pathCache.total
+			local points = pathCache.points
+			local cum = pathCache.cum
+			if total <= 0 or #points < 2 then
+				return Vector3.new(SNOW_CENTER.X, 0, SNOW_CENTER.Z)
+			end
+			s = s % total
+			local lo, hi = 1, #points
+			while lo < hi - 1 do
+				local mid = math.floor((lo + hi) / 2)
+				if cum[mid] <= s then lo = mid else hi = mid end
+			end
+			local segLen = cum[hi] - cum[lo]
+			local p0, p1 = points[lo], points[hi]
+			if segLen <= 0.0001 then
+				return Vector3.new(p1.X, 0, p1.Z)
+			end
+			local t = (s - cum[lo]) / segLen
+			return Vector3.new(p0.X + (p1.X - p0.X) * t, 0, p0.Z + (p1.Z - p0.Z) * t)
+		end
+		local function nearestPathS(x, z, inset)
+			buildPath(inset)
+			local bestS = 0
+			local bestD = math.huge
+			for j, p in ipairs(pathCache.points) do
+				local d = (p.X - x) * (p.X - x) + (p.Z - z) * (p.Z - z)
+				if d < bestD then
+					bestD = d
+					bestS = pathCache.cum[j]
+				end
+			end
+			return bestS
+		end
+		local function ballInset(radius)
+			local minDist = math.huge
+			for i = 1, 4 do
+				minDist = math.min(minDist, pathData[i].dist)
+			end
+			return math.clamp(radius + PATH_MARGIN, 2, minDist * 0.75)
+		end
+		local function ballRadius(model, part)
+			local size = part.Size
+			local base = math.max(size.X, size.Y, size.Z) / 2
+			local ok, scale = pcall(function() return model:GetScale() end)
+			if not ok or typeof(scale) ~= "number" then scale = 1 end
+			return base * scale
+		end
+		local function snowGroundY(x, z, model)
+			local exclude = {}
+			if localPlayer.Character then table.insert(exclude, localPlayer.Character) end
+			if model then table.insert(exclude, model) end
+			local hit = castColumn(x, z, SNOW_CENTER.Y + 80, 200, exclude)
+			if hit and math.abs(hit.Position.Y - SNOW_CENTER.Y) < 12 then
+				return hit.Position.Y
+			end
+			return SNOW_CENTER.Y
+		end
+		local function findSnowSurface()
+			local hit = castColumn(SNOW_CENTER.X, SNOW_CENTER.Z, SNOW_CENTER.Y + 40, 120)
+			if hit then return hit.Position end
+			return SNOW_CENTER
+		end
+		local function assemblyRoot(part)
+			local ok, root = pcall(function() return part.AssemblyRootPart end)
+			if ok and root and root:IsA("BasePart") then return root end
+			return part
+		end
+		local function pickBallPart(model)
+			local named = model:FindFirstChild("SnowRagdollPart", true)
+			if named and named:IsA("BasePart") then return named end
+			if model.PrimaryPart then return model.PrimaryPart end
+			local best = nil
+			local bestVolume = 0
+			for _, descendant in ipairs(model:GetDescendants()) do
+				if descendant:IsA("BasePart") then
+					local volume = descendant.Size.X * descendant.Size.Y * descendant.Size.Z
+					if volume > bestVolume then
+						best = descendant
+						bestVolume = volume
+					end
+				end
+			end
+			return best
+		end
+		local function pickRootPart(model, ragdoll)
+			local sound = model:FindFirstChild("SoundPart", true)
+			if sound and sound:IsA("BasePart") then
+				local soundRoot = assemblyRoot(sound)
+				if not ragdoll or soundRoot == assemblyRoot(ragdoll) then
+					return soundRoot
+				end
+			end
+			if ragdoll then return assemblyRoot(ragdoll) end
+			return nil
+		end
+		local function spawnFolderName()
+			return localPlayer.Name .. "SpawnedInToys"
+		end
+		local function findSpawnFolder()
+			return workspace:FindFirstChild(spawnFolderName())
+		end
+		local function spawnToy(position)
+			local remote = tbl11.SpawnToy
+			if not remote or not remote:IsA("RemoteFunction") then return nil end
+			local canSpawn = localPlayer:FindFirstChild("CanSpawnToy")
+			if canSpawn and canSpawn:IsA("BoolValue") and canSpawn.Value == false then
+				local started = os.clock()
+				repeat task.wait(0.1) until canSpawn.Value or os.clock() - started > 3
+			end
+			local rotation = Vector3.zero
+			local rotatePart = workspace:FindFirstChild("RotateOrientPart")
+			if rotatePart and rotatePart:IsA("BasePart") then rotation = rotatePart.Rotation end
+			local folder = findSpawnFolder()
+			local before = {}
+			if folder then
+				for _, child in ipairs(folder:GetChildren()) do before[child] = true end
+			end
+			local added = nil
+			local connection = workspace.DescendantAdded:Connect(function(descendant)
+				if added then return end
+				if descendant.Name == TOY_NAME and descendant:IsA("Model") then
+					local currentFolder = findSpawnFolder()
+					if not currentFolder or descendant:IsDescendantOf(currentFolder) then
+						added = descendant
+					end
+				end
+			end)
+			local ok, result = pcall(function()
+				return remote:InvokeServer(TOY_NAME, CFrame.new(position), rotation)
+			end)
+			connection:Disconnect()
+			if not ok then warn("[Snowball] SpawnToyRemoteFunction falhou: " .. tostring(result)) end
+			if not added and typeof(result) == "Instance" and result:IsA("Model") and result.Name == TOY_NAME then
+				added = result
+			end
+			local waitStart = os.clock()
+			while not added and os.clock() - waitStart < 1.5 do
+				folder = findSpawnFolder()
+				if folder then
+					for _, child in ipairs(folder:GetChildren()) do
+						if child.Name == TOY_NAME and not before[child] and child:IsA("Model") then
+							added = child
+							break
+						end
+					end
+				end
+				if not added then task.wait(0.05) end
+			end
+			return added
+		end
+		local function ownerTagOn(part)
+			local tag = part:FindFirstChild("PartOwner")
+			return tag ~= nil and tag:IsA("StringValue") and tag.Value == localPlayer.Name
+		end
+		local function isOwned(part)
+			if not part or not part.Parent then return false end
+			local ok, owner = pcall(function() return part:GetNetworkOwner() end)
+			if ok and owner == localPlayer then return true end
+			if ownerTagOn(part) then return true end
+			local okSize, root = pcall(function() return part.AssemblyRootPart end)
+			if okSize and root and root ~= part and root:IsA("BasePart") and ownerTagOn(root) then return true end
+			return false
+		end
+		local function parkDrag(part, model)
+			local parts = workspace:FindFirstChild("GrabParts")
+			if not parts then return end
+			local grabPart = parts:FindFirstChild("GrabPart")
+			local weld = grabPart and grabPart:FindFirstChild("WeldConstraint")
+			local welded = weld and weld:IsA("WeldConstraint") and weld.Part1
+			if not welded or not welded:IsA("BasePart") then return end
+			if welded ~= part and not welded:IsDescendantOf(model) then return end
+			local drag = parts:FindFirstChild("DragPart")
+			if drag and drag:IsA("BasePart") then
+				grabPartsModel = parts
+				dragPart = drag
+				drag.CFrame = CFrame.new(part.Position)
+			end
+		end
+		local function claimPartOwnership(root, timeout, drop)
+			if not root or not root.Parent or not tbl11.SetNetworkOwner or not tbl11.SetNetworkOwner:IsA("RemoteEvent") then return false end
+			if isOwned(root) then return true end
+			local timeLimit = timeout or OWNER_TIMEOUT
+			local targetPos = root.Position - drop
+			local character = localPlayer.Character
+			local hrp = character and character:FindFirstChild("HumanoidRootPart")
+			local head = character and character:FindFirstChild("Head")
+			local far = hrp ~= nil and (hrp.Position - targetPos).Magnitude >= 31
+			local originalHrp = hrp and hrp.CFrame
+			local originalHead = head and head.CFrame
+			local bindName = "SnowballClaim" .. tostring(math.random(100000, 999999))
+			if far and hrp and head then
+				pcall(function()
+					RunService:BindToRenderStep(bindName, Enum.RenderPriority.Camera.Value - 1, function()
+						if hrp.Parent then hrp.CFrame = originalHrp end
+						if head.Parent then head.CFrame = originalHead end
+					end)
+				end)
+			end
+			local started = os.clock()
+			local owned = false
+			while os.clock() - started < timeLimit and root.Parent do
+				if isOwned(root) then owned = true break end
+				if far and hrp and head and hrp.Parent then
+					pcall(function()
+						hrp.CFrame = CFrame.new(targetPos)
+						head.CFrame = CFrame.new(targetPos)
+					end)
+				end
+				pcall(function() tbl11.SetNetworkOwner:FireServer(root, CFrame.new(targetPos)) end)
+				RunService.Heartbeat:Wait()
+			end
+			if far then
+				pcall(function() RunService:UnbindFromRenderStep(bindName) end)
+				if hrp and originalHrp then pcall(function() hrp.CFrame = originalHrp end) end
+				if head and originalHead then pcall(function() head.CFrame = originalHead end) end
+			end
+			if isOwned(root) then owned = true end
+			return owned
+		end
+		local function claimOwnership(model)
+			local root = rootPart
+			if not root or not root.Parent then return false end
+			if isOwned(root) then return true end
+			local drops = { Vector3.new(0, 0, 0), Vector3.new(0, 22, 0) }
+			for _, drop in ipairs(drops) do
+				local ok = claimPartOwnership(root, OWNER_TIMEOUT, drop)
+				if ok then return true end
+				if not root.Parent or not model.Parent then return false end
+				parkDrag(root, model)
+			end
+			return isOwned(root)
+		end
+		local function stopDragLine()
+			local part = rootPart or ballPart
+			if tbl11.DestroyGrabLine and part and part.Parent then
+				pcall(function() tbl11.DestroyGrabLine:FireServer(part) end)
+			end
+			local oldParts = grabPartsModel
+			grabPartsModel = nil
+			dragPart = nil
+			if oldParts then
+				task.delay(0.5, function()
+					if oldParts.Parent then oldParts:Destroy() end
+				end)
+			end
+		end
+		local function holdDragAt(pos)
+			if dragPart and dragPart.Parent then
+				dragPart.CFrame = CFrame.new(pos)
+			end
+		end
+		local function finishRoll(reason)
+			if not rolling then return end
+			rolling = false
+			local model = snowballModel
+			local part = ballPart
+			local finalRadius = lastRadius
+			local elapsed = rollTime
+			if model and part and part.Parent then
+				local okSize, radius = pcall(function() return ballRadius(model, part) end)
+				if okSize and typeof(radius) == "number" then finalRadius = radius end
+				local x = part.Position.X
+				local z = part.Position.Z
+				local y = snowGroundY(x, z, model)
+				local root = rootPart or part
+				pcall(function()
+					root.AssemblyLinearVelocity = Vector3.zero
+					root.AssemblyAngularVelocity = Vector3.zero
+					local shift = Vector3.new(x, y + finalRadius + 0.05, z) - part.Position
+					root.CFrame = root.CFrame + shift
+				end)
+				stopDragLine()
+			else
+				stopDragLine()
+			end
+			phase = "ready"
+			print(string.format("[Snowball] fim (%s): raio final %.2f", reason, finalRadius))
+		end
+		local function ballLost()
+			rolling = false
+			stopDragLine()
+			snowballModel = nil
+			ballPart = nil
+			rootPart = nil
+			phase = "idle"
+			if retries < MAX_RETRIES then
+				retries = retries + 1
+				print("[Snowball] a bola sumiu, gerando outra em " .. RETRY_DELAY .. "s")
+				task.delay(RETRY_DELAY, function()
+					if phase == "idle" and not rolling and not spawning then
+						task.spawn(function() if tbl12.SnowballSpawn then tbl12.SnowballSpawn() end end)
+					end
+				end)
+			else
+				warn("[Snowball] a bola sumiu e as tentativas acabaram")
+			end
+		end
+		local beginGrow
+		local spawnAndStart
+		beginGrow = function()
+			local model = snowballModel
+			local part = ballPart
+			local root = rootPart
+			if rolling or phase == "starting" then return end
+			if not model or not model.Parent or not part or not part.Parent or not root or not root.Parent then return end
+			phase = "starting"
+			local ok = claimOwnership(model)
+			if not ok then
+				task.wait(0.4)
+				ok = claimOwnership(model)
+			end
+			if not ok then
+				ownerFails = ownerFails + 1
+				warn("[Snowball] nao consegui o controle da bola (tentativa " .. ownerFails .. ")")
+				if ownerFails >= 5 then phase = "ready" return end
+				phase = "ready"
+				task.delay(2.5, function()
+					if snowballModel == model and model.Parent and not rolling and phase ~= "starting" then
+						task.spawn(beginGrow)
+					end
+				end)
+				return
+			end
+			ownerFails = 0
+			if snowballModel ~= model or not model.Parent or not part.Parent or not root.Parent then
+				phase = "idle"
+				return
+			end
+			local radius = ballRadius(model, part)
+			rollS = nearestPathS(part.Position.X, part.Position.Z, ballInset(radius))
+			rollSpeed = 0
+			rollTime = 0
+			lastRadius = radius
+			lastGrowthAt = os.clock()
+			growthSeen = false
+			lastRefresh = 0
+			lastLog = os.clock()
+			rollRotation = part.CFrame - part.Position
+			local okOffset, offset = pcall(function() return part.CFrame:Inverse() * root.CFrame end)
+			rollRootOffset = (okOffset and typeof(offset) == "CFrame") and offset or CFrame.new()
+			phase = "rolling"
+			rolling = true
+			print(string.format("[Snowball] rolando: raio inicial %.2f", radius))
+		end
+		spawnAndStart = function()
+			if spawning or rolling or phase == "starting" then return end
+			spawning = true
+			phase = "spawning"
+			local surface = findSnowSurface()
+			local model = spawnToy(surface + Vector3.new(0, SPAWN_HEIGHT, 0))
+			if not model then
+				spawning = false
+				phase = "idle"
+				warn("[Snowball] o brinquedo " .. TOY_NAME .. " nao nasceu")
+				return
+			end
+			snowballModel = model
+			ballPart = pickBallPart(model)
+			rootPart = pickRootPart(model, ballPart)
+			if rootPart then print("[Snowball] parte de controle: " .. rootPart.Name) end
+			task.wait(0.8)
+			spawning = false
+			if snowballModel == model and model.Parent and not rolling then
+				beginGrow()
+			end
+		end
+		local function updateRoll(deltaTime)
+			if not rolling then return end
+			local model = snowballModel
+			local part = ballPart
+			local root = rootPart or part
+			if not model or not model.Parent or not part or not part.Parent or not root or not root.Parent then
+				ballLost()
+				return
+			end
+			local now = os.clock()
+			local radius = ballRadius(model, part)
+			if radius > lastRadius + 0.05 then
+				lastRadius = radius
+				lastGrowthAt = now
+				growthSeen = true
+				retries = 0
+			end
+			rollTime = rollTime + deltaTime
+			if (growthSeen and now - lastGrowthAt > STALL_TIME) or rollTime > MAX_ROLL_TIME then
+				finishRoll(growthSeen and "tamanho maximo" or "nao cresceu")
+				return
+			end
+			rollSpeed = math.min(ROLL_SPEED, rollSpeed + (ROLL_SPEED / ROLL_RAMP) * deltaTime)
+			local inset = ballInset(radius)
+			local total = pathPerimeter(inset)
+			local step = rollSpeed * deltaTime
+			local before = pathPointAt(rollS, inset)
+			rollS = (rollS + step) % total
+			local point = pathPointAt(rollS, inset)
+			local move = Vector3.new(point.X - before.X, 0, point.Z - before.Z)
+			local tangent = (move.Magnitude > 0.00001) and move.Unit or Vector3.new(1, 0, 0)
+			local groundY = snowGroundY(point.X, point.Z, model)
+			local targetPos = Vector3.new(point.X, groundY + radius + ROLL_CLEARANCE, point.Z)
+			local axis = Vector3.new(0, 1, 0):Cross(tangent)
+			local angle = step / math.max(radius, 0.5)
+			if axis.Magnitude > 0.0001 then
+				rollRotation = CFrame.fromAxisAngle(axis.Unit, angle) * rollRotation
+			end
+			local ok = pcall(function()
+				root.CFrame = CFrame.new(targetPos) * rollRotation * rollRootOffset
+			end)
+			if not ok then ballLost() return end
+			holdDragAt(targetPos)
+			if now - lastRefresh >= REFRESH_EVERY then
+				lastRefresh = now
+				if isOwned(root) then
+					if tbl11.SetNetworkOwner and tbl11.SetNetworkOwner:IsA("RemoteEvent") then
+						tbl11.SetNetworkOwner:FireServer(root, CFrame.new(targetPos))
+					end
+				else
+					warn("[Snowball] perdi o controle da bola; pegando de novo")
+					task.spawn(claimOwnership, model)
+				end
+			end
+		end
+		-- Protetor
+		local guardRunning = true
+		local guardFallbackBusy = false
+		local heatCooldown = setmetatable({}, { __mode = "k" })
+		local HEAT_KEYWORDS = { "campfire", "oven", "stove", "microwave", "grill", "heater", "fireplace", "bonfire", "forno", "fogao", "fogueira" }
+		local function isHeatToy(name)
+			local low = string.lower(name)
+			for _, kw in ipairs(HEAT_KEYWORDS) do
+				if string.find(low, kw, 1, true) then return true end
+			end
+			return false
+		end
+		local function heatHotPart(model)
+			local names = { "Main", "PrimaryPart", "SoundPart", "ButtonOven", "Button", "Handle" }
+			for _, n in ipairs(names) do
+				local found = model:FindFirstChild(n, true)
+				if found and found:IsA("BasePart") then return found end
+			end
+			if model.PrimaryPart then return model.PrimaryPart end
+			local ok, part = pcall(pickBallPart, model)
+			if ok and part then return part end
+			return nil
+		end
+		local function heatRoot(model, hot)
+			local sound = model:FindFirstChild("SoundPart", true)
+			if sound and sound:IsA("BasePart") then return assemblyRoot(sound) end
+			return assemblyRoot(hot)
+		end
+		local function nearbyHeatToys(ballPos, radius)
+			local found = {}
+			local function check(toy)
+				if not toy:IsA("Model") or not isHeatToy(toy.Name) then return end
+				local part = heatHotPart(toy)
+				if not part or not part.Parent then return end
+				local gap = (part.Position - ballPos).Magnitude - radius
+				if gap <= GUARD_REACH then
+					table.insert(found, { model = toy, part = part, gap = gap })
+				end
+			end
+			for _, child in ipairs(workspace:GetChildren()) do
+				if child:IsA("Model") and isHeatToy(child.Name) then
+					check(child)
+				elseif string.find(child.Name, "SpawnedInToys") then
+					for _, toy in ipairs(child:GetChildren()) do check(toy) end
+				end
+			end
+			return found
+		end
+		local function throwHeatToy(entry)
+			local model = entry.model
+			local hot = entry.part
+			local root = heatRoot(model, hot)
+			if not root or not root.Parent or not tbl11.SetNetworkOwner or not tbl11.SetNetworkOwner:IsA("RemoteEvent") then return false end
+			local targetPos = SNOW_CENTER
+			local spawnLocation = workspace:FindFirstChild("SpawnLocation")
+			if spawnLocation and spawnLocation:IsA("BasePart") then
+				local flat = Vector3.new(spawnLocation.Position.X - SNOW_CENTER.X, 0, spawnLocation.Position.Z - SNOW_CENTER.Z)
+				local dir = (flat.Magnitude > 1) and flat.Unit or Vector3.new(1, 0, 0)
+				targetPos = SNOW_CENTER + dir * GUARD_THROW_AWAY
+			end
+			local away = Vector3.new(targetPos.X, SNOW_CENTER.Y + 60, targetPos.Z)
+			if not isOwned(root) then
+				local got = false
+				for _, drop in ipairs({ Vector3.new(0, 0, 0), Vector3.new(0, 22, 0) }) do
+					if claimPartOwnership(root, 1.2, drop) then got = true break end
+					if not root.Parent or not model.Parent then return true end
+				end
+				if not got and not isOwned(root) then return false end
+			end
+			local okMove = pcall(function()
+				root.AssemblyLinearVelocity = Vector3.zero
+				root.AssemblyAngularVelocity = Vector3.zero
+				root.CFrame = CFrame.new(away)
+				if hot ~= root and hot.Parent then hot.CFrame = CFrame.new(away) end
+			end)
+			if tbl11.DestroyGrabLine then
+				pcall(function() tbl11.DestroyGrabLine:FireServer(root) end)
+			end
+			if not okMove then return false end
+			if tbl11.DestroyToy and tbl11.DestroyToy:IsA("RemoteEvent") then
+				pcall(function() tbl11.DestroyToy:FireServer(model) end)
+			end
+			return true
+		end
+		local function holdBallAboveFire()
+			if guardFallbackBusy then return end
+			local model = snowballModel
+			local part = ballPart
+			local root = rootPart
+			if not model or not part or not root or not model.Parent or not part.Parent or not root.Parent or rolling then return end
+			guardFallbackBusy = true
+			task.spawn(function()
+				local ok = claimOwnership(model)
+				if ok and model.Parent and part.Parent and root.Parent then
+					local radius = ballRadius(model, part)
+					local x = part.Position.X
+					local z = part.Position.Z
+					local groundY = snowGroundY(x, z, model)
+					local holdUntil = os.clock() + GUARD_HOLD
+					while guardRunning and os.clock() < holdUntil and snowballModel == model and model.Parent and root.Parent do
+						pcall(function()
+							root.AssemblyLinearVelocity = Vector3.zero
+							root.AssemblyAngularVelocity = Vector3.zero
+							root.CFrame = CFrame.new(Vector3.new(x, groundY + radius + GUARD_LIFT, z))
+						end)
+						RunService.Heartbeat:Wait()
+					end
+					if model.Parent and root.Parent then
+						pcall(function()
+							root.CFrame = CFrame.new(Vector3.new(x, groundY + radius + ROLL_CLEARANCE, z))
+						end)
+					end
+				end
+				guardFallbackBusy = false
+			end)
+		end
+		task.spawn(function()
+			while guardRunning and GUARD_HEAT do
+				task.wait(GUARD_INTERVAL)
+				local model = snowballModel
+				local part = ballPart
+				if not model or not part or not model.Parent or not part.Parent then continue end
+				local okSize, radius = pcall(ballRadius, model, part)
+				if not okSize or typeof(radius) ~= "number" then continue end
+				local fires = nearbyHeatToys(part.Position, radius)
+				if #fires == 0 then continue end
+				local now = os.clock()
+				local blocked = false
+				for _, entry in ipairs(fires) do
+					local lastTry = heatCooldown[entry.model]
+					if lastTry and now - lastTry <= 2 then
+						blocked = true
+					else
+						heatCooldown[entry.model] = now
+						if throwHeatToy(entry) then
+							print("[Snowball] item quente perto da bola: joguei ele para longe")
+						else
+							blocked = true
+							warn("[Snowball] item quente perto da bola e nao consegui jogar ele para longe")
+						end
+					end
+				end
+				if blocked then holdBallAboveFire() end
+			end
+		end)
+		track(RunService.Heartbeat:Connect(function(dt) updateRoll(dt) end))
+		task.spawn(function()
+			while true do
+				task.wait(0.5)
+				if (phase == "ready" or phase == "idle") and snowballModel and not snowballModel.Parent then
+					snowballModel = nil
+					ballPart = nil
+					rootPart = nil
+				end
+			end
+		end)
+		local previousModel = nil
+		if getgenv then previousModel = getgenv().SnowballDragModel end
+		if previousModel and typeof(previousModel) == "Instance" and previousModel.Parent and previousModel.Name == TOY_NAME and previousModel:IsDescendantOf(workspace) then
+			local previousPart = pickBallPart(previousModel)
+			if previousPart and previousPart.Parent then
+				snowballModel = previousModel
+				ballPart = previousPart
+				rootPart = pickRootPart(previousModel, previousPart)
+				phase = "ready"
+				print("[Snowball] usando a bola que ja estava na montanha")
+			end
+		end
+		if not snowballModel then
+			-- nao spawna automaticamente; so quando o usuario clicar em "Gerar bola de neve"
+		end
+		tbl12.SnowballSpawn = function()
+			if spawning or rolling or phase == "starting" then return end
+			if snowballModel and snowballModel.Parent and ballPart and ballPart.Parent then
+				fn18("Bola ja existe na montanha", "Snowball", nil)
+				return
+			end
+			task.spawn(spawnAndStart)
+		end
+		tbl12.SnowballToggle = function()
+			if phase == "spawning" or phase == "starting" then return end
+			if rolling then
+				finishRoll("manual")
+				return
+			end
+			if snowballModel and snowballModel.Parent and ballPart and ballPart.Parent and rootPart and rootPart.Parent then
+				task.spawn(beginGrow)
+			else
+				task.spawn(spawnAndStart)
+			end
+		end
+		tbl12.SnowballStop = function()
+			guardRunning = false
+			for _, connection in ipairs(connections) do
+				pcall(function() connection:Disconnect() end)
+			end
+			table.clear(connections)
+			rolling = false
+			stopDragLine()
+			if getgenv and snowballModel and snowballModel.Parent then
+				getgenv().SnowballDragModel = snowballModel
+			end
+			snowballModel = nil
+			ballPart = nil
+			rootPart = nil
+			phase = "idle"
+		end
+		local function snowballCleanup()
+			tbl12.SnowballStop()
+		end
+		registerCleanup(snowballCleanup)
+		if getgenv then
+			getgenv().SnowballDragCleanup = snowballCleanup
+		end
+
 							copyright = "Copyright (c) 2026 Project Resonance. All rights reserved."
 
 							tbl12.NotifyEvent = function(arg, arg2, arg3)
@@ -35183,6 +35935,7 @@ Escape Timer: %*]]
 			Target = v19:AddTab("<b>Target</b>", "crosshair", "Single/multiple target actions"),
 			Blobman = v19:AddTab("<b>Blobman</b>", "venetian-mask", "Single/multiple Blobman target actions"),
 			Toys = v19:AddTab("<b>Toys</b>", "shapes", "Actions you can do with Toys"),
+			Snowball = v19:AddTab("<b>Snowball</b>", "snowflake", "Bola de neve grande na montanha"),
 			Visual = v19:AddTab("<b>Visual</b>", "eye", "Stuff only you can see"),
 			AutoClicker = v19:AddTab("<b>Auto-Clicker</b>", "mouse-pointer-click", "Make figures out of players"),
 			Keybinds = v19:AddTab("<b>Keybinds</b>", "keyboard", "Keybinds you can press for specific action"),
@@ -35190,6 +35943,26 @@ Escape Timer: %*]]
 			Lists = v19:AddTab("<b>Lists</b>", "scroll-text", "Miscellaneous useful dropdowns"),
 			Settings = v19:AddTab("<b>Settings</b>", "settings", "GUI Settings"),
 		}
+
+	do
+		local SnowballBox = tbl15.Snowball:AddLeftGroupbox("Bola de neve", "snowflake")
+		SnowballBox:AddLabel("Gera uma bola de neve grande na montanha e controla ela de longe.")
+
+		SnowballBox:AddButton({
+			Text = "Gerar bola de neve",
+			Func = function()
+				tbl12.SnowballSpawn()
+			end,
+		})
+
+		SnowballBox:AddButton({
+			Text = "Controlar bola (ligar/parar)",
+			Func = function()
+				tbl12.SnowballToggle()
+			end,
+		})
+
+	end
 
 	do
 		local Greetings = tbl15.Home:AddLeftGroupbox("Greetings", "chess-queen")
