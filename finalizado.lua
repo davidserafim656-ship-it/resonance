@@ -1,106 +1,10 @@
--- Resonance by MikuFTAP | Discord invite prompt
+-- Nexxyre Lite | mensagem no chat ao executar
 task.spawn(function()
-    local Players = game:GetService("Players")
-    local CoreGui = game:GetService("CoreGui")
     local TextChatService = game:GetService("TextChatService")
-    local player = Players.LocalPlayer
-    local invite = "https://discord.gg/JDJeVw6hwN"
-    local chatMessage = "Resonance by MikuFTAP"
-	local TextChatService = game:GetService("TextChatService")
-	local generalChannel = TextChatService.TextChannels.RBXGeneral
-
-    -- Copy the invite automatically when the executor supports clipboard access.
-
-    local clipboardCopied = false
-    if typeof(setclipboard) == "function" then
-        clipboardCopied = pcall(setclipboard, invite)
-    elseif syn and typeof(syn.set_clipboard) == "function" then
-        clipboardCopied = pcall(syn.set_clipboard, invite)
-    end
-
-    local gui = Instance.new("ScreenGui")
-    gui.Name = "ResonanceDiscordPrompt"
-    gui.ResetOnSpawn = false
-    gui.DisplayOrder = 9999
-	generalChannel:SendAsync("w elixe")
-
-    local parentOk = pcall(function()
-        gui.Parent = CoreGui
+    local generalChannel = TextChatService.TextChannels.RBXGeneral
+    pcall(function()
+        generalChannel:SendAsync("executed, credits to elixe")
     end)
-    if not parentOk or not gui.Parent then
-        gui.Parent = player:WaitForChild("PlayerGui")
-    end
-
-    local frame = Instance.new("Frame")
-    frame.Name = "Panel"
-    frame.Size = UDim2.fromOffset(340, 202)
-    frame.Position = UDim2.new(0.5, -170, 0.16, 0)
-    frame.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
-    frame.BorderSizePixel = 0
-    frame.Parent = gui
-
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 10)
-    corner.Parent = frame
-
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(125, 85, 255)
-    stroke.Transparency = 0.2
-    stroke.Thickness = 1
-    stroke.Parent = frame
-
-    local function makeLabel(text, size, position, font, color)
-        local label = Instance.new("TextLabel")
-        label.BackgroundTransparency = 1
-        label.Size = size
-        label.Position = position
-        label.Font = font or Enum.Font.Gotham
-        label.Text = text
-        label.TextColor3 = color or Color3.fromRGB(240, 240, 245)
-        label.TextSize = 13
-        label.TextWrapped = true
-        label.Parent = frame
-        return label
-    end
-
-    makeLabel("RESONANCE  /  MIKUFTAP", UDim2.new(1, -28, 0, 25), UDim2.fromOffset(14, 10), Enum.Font.GothamBold, Color3.fromRGB(190, 165, 255))
-    makeLabel(
-        clipboardCopied and "Invitation copied! Join the community's Discord." or "Join the community Discord via the invitation below.",
-        UDim2.new(1, -28, 0, 34), UDim2.fromOffset(14, 37)
-    )
-    makeLabel(invite, UDim2.new(1, -28, 0, 20), UDim2.fromOffset(14, 72), Enum.Font.Code, Color3.fromRGB(190, 190, 200))
-
-    local function makeButton(text, position, callback)
-        local button = Instance.new("TextButton")
-        button.Size = UDim2.fromOffset(148, 32)
-        button.Position = position
-        button.BackgroundColor3 = Color3.fromRGB(45, 35, 70)
-        button.BorderSizePixel = 0
-        button.Font = Enum.Font.GothamSemibold
-        button.Text = text
-        button.TextColor3 = Color3.fromRGB(255, 255, 255)
-        button.TextSize = 12
-        button.Parent = frame
-        local buttonCorner = Instance.new("UICorner")
-        buttonCorner.CornerRadius = UDim.new(0, 6)
-        buttonCorner.Parent = button
-        button.Activated:Connect(callback)
-        return button
-    end
-
-    makeButton("Copy invite", UDim2.fromOffset(14, 108), function()
-        local ok = false
-        if typeof(setclipboard) == "function" then
-            ok = pcall(setclipboard, invite)
-        elseif syn and typeof(syn.set_clipboard) == "function" then
-            ok = pcall(syn.set_clipboard, invite)
-        end
-        makeLabel(ok and "Invitation copied to the clipboard." or "Copy the invitation above by hand", UDim2.new(1, -28, 0, 16), UDim2.fromOffset(14, 146))
-    end)
-
-    makeButton("Close", UDim2.new(0.5, -74, 1, -34), function()
-        gui:Destroy()
-    end).Position = UDim2.new(0.5, -74, 1, -34)
 end)
 
 --soucer by snow
@@ -370,7 +274,7 @@ local Library = {
     Scheme = {
         BackgroundColor = Color3.fromRGB(15, 15, 15),
         MainColor = Color3.fromRGB(25, 25, 25),
-        AccentColor = Color3.fromRGB(125, 85, 255),
+        AccentColor = Color3.fromRGB(255, 36, 0),
         OutlineColor = Color3.fromRGB(40, 40, 40),
         FontColor = Color3.new(1, 1, 1),
         Font = Font.fromEnum(Enum.Font.Code),
@@ -503,7 +407,7 @@ local Templates = {
 
         CompactWidthActivation = 128,
 
-        BackgroundImage = "",
+        BackgroundImage = "rbxassetid://111644046471791",
 
         Animations = {
             ToggleWindow = false,
@@ -11003,7 +10907,7 @@ function Library:CreateWindow(WindowInfo)
             Active = false,
             Position = UDim2.fromScale(0, 0),
             Size = UDim2.fromScale(1, 1),
-            ScaleType = Enum.ScaleType.Stretch,
+            ScaleType = Enum.ScaleType.Crop,
             ZIndex = Overlay.ZIndex + 1,
             BackgroundTransparency = 1,
             ImageTransparency = 0.75,
@@ -14105,32 +14009,47 @@ function Library:CreateWindow(WindowInfo)
     end
 
     if Library.IsMobile then
-        local ToggleButton = Library:AddDraggableButton("Toggle", function()
+        local ToggleButton = Library:AddDraggableButton("", function()
             Library:Toggle()
         end, true, true)
 
-        local LockButton = Library:AddDraggableButton("Lock", function(self)
-            Library.CantDragForced = not Library.CantDragForced
-            self:SetText(Library.CantDragForced and "Unlock" or "Lock")
-        end, true, true)
+        local ToggleButtonFrame = ToggleButton.Button
+        local ToggleButtonCorner = ToggleButtonFrame:FindFirstChildOfClass("UICorner")
+        for index, corner in Library.Corners do
+            if corner == ToggleButtonCorner then
+                table.remove(Library.Corners, index)
+                break
+            end
+        end
+        if ToggleButtonCorner then
+            ToggleButtonCorner.CornerRadius = UDim.new(1, 0)
+        end
+        ToggleButtonFrame.Text = ""
+        ToggleButtonFrame.Size = UDim2.fromOffset(48, 48)
+        ToggleButtonFrame.AutoButtonColor = false
+        ToggleButtonFrame.ClipsDescendants = true
+        local _ToggleButtonIcon = New("ImageLabel", {
+            Name = "Icon",
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            BackgroundTransparency = 1,
+            Position = UDim2.fromScale(0.5, 0.5),
+            Size = UDim2.fromScale(1, 1),
+            Image = "rbxassetid://110037449482179",
+            ScaleType = Enum.ScaleType.Crop,
+            ZIndex = 2,
+            Parent = ToggleButtonFrame,
+        })
 
         if WindowInfo.MobileButtonsSide == "Right" then
-            ToggleButton.Button.AnchorPoint = Vector2.new(1, 0)
-            ToggleButton.Button.Position = UDim2.new(1, -6, 0, 6)
-
-            LockButton.Button.AnchorPoint = Vector2.new(1, 0)
-            LockButton.Button.Position = UDim2.new(1, -(ToggleButton.Button.Size.X.Offset + 12), 0, 6)
+            ToggleButtonFrame.AnchorPoint = Vector2.new(1, 0)
+            ToggleButtonFrame.Position = UDim2.new(1, -6, 0, 6)
         else
-            ToggleButton.Button.AnchorPoint = Vector2.new(0, 0)
-            ToggleButton.Button.Position = UDim2.fromOffset(6, 6)
-
-            LockButton.Button.AnchorPoint = Vector2.new(0, 0)
-            LockButton.Button.Position = UDim2.fromOffset(ToggleButton.Button.Size.X.Offset + 12, 6)
+            ToggleButtonFrame.AnchorPoint = Vector2.new(0, 0)
+            ToggleButtonFrame.Position = UDim2.fromOffset(6, 6)
         end
 
         if WindowInfo.ShowMobileButtons == false then
-            ToggleButton.Button.Visible = false
-            LockButton.Button.Visible = false
+            ToggleButtonFrame.Visible = false
         end
     end
 
@@ -15036,7 +14955,7 @@ local ThemeManager = {
     BuiltInThemes = {
         ["Default"] = {
             1,
-            { FontColor = "ffffff", MainColor = "191919", AccentColor = "7d55ff", BackgroundColor = "0f0f0f", OutlineColor = "282828", BackgroundImage = "" },
+            { FontColor = "ffffff", MainColor = "191919", AccentColor = "ff2400", BackgroundColor = "0f0f0f", OutlineColor = "282828", BackgroundImage = "" },
         },
         ["BBot"] = {
             2,
@@ -15786,7 +15705,7 @@ function ThemeManager:CreateThemeManager(Themesbox: any)
     Themesbox:AddInput("BackgroundImage", { 
         Text = "Background Image",
 
-        Default = "",
+        Default = "rbxassetid://111644046471791",
         Finished = true,
         ClearTextOnFocus = false,
         ClearTextOnBlur = false
@@ -16097,6 +16016,10 @@ function ThemeManager:CreateThemeManager(Themesbox: any)
     BackgroundImage:OnChanged(function(Value) ThemeManager.Library:SetBackgroundImage(Value) end)
 
     ThemeManager:LoadDefault()
+    if not BackgroundImage.Value or BackgroundImage.Value == "" then
+        BackgroundImage:SetValue("rbxassetid://111644046471791")
+        ThemeManager.Library:SetBackgroundImage("rbxassetid://111644046471791")
+    end
     ThemeManager:UpdateContrastWarning()
     ThemeManager.AppliedToTab = true
     RefreshDefaultThemeLabel()
@@ -17187,44 +17110,7 @@ return SaveManager
 sources.Icons = [====[
 local Lucide = {}
 
-local IS_GETCUSTOMASSET_BROKEN = false
-
-if writefile and isfolder and makefolder and getcustomasset then
-	if not isfolder("lucide-icons") then
-		makefolder("lucide-icons")
-	end
-
-	if not isfile("lucide-icons/version.txt") then
-		writefile("lucide-icons/version.txt", "2026-09-01T03:49:17.713242330+00:00")
-	end
-
-	local ShouldUpdate = readfile("lucide-icons/version.txt") ~= "2026-09-01T03:49:17.713242330+00:00"
-
-	if ShouldUpdate then
-		writefile("lucide-icons/version.txt", "2026-09-01T03:49:17.713242330+00:00")
-	end
-
-	for spritesheet = 1, 2 do
-		if isfile(`lucide-icons/{spritesheet}.png`) and not ShouldUpdate then
-			continue
-		end
-
-		writefile(
-			`lucide-icons/{spritesheet}.png`,
-			game:HttpGet(
-				`https://raw.githubusercontent.com/mstudio45/lucide-roblox-direct/1c37dd176d79ab42388597aa9dc9e3a1b0dd7416/spritesheets/{spritesheet}.png`
-			)
-		)
-	end
-
-	local Success, _Error = pcall(function()
-		return getcustomasset("lucide-icons/1.png")
-	end)
-
-	IS_GETCUSTOMASSET_BROKEN = not Success
-end
-
-local icons = {{"align-vertical-distribute-center","chevron-down","list-restart","table-cells-split","gavel","dna-off","refresh-ccw-dot","venus","bean","circle-question-mark","folder-code","bolt","heater","feather","align-horizontal-distribute-center","grip-vertical","pill-bottle","person-standing","badge-swiss-franc","between-horizontal-end","file-braces-corner","rotate-cw","house-plus","bus-front","shield-ellipsis","between-vertical-end","globe-lock","tags","concierge-bell","bookmark-minus","file-down","picture-in-picture","messages-square","scissors","file-check-corner","phone-call","anchor","hand-helping","text-wrap","birdhouse","wifi-off","cloud-alert","message-square","cloud-download","folder-plus","cctv-off","mirror-round","user-round","pointer","between-horizontal-start","chevrons-up-down","brush","message-circle-more","parentheses","book-up-2","flame","chevrons-up","square-dashed","square-mouse-pointer","superscript","signal","wifi-cog","hexagon","navigation-2-off","eye-off","arrows-up-from-line","file-code-corner","square-centerline-dashed-horizontal","panels-right-bottom","scaling","hash","arrow-left-from-line","ship","ticket-percent","calendar-clock","x","non-binary","voicemail","presentation","tree-palm","badge","captions-off","align-vertical-justify-center","download","mouse-right","lens-convex","focus","diamond-percent","arrow-big-up","volume-x","mouse-pointer-click","face-slightly-smiling-plus","hard-drive","grid-2x2-x","package-minus","cloud","pipette","corner-left-down","badge-cent","cloud-lightning","user-round-pen","arrow-left-to-line","book-open-text","monitor-cloud","parking-meter","cat","heart-handshake","dam","trees","ham","circle-pause","chess-king","bean-off","rat","separator-horizontal","ambulance","signal-zero","citrus","phone-missed","calendar-off","chart-column","battery-medium","square-minus","star-check","decimals-arrow-left","folder-output","menu","image-down","terminal","circle-dot-dashed","medal","cake-slice","git-graph","armchair","tickets","qr-code","copy","goal","trending-down","creative-commons","layers-arrow-down","ev-charger","user-star","road","nfc","align-center-horizontal","car","notebook-tabs","ear","videotape","sun-moon","chart-scatter","podium","toolbox","calendar","calendar-cog","gallery-horizontal","clipboard-x","list-sort-ascending","book-open","circle-pile","rectangle-ellipsis","badge-plus","badge-info","file-headphone","bow-arrow","clipboard-pen-line","user-round-key","folder-search","utensils-crossed","arrow-up","arrow-up-from-dot","align-vertical-justify-start","layers-minus","pause","shrub","flag","biceps-flexed","align-horizontal-distribute-end","donut","calendar-plus-2","move-vertical","file-pen-line","badge-russian-ruble","radius","pilcrow","corner-left-up","georgian-lari","cable","book-user","square-arrow-down","circle-plus","view","cctv","circle-arrow-left","square-off","octagon-alert","panel-bottom-dashed","book-a","align-end-vertical","thumbs-up","globe","rabbit","layers-plus","banknote-arrow-down","message-square-off","dice-4","message-circle-x","folder-x","message-circle-warning","map","move","arrow-up-left","award","arrow-down-wide-narrow","unfold-horizontal","lens-concave","motorbike","music-4","shield-x","file-volume","disc-3","file-signal","columns-4","archive-x","square-dashed-kanban","mouse-pointer-2","clock-arrow-up","clock-fading","pencil-sparkles","vegan","star-plus","message-circle-plus","credit-card-plus","fast-forward","user-pen","chess-knight","wifi-pen","files","send-to-back","alarm-clock","shopping-basket","send","brush-cleaning","skip-back","book-audio","file-scan","midi-port","message-square-dashed","chevrons-left","umbrella","skip-forward","clipboard-copy","map-pin-off","arrow-up-from-line","circle-chevron-up","circle-small","align-vertical-space-between","lamp-desk","circle-arrow-up","zap","beaker","paintbrush","broccoli","chevron-up","pen-tool","database-check","form","pencil-ruler","dna","arrow-big-down-dash","chart-area","bug-off","card-sim","map-pin-search","eye-dashed","ellipse","spell-check","popcorn","blocks","layer-arrow-up","microchip","badge-minus","cloud-sun","circle","shield-alert","map-minus","separator-vertical","scan-square","ampersands","user-search","fence","square-user-round","sunrise","strikethrough","calendar-days","folder-bookmark","banknote-arrow-up","zoom-out","dollar-sign","message-square-quote","zoom-in","zodiac-virgo","list-chevrons-down-up","list-minus","cloud-hail","contact","eye-closed","app-window-mac","folder-lock","ellipsis","copy-check","zodiac-pisces","satellite","bookmark-plus","text-align-justify","folder-key","coffee","circle-power","zodiac-libra","hourglass","tickets-plane","folder-git","zodiac-leo","bomb","layers-2","battery-full","zodiac-gemini","user-minus","chart-gantt","folder-tree","command","badge-dollar-sign","align-start-vertical","briefcase-conveyor-belt","message-circle-question-mark","square-arrow-out-up-right","bluetooth-off","save","square-square","cannabis","zodiac-aries","book","grip-horizontal","circle-minus","audio-waveform","moon-star","arrow-down-narrow-wide","zodiac-aquarius","database-backup","wand","receipt-turkish-lira","robot-arm","calendar-minus-2","copy-minus","x-line-top","folder-input","book-image","stamp","mouse-left","tag-plus","shirt","infinity","server-off","move-up","worm","workflow","plug-2","wine-off","chess-rook","brackets","calendar-heart","list-ordered","wine","star-x","mic-off","wind-arrow-down","arrow-big-left","square-split-horizontal","joystick","phone-forwarded","clover","sun-snow","sofa","wifi-sync","square-arrow-out-up-left","funnel-x","wifi-high","clock-2","calendar-fold","fish-off","baby","database-x","fold-vertical","wifi","hop","face-angry","van","cigarette","minus","wheat-off","wheat","diamond-plus","weight-tilde","file-chart-column","triangle-dashed","git-pull-request-closed","badge-check","weight","shrimp","layers-arrow-up","plug-zap","heading-4","chess-queen","graduation-cap","grid-3x2","zodiac-sagittarius","webcam-off","square-dashed-bottom-code","clock-7","ethernet-port","scan-text","webcam","shower-head","equal-not","waypoints","move-down","clock-arrow-down","ticket-slash","ruler","waves-vertical","waves-ladder","circle-user-round","waves-horizontal","settings-2","list-filter","map-pin-check","egg-off","waves-arrow-down","cog","dog","watch","swords","spotlight","panel-right-dashed","washing-machine","paper-bag","truck-electric","house-wifi","check-line","wand-sparkles","bubbles","bot","chart-bar-increasing","wallpaper","playing-card","air-vent","wallet-minimal","dot","wallet-cards","wallet","file-symlink","clipboard-paste","chevron-last","book-heart","vote","circle-parking","globe-check","cloud-check","panel-left","circle-chevron-right","volume-off","search-alert","squares-unite","arrow-down-up","git-fork","forward","brain-circuit","between-vertical-start","database","panel-right","volume-1","volume","volleyball","log-out","git-branch-plus","clipboard-minus","file-text","touchpad","video","ship-wheel","table-rows-split","milk-off","tv-minimal","cloud-upload","banknote","vibrate","message-circle-dashed-check","drumstick","venus-and-mars","calendar-search","pound-sterling","map-pin-x-inside","bell-ring","circle-chevron-left","vector-polygon","arrow-down","arrow-up-down","folder-dot","vault","badge-x","whole-word","monitor","disc-2","trending-up-down","utility-pole","user-shield","utensils","tv-minimal-play","circle-stop","align-vertical-space-around","users-round","users","user-x","arrow-big-down","circle-parking-off","calendar-x-2","user-plus","move-diagonal-2","bandage","gallery-horizontal-end","panel-top-dashed","user-round-x","user-round-search","tram-front","message-square-plus","fuel","user-round-cog","audio-lines","user-round-check","user-round-arrow-left","user-lock","flip-vertical-2","rocket","user-key","ear-off","square-chart-gantt","save-check","shuffle","user","printer","megaphone-off","usb-c-port","arrow-big-right","section","file-clock","magnet","toy-brick","square-chevron-down","dice-1","drill","app-window","robot-vacuum","hand-metal","upload","spell-check-2","unplug","square","list-plus","unlink","rotate-ccw-key","university","chart-pie","ungroup","unfold-vertical","copy-slash","wind","undo-2","layout-panel-left","undo","circle-percent","underline","circle-arrow-out-down-right","square-x","italic","chart-column-increasing","umbrella-off","step-forward","type-outline","a-arrow-down","broom-sparkles","sticker","folder-minus","file-minus","flower","turntable","turkish-lira","truck","import","badge-turkish-lira","square-terminal","file-music","trophy","beef","route-off","file-user","folder-search-2","square-radical","triangle-alert","image-upscale","book-type","triangle","signpost-big","trending-up","cloudy","thermometer-snowflake","square-percent","tree-deciduous","navigation-off","arrow-left","car-taxi-front","trash-2","message-square-share","chevrons-right-left","transgender","chevron-left","train-front-tunnel","milestone","file-chart-column-increasing","traffic-cone","square-dimensions","face-slightly-smiling","align-end-horizontal","layer-arrow-down","equal","megaphone","calendar-x","tractor","tower-control","egg","receipt-swiss-franc","touchpad-off","ship-cargo","circle-pound-sterling","video-off","japanese-yen","torus","tornado","tool-case","library","file-terminal","circle-chevron-down","accessibility","toilet","square-library","amphora","salad","tally-2","toggle-left","timer-reset","pin-off","timer","sheet","circle-check-big","timeline","ticket-x","map-pinned","corner-down-left","circuit-board","square-dot","list-clock","save-plus","monitor-check","folder-open-dot","book-dashed","line-squiggle","thermometer-sun","bluetooth","tree-pine","receipt-indian-rupee","thermometer","theater","heading-3","text-quote","origami","text-cursor-input","flask-conical","text-cursor","funnel","square-star","folder-sync","ice-cream-cone","zodiac-ophiuchus","text-align-end","text-align-center","arrow-up-narrow-wide","fishing-hook","test-tubes","test-tube-diagonal","brick-wall-fire","frame","calendar-arrow-down","clock-12","star-minus","switch-camera","tent","images","lollipop","book-text","telescope","lamp-floor","file-plus-corner","image","iteration-cw","badge-euro","bike","angle","tangent","settings","list-chevrons-up-down","tally-3","calendar-minus","scan-box","option","banknote-check","scroll-text","server-plus","tag","tablets","tablet-smartphone","toggle-right","table-properties","ferris-wheel","camera-off","table-of-contents","table-columns-split","table-cells-merge","table-2","table","group","syringe","battery","cookie","tent-tree","swiss-franc","rectangle-horizontal","snail","sunset","sun-medium","bitcoin","sun-dim","battery-plus","database-search","school","file-diff","folder-open","subscript","stretch-vertical","spline-pointer","stretch-horizontal","axis-3d","mic-audio-lines","stone","binoculars","house-plug","sticky-note-x","chart-bar-stacked","rose","factory","mail-minus","git-commit-vertical","sticky-note-check","sticky-note","stethoscope","clipboard-pen","bottle-wine","alarm-clock-off","step-back","list","star-off","square-arrow-right","sandwich","badge-pound-sterling","bookmark-check","star","wrench-off","squirrel","a-arrow-up","clock-check","flag-off","squircle","vibrate-off","face-grinning","zodiac-cancer","squares-exclude","file-code","square-user","chart-column-big","square-text","monitor-pause","cassette-tape","battery-low","square-stack","square-split-vertical","signpost","square-slash","calendar-arrow-up","landmark","fish-symbol","square-sigma","loader","bold","dice-2","file-type","clipboard-clock","beer","lectern","square-scissors","square-round-corner","layers","binary","move-diagonal","square-plus","door-closed","square-play","layout-template","square-pilcrow","square-pi","monitor-off","bookmark-off","hand-heart","square-pause","scan-qr-code","message-square-check","iteration-ccw","square-parking","radar","brain","square-m","square-kanban","bed-single","key","clock-11","square-equal","ticket-plus","arrow-up-0-1","bell-electric","square-divide","heading","book-open-check","panel-top-close","lasso-select","soup","speech","puzzle","square-dashed-bottom","bus","square-code","audio-lines-x","chart-no-axes-gantt","file-spreadsheet","square-chevron-up","clipboard-list","pen-line","contact-round","square-chevron-left","keyboard-off","rewind","file-badge","battery-warning","mail-question-mark","arrow-down-from-line","briefcase","biohazard","rectangle-circle","braces","scale-3d","panel-top-bottom-dashed","mail-x","square-dashed-mouse-pointer","user-cog","lock-open","square-centerline-dashed-vertical","pizza","list-indent-decrease","arrow-up-wide-narrow","square-bottom-dashed-scissors","clock-5","square-asterisk","rotate-ccw","align-horizontal-justify-center","square-arrow-up-right","antenna","memory-stick","scan-eye","search","square-check","heart-plus","square-arrow-right-exit","map-pin-minus-inside","git-merge","gallery-vertical-end","square-arrow-right-enter","hand-coins","zodiac-capricorn","wifi-low","move-right","clock","file-pen","git-compare-arrows","cloud-sun-rain","align-horizontal-justify-start","square-arrow-out-down-left","headset","square-arrow-down-right","calendar-plus","git-commit-horizontal","arrow-down-z-a","bath","navigation-2","unlink-2","sprout","spray-can","folder-check","sport-shoe","book-key","ribbon","microwave","smartphone-nfc","gallery-vertical","shield-plus","folder","square-dashed-text","map-pin-pen","move-up-left","speaker","folder-heart","sparkles","sparkle","spade","arrow-up-a-z","file-up","square-dashed-top-solid","solar-panel","soap-dispenser-droplet","snowflake","swatch-book","receipt-cent","spool","folder-archive","folder-symlink","columns-3","ban","message-square-x","paint-roller","chevrons-left-right-ellipsis","archive","smartphone","sliders-vertical","building-2","circle-slash-2","sliders-horizontal","cake","cloud-rain","chart-bar","circle-play","wrench","skull","siren","signature","flag-triangle-right","signal-medium","signal-low","bell","keyboard","sigma","music-3","chart-bar-big","user-check","proportions","eject","plane","webhook-off","carrot","square-arrow-left","file-cog","circle-dashed","move-up-right","panels-left-bottom","shopping-bag","mailbox","squares-subtract","shield-user","shield-question-mark","split","list-sort-descending","shield-off","forklift","hand-platter","alarm-clock-minus","heart-x","eraser","book-marked","shield-lock","bluetooth-connected","rotate-ccw-square","chart-no-axes-column","cannabis-off","folder-kanban","shield-keyhole","mars-stroke","shield-half","shield-cog-corner","shield-cog","file-box","shield-check","paint-bucket","glass-water","shield-ban","glasses","piggy-bank","shield","cuboid","cloud-off","check-check","activity","axe","plane-takeoff","shelving-unit","cloud-rain-wind","shell","clipboard","copy-x","file-axis-3d","radical","chart-column-decreasing","share","bug-play","align-vertical-distribute-start","shapes","waves-arrow-up","tally-5","server-crash","server-cog","server","circle-divide","send-horizontal","search-x","search-slash","life-buoy","search-code","cloud-sync","volume-2","battery-charging","russian-ruble","square-arrow-up-left","brick-wall-shield","footprints","scroll","building","screen-share-off","screen-share","list-indent-increase","tag-x","book-alert","link-2","astroid","bell-minus","image-up","closed-caption","drum","arrow-up-z-a","sun","scan-search","pyramid","file-key","monitor-up","scan-face","scissors-line-dashed","scan-barcode","scan","ratio","ticket-check","combine","printer-check","save-off","mountain","mars","picture-in-picture-2","radio-off","flower-2","house-heart","squares-intersect","saudi-riyal","satellite-dish","keyboard-music","star-half","playing-cards-fan","code-xml","pencil-line","mails","brain-cog","tablet","sailboat","pi","trash","book-down","hdmi-port","trailer","case-upper","circle-fading-arrow-up","rows-4","croissant","rows-3","rows-2","barcode","router","route","bed","rectangle-vertical","divide","grape","rotate-cw-fading-clock","party-popper","file-chart-pie","rotate-ccw-clock","rotate-3d","dice-6","roller-coaster","blender","notepad-text","zap-off","square-check-big","link","reply","replace-all","laptop-minimal","replace","repeat-off","map-pin-minus","repeat-2","chart-spline","message-square-more","repeat-1","chart-candlestick","repeat","arrow-down-a-z","remove-formatting","regex","move-horizontal","file-sliders","refrigerator","refresh-cw-off","cup-soda","refresh-cw","power","sword","radio","redo","earth","slice","dice-3","milk","mouse-pointer-ban","crown","circle-slash","circle-star","rotate-cw-square","atom","package-x","bed-double","rectangle-goggles","circle-dot","file-exclamation-point","hand-fist","message-circle-code","folder-git-2","message-square-code","grip","towel-rack","receipt-russian-ruble","arrow-big-left-dash","circle-arrow-right","dumbbell","receipt-japanese-yen","receipt-euro","phone-incoming","scale","rainbow","flashlight","panel-top-open","panel-right-close","radio-receiver","notebook","redo-2","radiation","square-menu","quote","monitor-smartphone","laptop","scan-line","clock-4","square-arrow-up","book-minus","file-question-mark","projector","line-dot-right-horizontal","save-pen","arrow-down-to-line","power-off","refresh-ccw","venetian-mask","calendar-check-2","popsicle","spline","banknote-x","git-pull-request-create-arrow","link-2-off","circle-check","plus","plug","playing-cards","play-off","play","plane-landing","timer-off","arrow-big-right-dash","pin","pill","message-square-diff","backpack","pilcrow-left","pickaxe","piano","circle-alert","mic-signal","arrow-down-right","phone-off","receipt","wifi-zero","phone","flashlight-off","phi","percent","image-off","pentagon","pencil-off","database-arrow-down","pen-off","square-chevron-right","mail-search","heading-2","bone-fracture","pc-case","moon","parasol","paperclip","tally-1","ampersand","ad","shopping-cart","align-vertical-justify-end","panel-top","alarm-smoke","panel-right-open","file-input","clock-8","hand-grab","cloud-cog","blend","hd","radio-tower","list-tree","droplet","panel-left-right-dashed","eye","panel-left-open","panel-left-dashed","banana","gpu","message-square-lock","file-minus-corner","circle-equal","face-slightly-frowning","panel-bottom-close","panel-bottom","panda","text-initial","arrow-up-right","paintbrush-vertical","leafy-green","message-square-dot","file-chart-line","columns-3-cog","package-search","package-plus","minimize-2","package-open","component","cone","package-2","file-image","package","palette","barrel","gallery-thumbnails","orbit","cpu","omega","thumbs-down","merge","hamburger","octagon-pause","hat-glasses","code","octagon-minus","monitor-cog","nut-off","nut","file-video-camera","notepad-text-dashed","kanban","bone","apple","rocking-chair","bot-off","list-collapse","mic","newspaper","circle-arrow-out-up-left","network","cable-car","arrow-down-left","square-activity","navigation","cigarette-off","music-2","message-circle","circle-arrow-out-up-right","car-battery","face-neutral","fold-horizontal","shovel","calendar-1","cloud-moon","square-arrow-out-down-right","move-left","clock-plus","circle-euro","cloud-snow","anvil","arrow-big-up-dash","move-down-right","move-down-left","move-3d","maximize","mouse-pointer","mouse-off","chevrons-down-up","clipboard-plus","circle-x","list-end","lock-keyhole-open","circle-ellipsis","chevrons-right","audio-lines-off","message-square-reply","corner-down-right","cloud-backup","summary","lamp-wall-down","mop","paw-print","ellipsis-vertical","globe-off","square-stop","arrow-up-1-0","align-horizontal-justify-end","scan-heart","align-vertical-distribute-end","heart-crack","airplay","monitor-stop","monitor-speaker","monitor-play","monitor-x","bell-check","database-minus","square-pen","map-pin-plus","monitor-dot","dice-5","octagon","ticket","locate","lock-keyhole","train-front","bookmark","microscope","album","mic-vocal","chart-bar-decreasing","database-plus","calendar-sync","funnel-plus","store","circle-arrow-down","notebook-pen","egg-fried","case-sensitive","message-square-warning","corner-right-up","message-square-text","ruler-dimension-line","user-round-plus","panel-left-close","message-square-heart","pilcrow-right","user-round-minus","message-circle-off","message-circle-heart","mail-plus","message-circle-dashed","message-circle-check","maximize-2","mouse-pointer-2-off","drone","slash","credit-card-x","aperture","arrow-right-left","layout-panel-top","vector-square","circle-gauge","map-pin-x","check","text-search","arrow-down-to-dot","monitor-down","delete","chef-hat","fan","map-pin","file-archive","signal-high","inbox","flip-horizontal-2","bell-off","image-play","align-horizontal-space-between","mail-clock","calendar-check","database-zap","droplets","mail-check","broom","mail-badge","layout-list","file-search","mail","alarm-clock-plus","circle-dollar-sign","usb","house","receipt-pound-sterling","logs","log-in","id-card","mouse","minimize","lock","calculator","galaxy","locate-fixed","book-x","mirror-rectangular","loader-pinwheel","loader-circle","crosshair","headphone-off","asterisk","list-video","octagon-x","languages","lightbulb","alarm-clock-check","guitar","list-music","beer-off","scooter","square-parking-off","notebook-text","arrow-right-to-line","ticket-minus","tally-4","zodiac-taurus","list-checks","door-open","flag-triangle-left","grid-3x3","file","list-check","pocket-knife","book-copy","castle","car-front","clock-alert","reply-all","cloud-moon-rain","clipboard-type","line-style","list-todo","printer-x","calendar-range","list-start","ligature","a-large-small","library-big","leaf","map-plus","layout-grid","layout-freeform","layout-dashboard","database-arrow-up","arrow-right-from-line","flame-kindling","square-power","lasso","bring-to-front","bird","land-plot","bell-plus","lamp-wall-up","lamp-ceiling","lamp","folders","mail-warning","key-square","file-play","kayak","chevrons-left-right","chart-line","file-lock","cast","circle-fading-plus","clock-10","undo-dot","target","list-filter-plus","inspection-panel","drama","info","baseline","martini","contrast","indian-rupee","candy-off","image-plus","book-check","image-minus","book-lock","id-card-lanyard","briefcase-medical","calendars","text-align-start","ice-cream-bowl","hop-off","warehouse","sticky-notes","drafting-compass","save-all","hotel","hospital","highlighter","helicopter","heart-pulse","fishing-rod","book-headphones","credit-card","heart-off","heart-minus","heart","shredder","panel-bottom-open","heading-6","heading-5","credit-card-check","balloon","map-pin-plus-inside","bookmark-x","badge-question-mark","pen","heading-1","candy-cane","haze","hard-hat","gamepad-2","hard-drive-upload","hard-drive-download","external-link","handbag","shield-minus","circle-off","dessert","eclipse","church","hand","cylinder","badge-japanese-yen","hammer","receipt-text","fingerprint-pattern","grid-2x2-check","grid-2x2","globe-x","file-output","disc-album","git-pull-request-draft","arrow-down-0-1","captions","git-pull-request-create","construction","philippine-peso","badge-alert","git-merge-conflict","folder-pen","cross","git-compare","chevron-right","sticky-note-minus","square-arrow-down-left","share-2","git-branch","gift","ghost","gem","gauge","gamepad-directional","chess-pawn","gamepad","briefcase-business","fullscreen","message-circle-reply","folder-up","triangle-right","folder-clock","folder-root","mop-sparkles","type","webhook","compass","align-horizontal-distribute-start","folder-cog","folder-closed","pointer-off","turtle","camera","flask-round","flask-conical-off","git-pull-request","bluetooth-searching","arrow-up-to-line","squircle-dashed","clock-3","badge-percent","face-expressionless","fish","fire-extinguisher","grid-2x2-plus","film","box","file-x-corner","clock-1","file-heart","file-x","space","file-type-corner","file-stack","file-search-corner","corner-up-left","clock-6","zodiac-scorpio","key-round","headphones","tv","file-digit","file-check","rss","file-braces","at-sign","map-pin-check-inside","sticky-note-off","music","handshake","expand","circle-user","copy-plus","euro","equal-approximately","shrink","earth-lock","droplet-off","search-check","clipboard-check","columns-2","dock","disc","align-center-vertical","diff","dices","diamond-minus","cloud-fog","mosque","diameter","map-pin-house","package-check","chevron-first","pencil","currency","list-x","crop","caravan","corner-up-right","corner-right-down","clock-arrow-left","copyright","copyleft","badge-indian-rupee","boxes","redo-dot","container","align-start-horizontal","chart-column-stacked","file-plus","git-pull-request-arrow","computer","decimals-arrow-right","bell-dot","folder-down","coins","club","align-horizontal-space-around","door-closed-locked","cloud-drizzle","diamond","blinds","clock-arrow-right","clock-9","book-search","git-branch-minus","clapperboard","recycle","mountain-snow","luggage","circle-arrow-out-down-left","bot-message-square","phone-outgoing","smartphone-charging","chevrons-down","train-track","chess-bishop","cherry","sticky-note-plus","chart-no-axes-column-increasing","chart-no-axes-column-decreasing","chart-network","chart-no-axes-combined","metronome","case-lower","arrow-down-1-0","credit-card-minus","candy","arrow-left-right","lightbulb-off","panels-top-left","beef-off","locate-off","bug","test-tube","brick-wall","cooking-pot","boom-box","book-up","book-plus","laptop-minimal-check","mail-open","square-function","baggage-claim","variable","arrow-right","archive-restore"},{if getcustomasset and not IS_GETCUSTOMASSET_BROKEN then getcustomasset("lucide-icons/1.png") else "rbxassetid://97854828246256",if getcustomasset and not IS_GETCUSTOMASSET_BROKEN then getcustomasset("lucide-icons/2.png") else "rbxassetid://96738291359702"},{[48]={{1,{24,24},{150,25}},{1,{24,24},{175,450}},{1,{24,24},{825,250}},{1,{24,24},{925,850}},{1,{24,24},{750,200}},{1,{24,24},{100,700}},{1,{24,24},{425,900}},{2,{24,24},{50,300}},{1,{24,24},{50,350}},{1,{24,24},{175,500}},{1,{24,24},{0,900}},{1,{24,24},{50,400}},{1,{24,24},{650,350}},{1,{24,24},{425,425}},{1,{24,24},{25,100}},{1,{24,24},{750,225}},{1,{24,24},{750,525}},{1,{24,24},{500,750}},{1,{24,24},{300,75}},{1,{24,24},{100,325}},{1,{24,24},{250,600}},{1,{24,24},{925,450}},{1,{24,24},{375,625}},{1,{24,24},{500,50}},{1,{24,24},{775,675}},{1,{24,24},{50,375}},{1,{24,24},{125,825}},{1,{24,24},{825,975}},{1,{24,24},{325,425}},{1,{24,24},{300,200}},{1,{24,24},{800,75}},{1,{24,24},{875,400}},{1,{24,24},{200,925}},{1,{24,24},{550,850}},{1,{24,24},{100,750}},{1,{24,24},{425,825}},{1,{24,24},{75,125}},{1,{24,24},{475,500}},{2,{24,24},{0,25}},{1,{24,24},{325,125}},{2,{24,24},{275,150}},{1,{24,24},{475,250}},{1,{24,24},{225,900}},{1,{24,24},{375,350}},{1,{24,24},{550,375}},{1,{24,24},{425,175}},{1,{24,24},{600,550}},{2,{24,24},{150,175}},{1,{24,24},{925,375}},{1,{24,24},{75,350}},{1,{24,24},{525,125}},{1,{24,24},{100,425}},{1,{24,24},{825,300}},{1,{24,24},{925,325}},{1,{24,24},{450,50}},{1,{24,24},{450,450}},{1,{24,24},{500,150}},{1,{24,24},{650,925}},{1,{24,24},{775,825}},{1,{24,24},{925,825}},{1,{24,24},{550,925}},{2,{24,24},{350,75}},{1,{24,24},{600,400}},{1,{24,24},{975,225}},{1,{24,24},{725,125}},{1,{24,24},{225,100}},{1,{24,24},{25,825}},{1,{24,24},{625,925}},{1,{24,24},{300,925}},{1,{24,24},{900,500}},{1,{24,24},{225,750}},{1,{24,24},{75,200}},{1,{24,24},{975,500}},{2,{24,24},{75,25}},{1,{24,24},{200,350}},{2,{24,24},{400,50}},{1,{24,24},{800,400}},{2,{24,24},{275,100}},{1,{24,24},{775,525}},{2,{24,24},{225,0}},{1,{24,24},{225,150}},{1,{24,24},{200,375}},{1,{24,24},{75,100}},{1,{24,24},{700,125}},{1,{24,24},{675,500}},{1,{24,24},{600,450}},{1,{24,24},{200,700}},{1,{24,24},{500,300}},{1,{24,24},{125,125}},{2,{24,24},{150,225}},{1,{24,24},{725,450}},{1,{24,24},{550,300}},{1,{24,24},{275,700}},{1,{24,24},{875,100}},{1,{24,24},{300,900}},{1,{24,24},{0,725}},{1,{24,24},{650,625}},{1,{24,24},{650,125}},{1,{24,24},{225,125}},{1,{24,24},{275,450}},{2,{24,24},{250,75}},{1,{24,24},{25,250}},{1,{24,24},{75,400}},{1,{24,24},{550,600}},{1,{24,24},{900,350}},{1,{24,24},{450,150}},{1,{24,24},{825,175}},{1,{24,24},{100,675}},{2,{24,24},{175,50}},{1,{24,24},{650,325}},{1,{24,24},{350,325}},{1,{24,24},{300,325}},{1,{24,24},{75,325}},{1,{24,24},{950,375}},{1,{24,24},{725,700}},{1,{24,24},{175,25}},{1,{24,24},{575,900}},{1,{24,24},{625,75}},{1,{24,24},{350,900}},{1,{24,24},{25,525}},{1,{24,24},{100,500}},{1,{24,24},{200,200}},{1,{24,24},{800,800}},{1,{24,24},{900,775}},{1,{24,24},{650,150}},{1,{24,24},{600,325}},{1,{24,24},{125,975}},{1,{24,24},{200,800}},{1,{24,24},{875,975}},{1,{24,24},{650,25}},{1,{24,24},{225,875}},{1,{24,24},{400,150}},{1,{24,24},{425,525}},{1,{24,24},{50,175}},{2,{24,24},{75,50}},{1,{24,24},{575,725}},{1,{24,24},{775,0}},{1,{24,24},{25,925}},{2,{24,24},{150,75}},{1,{24,24},{475,300}},{1,{24,24},{50,975}},{1,{24,24},{850,0}},{2,{24,24},{75,250}},{1,{24,24},{650,700}},{1,{24,24},{825,375}},{1,{24,24},{125,0}},{1,{24,24},{75,500}},{1,{24,24},{750,450}},{1,{24,24},{400,425}},{2,{24,24},{325,50}},{1,{24,24},{800,925}},{1,{24,24},{500,125}},{1,{24,24},{975,325}},{2,{24,24},{25,125}},{1,{24,24},{425,150}},{1,{24,24},{175,375}},{1,{24,24},{950,0}},{1,{24,24},{325,375}},{1,{24,24},{800,275}},{1,{24,24},{50,425}},{1,{24,24},{300,375}},{1,{24,24},{625,700}},{1,{24,24},{0,350}},{1,{24,24},{100,250}},{1,{24,24},{750,125}},{1,{24,24},{50,450}},{1,{24,24},{425,275}},{2,{24,24},{300,25}},{1,{24,24},{475,450}},{2,{24,24},{325,25}},{1,{24,24},{250,75}},{1,{24,24},{100,200}},{1,{24,24},{25,150}},{1,{24,24},{950,100}},{1,{24,24},{850,400}},{1,{24,24},{725,750}},{1,{24,24},{500,400}},{1,{24,24},{0,425}},{1,{24,24},{0,125}},{1,{24,24},{825,0}},{1,{24,24},{0,550}},{1,{24,24},{325,850}},{1,{24,24},{500,375}},{1,{24,24},{325,50}},{1,{24,24},{325,975}},{1,{24,24},{775,500}},{1,{24,24},{625,150}},{1,{24,24},{700,250}},{1,{24,24},{425,125}},{1,{24,24},{400,100}},{1,{24,24},{975,575}},{1,{24,24},{250,425}},{2,{24,24},{300,75}},{1,{24,24},{400,200}},{1,{24,24},{350,300}},{1,{24,24},{750,850}},{1,{24,24},{575,625}},{1,{24,24},{750,475}},{1,{24,24},{450,25}},{1,{24,24},{50,75}},{2,{24,24},{25,50}},{1,{24,24},{50,900}},{1,{24,24},{525,775}},{1,{24,24},{925,125}},{1,{24,24},{75,300}},{1,{24,24},{425,700}},{1,{24,24},{350,450}},{1,{24,24},{675,450}},{1,{24,24},{350,575}},{1,{24,24},{700,425}},{1,{24,24},{375,725}},{1,{24,24},{300,875}},{1,{24,24},{50,250}},{1,{24,24},{0,325}},{1,{24,24},{150,125}},{2,{24,24},{125,150}},{1,{24,24},{625,425}},{1,{24,24},{925,250}},{1,{24,24},{225,950}},{1,{24,24},{550,900}},{1,{24,24},{900,0}},{1,{24,24},{200,600}},{1,{24,24},{275,600}},{1,{24,24},{475,275}},{1,{24,24},{100,125}},{1,{24,24},{750,825}},{1,{24,24},{775,400}},{1,{24,24},{625,100}},{1,{24,24},{575,150}},{1,{24,24},{600,650}},{2,{24,24},{125,225}},{1,{24,24},{800,875}},{1,{24,24},{775,350}},{1,{24,24},{400,375}},{1,{24,24},{450,400}},{2,{24,24},{75,225}},{1,{24,24},{275,350}},{2,{24,24},{250,175}},{1,{24,24},{800,100}},{1,{24,24},{775,650}},{1,{24,24},{50,50}},{1,{24,24},{900,575}},{1,{24,24},{750,675}},{1,{24,24},{125,400}},{1,{24,24},{925,575}},{1,{24,24},{400,75}},{1,{24,24},{350,525}},{1,{24,24},{800,350}},{1,{24,24},{575,550}},{1,{24,24},{600,50}},{2,{24,24},{250,25}},{1,{24,24},{900,600}},{1,{24,24},{525,175}},{1,{24,24},{625,475}},{1,{24,24},{75,225}},{1,{24,24},{50,600}},{1,{24,24},{100,575}},{1,{24,24},{200,0}},{1,{24,24},{450,575}},{1,{24,24},{200,450}},{2,{24,24},{350,100}},{1,{24,24},{100,300}},{1,{24,24},{850,375}},{1,{24,24},{200,325}},{1,{24,24},{50,575}},{1,{24,24},{725,525}},{1,{24,24},{0,775}},{1,{24,24},{225,700}},{1,{24,24},{625,625}},{1,{24,24},{75,725}},{1,{24,24},{25,200}},{1,{24,24},{375,225}},{1,{24,24},{50,475}},{1,{24,24},{25,550}},{1,{24,24},{525,575}},{1,{24,24},{750,100}},{1,{24,24},{200,625}},{1,{24,24},{825,700}},{1,{24,24},{900,400}},{1,{24,24},{200,250}},{1,{24,24},{100,925}},{1,{24,24},{875,275}},{1,{24,24},{50,300}},{1,{24,24},{75,650}},{1,{24,24},{675,25}},{1,{24,24},{900,550}},{1,{24,24},{775,325}},{1,{24,24},{700,725}},{1,{24,24},{675,725}},{1,{24,24},{125,75}},{2,{24,24},{125,200}},{1,{24,24},{400,450}},{1,{24,24},{875,775}},{1,{24,24},{975,775}},{1,{24,24},{925,800}},{1,{24,24},{150,400}},{1,{24,24},{100,800}},{1,{24,24},{50,325}},{2,{24,24},{475,0}},{1,{24,24},{0,800}},{1,{24,24},{375,750}},{2,{24,24},{0,450}},{2,{24,24},{25,425}},{1,{24,24},{225,825}},{1,{24,24},{925,150}},{1,{24,24},{300,425}},{1,{24,24},{225,525}},{1,{24,24},{775,75}},{1,{24,24},{200,25}},{1,{24,24},{700,225}},{1,{24,24},{150,675}},{1,{24,24},{100,650}},{2,{24,24},{125,325}},{1,{24,24},{550,825}},{1,{24,24},{250,250}},{1,{24,24},{950,950}},{1,{24,24},{725,200}},{1,{24,24},{625,125}},{1,{24,24},{200,475}},{2,{24,24},{175,275}},{1,{24,24},{450,550}},{2,{24,24},{100,25}},{1,{24,24},{825,100}},{2,{24,24},{200,250}},{1,{24,24},{25,425}},{1,{24,24},{75,950}},{1,{24,24},{250,150}},{2,{24,24},{225,225}},{2,{24,24},{100,200}},{1,{24,24},{75,525}},{1,{24,24},{400,525}},{1,{24,24},{425,325}},{1,{24,24},{175,175}},{1,{24,24},{175,0}},{1,{24,24},{300,225}},{1,{24,24},{750,375}},{1,{24,24},{850,700}},{1,{24,24},{150,300}},{1,{24,24},{975,425}},{1,{24,24},{675,950}},{1,{24,24},{225,350}},{2,{24,24},{300,150}},{1,{24,24},{350,150}},{1,{24,24},{775,200}},{1,{24,24},{450,225}},{1,{24,24},{25,300}},{1,{24,24},{225,925}},{1,{24,24},{275,0}},{2,{24,24},{325,125}},{1,{24,24},{25,750}},{2,{24,24},{375,25}},{1,{24,24},{700,625}},{1,{24,24},{625,725}},{1,{24,24},{75,475}},{1,{24,24},{75,675}},{2,{24,24},{425,25}},{1,{24,24},{775,150}},{1,{24,24},{225,250}},{1,{24,24},{925,750}},{1,{24,24},{850,325}},{1,{24,24},{900,900}},{1,{24,24},{950,525}},{1,{24,24},{875,150}},{1,{24,24},{625,800}},{1,{24,24},{350,825}},{2,{24,24},{25,400}},{2,{24,24},{50,375}},{1,{24,24},{400,875}},{2,{24,24},{100,325}},{1,{24,24},{200,425}},{1,{24,24},{500,25}},{1,{24,24},{100,450}},{1,{24,24},{875,200}},{2,{24,24},{75,350}},{1,{24,24},{775,900}},{1,{24,24},{975,175}},{2,{24,24},{150,275}},{1,{24,24},{225,25}},{1,{24,24},{725,900}},{1,{24,24},{700,325}},{1,{24,24},{400,850}},{1,{24,24},{725,25}},{1,{24,24},{775,950}},{1,{24,24},{600,900}},{2,{24,24},{225,200}},{1,{24,24},{875,675}},{1,{24,24},{75,850}},{2,{24,24},{325,100}},{1,{24,24},{175,525}},{1,{24,24},{125,425}},{1,{24,24},{700,200}},{1,{24,24},{300,50}},{1,{24,24},{725,75}},{1,{24,24},{150,750}},{2,{24,24},{175,250}},{1,{24,24},{525,475}},{1,{24,24},{675,175}},{2,{24,24},{250,100}},{1,{24,24},{425,225}},{1,{24,24},{650,500}},{2,{24,24},{425,0}},{2,{24,24},{400,25}},{1,{24,24},{475,325}},{2,{24,24},{25,375}},{1,{24,24},{175,675}},{2,{24,24},{50,175}},{1,{24,24},{325,625}},{1,{24,24},{200,150}},{2,{24,24},{0,400}},{1,{24,24},{775,700}},{1,{24,24},{975,75}},{1,{24,24},{375,900}},{1,{24,24},{25,950}},{1,{24,24},{225,400}},{1,{24,24},{975,0}},{1,{24,24},{825,150}},{2,{24,24},{100,350}},{2,{24,24},{125,275}},{1,{24,24},{800,775}},{1,{24,24},{50,650}},{1,{24,24},{25,800}},{1,{24,24},{650,750}},{2,{24,24},{100,300}},{1,{24,24},{825,650}},{1,{24,24},{100,725}},{2,{24,24},{150,250}},{1,{24,24},{500,675}},{1,{24,24},{700,25}},{2,{24,24},{25,75}},{1,{24,24},{700,675}},{2,{24,24},{175,225}},{2,{24,24},{200,200}},{1,{24,24},{25,650}},{2,{24,24},{225,175}},{1,{24,24},{550,875}},{1,{24,24},{75,975}},{1,{24,24},{725,375}},{1,{24,24},{275,550}},{2,{24,24},{275,125}},{1,{24,24},{600,150}},{1,{24,24},{25,775}},{2,{24,24},{300,100}},{1,{24,24},{800,950}},{1,{24,24},{675,850}},{1,{24,24},{525,700}},{2,{24,24},{325,75}},{1,{24,24},{250,975}},{2,{24,24},{225,25}},{1,{24,24},{350,650}},{1,{24,24},{425,200}},{2,{24,24},{400,0}},{1,{24,24},{75,450}},{1,{24,24},{100,400}},{1,{24,24},{300,300}},{2,{24,24},{0,375}},{1,{24,24},{475,800}},{1,{24,24},{75,0}},{2,{24,24},{50,325}},{1,{24,24},{725,100}},{2,{24,24},{75,300}},{2,{24,24},{25,350}},{1,{24,24},{175,700}},{1,{24,24},{450,250}},{1,{24,24},{125,500}},{1,{24,24},{250,225}},{2,{24,24},{100,275}},{1,{24,24},{375,300}},{1,{24,24},{150,800}},{1,{24,24},{425,300}},{1,{24,24},{575,650}},{1,{24,24},{75,575}},{2,{24,24},{175,200}},{1,{24,24},{975,450}},{1,{24,24},{700,950}},{1,{24,24},{175,100}},{1,{24,24},{450,500}},{1,{24,24},{200,725}},{1,{24,24},{475,50}},{1,{24,24},{25,400}},{1,{24,24},{675,125}},{1,{24,24},{475,750}},{2,{24,24},{225,150}},{2,{24,24},{125,250}},{2,{24,24},{250,125}},{1,{24,24},{325,750}},{1,{24,24},{600,350}},{1,{24,24},{475,225}},{1,{24,24},{125,750}},{2,{24,24},{125,50}},{2,{24,24},{350,25}},{1,{24,24},{475,975}},{1,{24,24},{825,950}},{1,{24,24},{750,400}},{2,{24,24},{75,175}},{1,{24,24},{25,700}},{1,{24,24},{400,0}},{2,{24,24},{0,350}},{1,{24,24},{900,225}},{1,{24,24},{475,350}},{2,{24,24},{75,275}},{1,{24,24},{525,50}},{1,{24,24},{850,450}},{1,{24,24},{500,600}},{1,{24,24},{150,275}},{1,{24,24},{100,550}},{2,{24,24},{175,175}},{1,{24,24},{100,175}},{1,{24,24},{125,175}},{1,{24,24},{900,25}},{2,{24,24},{200,150}},{1,{24,24},{250,125}},{2,{24,24},{375,50}},{1,{24,24},{250,900}},{1,{24,24},{225,575}},{2,{24,24},{125,100}},{2,{24,24},{275,75}},{2,{24,24},{100,225}},{2,{24,24},{300,50}},{2,{24,24},{100,150}},{1,{24,24},{50,625}},{1,{24,24},{0,175}},{2,{24,24},{0,325}},{2,{24,24},{350,0}},{2,{24,24},{50,275}},{1,{24,24},{0,225}},{1,{24,24},{400,275}},{1,{24,24},{475,100}},{2,{24,24},{50,250}},{1,{24,24},{600,575}},{1,{24,24},{100,275}},{1,{24,24},{0,925}},{1,{24,24},{400,825}},{2,{24,24},{175,150}},{2,{24,24},{200,125}},{2,{24,24},{100,100}},{1,{24,24},{400,725}},{1,{24,24},{150,775}},{2,{24,24},{325,0}},{1,{24,24},{50,275}},{2,{24,24},{0,300}},{2,{24,24},{25,275}},{2,{24,24},{125,175}},{1,{24,24},{275,625}},{1,{24,24},{575,775}},{2,{24,24},{150,150}},{1,{24,24},{425,400}},{1,{24,24},{575,975}},{1,{24,24},{475,900}},{1,{24,24},{700,775}},{2,{24,24},{25,300}},{1,{24,24},{700,600}},{1,{24,24},{200,900}},{2,{24,24},{250,50}},{1,{24,24},{175,75}},{1,{24,24},{825,600}},{1,{24,24},{50,800}},{1,{24,24},{225,850}},{2,{24,24},{50,125}},{1,{24,24},{925,650}},{1,{24,24},{425,375}},{1,{24,24},{625,200}},{1,{24,24},{175,50}},{1,{24,24},{600,750}},{1,{24,24},{450,525}},{2,{24,24},{275,25}},{1,{24,24},{850,675}},{2,{24,24},{300,0}},{1,{24,24},{800,850}},{1,{24,24},{850,225}},{2,{24,24},{0,275}},{1,{24,24},{425,925}},{2,{24,24},{50,225}},{1,{24,24},{525,100}},{2,{24,24},{75,200}},{2,{24,24},{100,175}},{1,{24,24},{25,725}},{2,{24,24},{125,300}},{2,{24,24},{200,75}},{1,{24,24},{775,275}},{2,{24,24},{150,125}},{1,{24,24},{325,350}},{2,{24,24},{225,50}},{1,{24,24},{300,350}},{1,{24,24},{825,825}},{1,{24,24},{800,225}},{1,{24,24},{150,450}},{2,{24,24},{275,0}},{1,{24,24},{700,975}},{2,{24,24},{25,225}},{1,{24,24},{0,0}},{1,{24,24},{175,350}},{1,{24,24},{950,750}},{1,{24,24},{675,250}},{1,{24,24},{575,300}},{1,{24,24},{225,675}},{2,{24,24},{150,100}},{2,{24,24},{175,75}},{2,{24,24},{200,50}},{1,{24,24},{950,75}},{1,{24,24},{275,100}},{1,{24,24},{925,725}},{1,{24,24},{550,325}},{2,{24,24},{250,0}},{1,{24,24},{375,50}},{1,{24,24},{900,475}},{1,{24,24},{25,850}},{1,{24,24},{500,425}},{1,{24,24},{850,775}},{2,{24,24},{75,150}},{1,{24,24},{50,950}},{1,{24,24},{475,25}},{2,{24,24},{0,225}},{1,{24,24},{500,975}},{2,{24,24},{100,125}},{1,{24,24},{750,0}},{2,{24,24},{25,25}},{1,{24,24},{625,975}},{2,{24,24},{0,200}},{1,{24,24},{925,275}},{1,{24,24},{0,275}},{1,{24,24},{100,475}},{2,{24,24},{50,150}},{1,{24,24},{325,800}},{1,{24,24},{575,75}},{2,{24,24},{75,125}},{1,{24,24},{100,525}},{2,{24,24},{175,25}},{1,{24,24},{775,375}},{1,{24,24},{200,650}},{2,{24,24},{0,175}},{1,{24,24},{625,950}},{1,{24,24},{525,325}},{1,{24,24},{75,50}},{1,{24,24},{125,900}},{1,{24,24},{75,750}},{1,{24,24},{175,925}},{1,{24,24},{450,125}},{2,{24,24},{25,150}},{2,{24,24},{75,100}},{1,{24,24},{250,575}},{1,{24,24},{750,575}},{2,{24,24},{150,25}},{1,{24,24},{500,950}},{1,{24,24},{225,450}},{2,{24,24},{375,0}},{1,{24,24},{725,300}},{2,{24,24},{175,0}},{2,{24,24},{0,150}},{2,{24,24},{50,100}},{1,{24,24},{550,500}},{1,{24,24},{150,725}},{1,{24,24},{125,525}},{1,{24,24},{50,0}},{2,{24,24},{75,75}},{1,{24,24},{875,725}},{1,{24,24},{100,100}},{1,{24,24},{625,750}},{1,{24,24},{950,875}},{2,{24,24},{125,25}},{2,{24,24},{0,125}},{1,{24,24},{700,575}},{2,{24,24},{150,0}},{1,{24,24},{975,475}},{1,{24,24},{175,475}},{2,{24,24},{50,75}},{2,{24,24},{0,100}},{1,{24,24},{425,675}},{1,{24,24},{700,75}},{1,{24,24},{650,50}},{1,{24,24},{975,625}},{1,{24,24},{175,875}},{1,{24,24},{400,975}},{1,{24,24},{575,575}},{1,{24,24},{650,275}},{1,{24,24},{325,150}},{1,{24,24},{400,650}},{2,{24,24},{0,50}},{1,{24,24},{100,350}},{2,{24,24},{200,25}},{1,{24,24},{850,475}},{2,{24,24},{75,0}},{2,{24,24},{50,0}},{1,{24,24},{50,925}},{2,{24,24},{0,0}},{1,{24,24},{375,825}},{1,{24,24},{975,950}},{1,{24,24},{350,550}},{1,{24,24},{950,975}},{1,{24,24},{50,875}},{1,{24,24},{975,675}},{1,{24,24},{425,500}},{1,{24,24},{275,725}},{2,{24,24},{150,300}},{1,{24,24},{975,925}},{1,{24,24},{900,975}},{1,{24,24},{25,275}},{1,{24,24},{625,275}},{1,{24,24},{925,950}},{1,{24,24},{975,900}},{1,{24,24},{400,125}},{1,{24,24},{175,750}},{1,{24,24},{300,250}},{1,{24,24},{200,500}},{1,{24,24},{850,825}},{1,{24,24},{850,900}},{1,{24,24},{900,950}},{1,{24,24},{975,50}},{1,{24,24},{275,800}},{1,{24,24},{500,0}},{1,{24,24},{950,900}},{1,{24,24},{425,600}},{1,{24,24},{425,450}},{1,{24,24},{25,975}},{1,{24,24},{750,275}},{1,{24,24},{150,200}},{1,{24,24},{450,0}},{1,{24,24},{50,150}},{1,{24,24},{850,975}},{1,{24,24},{525,900}},{1,{24,24},{200,850}},{1,{24,24},{925,900}},{1,{24,24},{50,500}},{1,{24,24},{850,550}},{1,{24,24},{425,775}},{1,{24,24},{25,350}},{1,{24,24},{450,950}},{1,{24,24},{600,825}},{1,{24,24},{850,950}},{1,{24,24},{925,875}},{1,{24,24},{975,825}},{2,{24,24},{100,50}},{1,{24,24},{850,925}},{1,{24,24},{375,475}},{1,{24,24},{375,200}},{1,{24,24},{875,900}},{1,{24,24},{900,875}},{1,{24,24},{950,825}},{1,{24,24},{975,800}},{1,{24,24},{800,975}},{1,{24,24},{700,275}},{1,{24,24},{775,975}},{1,{24,24},{125,275}},{1,{24,24},{150,600}},{1,{24,24},{925,925}},{1,{24,24},{875,875}},{1,{24,24},{575,750}},{1,{24,24},{675,825}},{1,{24,24},{950,800}},{1,{24,24},{825,900}},{1,{24,24},{300,150}},{1,{24,24},{850,875}},{1,{24,24},{175,225}},{1,{24,24},{750,50}},{1,{24,24},{600,800}},{1,{24,24},{850,25}},{1,{24,24},{625,300}},{1,{24,24},{900,825}},{1,{24,24},{950,775}},{1,{24,24},{800,725}},{1,{24,24},{975,750}},{1,{24,24},{325,25}},{1,{24,24},{150,975}},{1,{24,24},{750,950}},{1,{24,24},{400,50}},{1,{24,24},{400,600}},{1,{24,24},{825,875}},{1,{24,24},{275,325}},{1,{24,24},{500,850}},{1,{24,24},{500,350}},{1,{24,24},{125,950}},{1,{24,24},{525,425}},{1,{24,24},{925,775}},{1,{24,24},{800,900}},{1,{24,24},{975,725}},{1,{24,24},{400,300}},{1,{24,24},{75,425}},{1,{24,24},{100,0}},{1,{24,24},{725,950}},{1,{24,24},{625,450}},{1,{24,24},{825,850}},{1,{24,24},{775,775}},{1,{24,24},{600,775}},{1,{24,24},{375,0}},{1,{24,24},{325,175}},{1,{24,24},{750,925}},{2,{24,24},{0,425}},{1,{24,24},{950,725}},{1,{24,24},{25,0}},{1,{24,24},{600,125}},{1,{24,24},{575,325}},{1,{24,24},{975,700}},{2,{24,24},{25,325}},{1,{24,24},{625,225}},{2,{24,24},{275,175}},{1,{24,24},{775,875}},{1,{24,24},{0,850}},{1,{24,24},{850,800}},{1,{24,24},{200,400}},{1,{24,24},{900,750}},{1,{24,24},{425,725}},{1,{24,24},{525,75}},{1,{24,24},{225,175}},{1,{24,24},{650,975}},{1,{24,24},{700,925}},{1,{24,24},{975,525}},{1,{24,24},{750,875}},{1,{24,24},{275,275}},{1,{24,24},{300,725}},{1,{24,24},{675,225}},{1,{24,24},{775,850}},{1,{24,24},{550,525}},{1,{24,24},{75,375}},{1,{24,24},{400,400}},{1,{24,24},{75,800}},{1,{24,24},{550,150}},{1,{24,24},{325,100}},{1,{24,24},{650,400}},{1,{24,24},{800,825}},{1,{24,24},{825,800}},{1,{24,24},{900,150}},{1,{24,24},{425,25}},{1,{24,24},{575,600}},{1,{24,24},{900,725}},{1,{24,24},{775,50}},{1,{24,24},{925,700}},{1,{24,24},{725,325}},{1,{24,24},{950,675}},{1,{24,24},{975,650}},{1,{24,24},{450,700}},{1,{24,24},{275,225}},{1,{24,24},{500,475}},{1,{24,24},{675,925}},{1,{24,24},{725,675}},{1,{24,24},{625,500}},{1,{24,24},{775,250}},{1,{24,24},{700,900}},{1,{24,24},{500,800}},{1,{24,24},{425,100}},{1,{24,24},{850,750}},{1,{24,24},{900,700}},{1,{24,24},{0,400}},{1,{24,24},{575,450}},{1,{24,24},{225,475}},{1,{24,24},{950,650}},{2,{24,24},{50,50}},{1,{24,24},{200,100}},{1,{24,24},{250,175}},{1,{24,24},{600,975}},{1,{24,24},{950,50}},{1,{24,24},{100,375}},{1,{24,24},{425,800}},{1,{24,24},{175,850}},{1,{24,24},{550,950}},{1,{24,24},{875,650}},{1,{24,24},{625,675}},{1,{24,24},{775,800}},{1,{24,24},{475,75}},{1,{24,24},{825,750}},{1,{24,24},{75,250}},{1,{24,24},{550,75}},{1,{24,24},{225,650}},{1,{24,24},{850,725}},{1,{24,24},{500,200}},{1,{24,24},{775,475}},{1,{24,24},{250,500}},{1,{24,24},{900,675}},{1,{24,24},{525,500}},{1,{24,24},{700,650}},{1,{24,24},{300,550}},{1,{24,24},{150,250}},{1,{24,24},{950,150}},{1,{24,24},{25,225}},{1,{24,24},{250,275}},{1,{24,24},{375,75}},{1,{24,24},{650,675}},{1,{24,24},{525,0}},{1,{24,24},{950,450}},{1,{24,24},{450,775}},{1,{24,24},{875,225}},{1,{24,24},{725,850}},{2,{24,24},{175,125}},{1,{24,24},{400,675}},{1,{24,24},{600,950}},{1,{24,24},{625,650}},{1,{24,24},{975,100}},{1,{24,24},{300,25}},{1,{24,24},{650,900}},{1,{24,24},{100,600}},{1,{24,24},{675,875}},{1,{24,24},{375,975}},{1,{24,24},{125,25}},{1,{24,24},{725,825}},{1,{24,24},{25,175}},{1,{24,24},{150,950}},{1,{24,24},{825,575}},{1,{24,24},{850,575}},{1,{24,24},{950,625}},{1,{24,24},{750,250}},{1,{24,24},{800,750}},{1,{24,24},{675,425}},{1,{24,24},{375,575}},{1,{24,24},{900,50}},{1,{24,24},{825,725}},{1,{24,24},{575,400}},{2,{24,24},{250,200}},{2,{24,24},{300,125}},{1,{24,24},{425,750}},{1,{24,24},{525,200}},{1,{24,24},{475,400}},{1,{24,24},{500,450}},{1,{24,24},{100,625}},{1,{24,24},{75,75}},{1,{24,24},{925,625}},{1,{24,24},{875,125}},{1,{24,24},{550,975}},{1,{24,24},{575,0}},{1,{24,24},{550,400}},{1,{24,24},{125,150}},{1,{24,24},{300,100}},{1,{24,24},{950,250}},{2,{24,24},{25,250}},{1,{24,24},{625,900}},{1,{24,24},{650,875}},{1,{24,24},{75,825}},{1,{24,24},{700,825}},{1,{24,24},{200,275}},{1,{24,24},{675,675}},{1,{24,24},{825,325}},{1,{24,24},{725,775}},{1,{24,24},{875,75}},{1,{24,24},{625,825}},{1,{24,24},{325,600}},{1,{24,24},{700,875}},{1,{24,24},{600,500}},{1,{24,24},{400,775}},{1,{24,24},{900,625}},{1,{24,24},{800,125}},{1,{24,24},{925,600}},{1,{24,24},{950,575}},{1,{24,24},{975,550}},{1,{24,24},{150,150}},{1,{24,24},{50,825}},{1,{24,24},{675,900}},{1,{24,24},{575,925}},{1,{24,24},{625,875}},{1,{24,24},{650,850}},{1,{24,24},{900,850}},{1,{24,24},{900,425}},{1,{24,24},{725,800}},{1,{24,24},{125,775}},{1,{24,24},{450,475}},{1,{24,24},{500,250}},{1,{24,24},{150,225}},{1,{24,24},{250,875}},{1,{24,24},{900,325}},{1,{24,24},{650,0}},{1,{24,24},{75,150}},{1,{24,24},{700,800}},{1,{24,24},{775,725}},{1,{24,24},{550,0}},{1,{24,24},{150,525}},{1,{24,24},{800,700}},{1,{24,24},{375,175}},{1,{24,24},{150,575}},{1,{24,24},{250,350}},{1,{24,24},{275,400}},{2,{24,24},{450,0}},{1,{24,24},{875,625}},{1,{24,24},{950,550}},{1,{24,24},{525,950}},{1,{24,24},{525,375}},{1,{24,24},{600,875}},{1,{24,24},{625,850}},{1,{24,24},{125,300}},{1,{24,24},{500,525}},{1,{24,24},{675,800}},{1,{24,24},{250,925}},{1,{24,24},{350,250}},{2,{24,24},{200,100}},{1,{24,24},{650,650}},{1,{24,24},{225,600}},{1,{24,24},{550,725}},{2,{24,24},{75,325}},{1,{24,24},{0,575}},{1,{24,24},{950,600}},{1,{24,24},{875,0}},{1,{24,24},{25,625}},{1,{24,24},{375,800}},{1,{24,24},{325,900}},{1,{24,24},{925,550}},{1,{24,24},{825,275}},{1,{24,24},{725,925}},{1,{24,24},{575,875}},{1,{24,24},{600,850}},{1,{24,24},{750,775}},{1,{24,24},{775,300}},{1,{24,24},{650,800}},{1,{24,24},{250,675}},{1,{24,24},{425,550}},{1,{24,24},{0,75}},{1,{24,24},{700,300}},{1,{24,24},{50,775}},{1,{24,24},{150,325}},{1,{24,24},{700,750}},{1,{24,24},{175,275}},{1,{24,24},{400,950}},{1,{24,24},{600,25}},{1,{24,24},{250,325}},{1,{24,24},{750,175}},{1,{24,24},{725,725}},{1,{24,24},{350,750}},{1,{24,24},{750,700}},{1,{24,24},{825,625}},{1,{24,24},{800,650}},{1,{24,24},{275,575}},{1,{24,24},{850,600}},{1,{24,24},{925,300}},{1,{24,24},{200,750}},{1,{24,24},{875,575}},{1,{24,24},{175,775}},{1,{24,24},{850,425}},{1,{24,24},{525,925}},{1,{24,24},{200,575}},{1,{24,24},{200,525}},{1,{24,24},{450,175}},{1,{24,24},{25,25}},{1,{24,24},{350,0}},{1,{24,24},{575,700}},{1,{24,24},{925,525}},{1,{24,24},{175,550}},{1,{24,24},{950,500}},{1,{24,24},{300,400}},{1,{24,24},{0,750}},{1,{24,24},{325,525}},{1,{24,24},{450,850}},{1,{24,24},{175,425}},{1,{24,24},{450,975}},{1,{24,24},{25,500}},{1,{24,24},{100,75}},{1,{24,24},{500,925}},{2,{24,24},{250,150}},{1,{24,24},{875,950}},{1,{24,24},{650,775}},{1,{24,24},{675,750}},{1,{24,24},{575,850}},{1,{24,24},{0,650}},{1,{24,24},{800,625}},{1,{24,24},{875,550}},{1,{24,24},{900,525}},{1,{24,24},{525,525}},{1,{24,24},{925,500}},{1,{24,24},{50,675}},{2,{24,24},{200,175}},{1,{24,24},{275,125}},{1,{24,24},{675,700}},{1,{24,24},{750,800}},{1,{24,24},{375,150}},{1,{24,24},{275,650}},{1,{24,24},{425,975}},{1,{24,24},{525,25}},{1,{24,24},{500,900}},{1,{24,24},{475,925}},{1,{24,24},{950,125}},{1,{24,24},{875,925}},{1,{24,24},{425,50}},{1,{24,24},{325,725}},{1,{24,24},{175,150}},{1,{24,24},{225,200}},{1,{24,24},{75,925}},{1,{24,24},{500,225}},{1,{24,24},{500,325}},{1,{24,24},{275,50}},{1,{24,24},{750,975}},{1,{24,24},{700,700}},{1,{24,24},{600,700}},{1,{24,24},{650,225}},{1,{24,24},{300,850}},{1,{24,24},{800,600}},{1,{24,24},{575,825}},{1,{24,24},{875,525}},{1,{24,24},{625,775}},{1,{24,24},{925,400}},{2,{24,24},{0,75}},{1,{24,24},{450,300}},{1,{24,24},{750,550}},{1,{24,24},{450,925}},{1,{24,24},{875,300}},{1,{24,24},{325,775}},{1,{24,24},{900,375}},{1,{24,24},{425,875}},{1,{24,24},{250,650}},{1,{24,24},{425,575}},{1,{24,24},{750,900}},{1,{24,24},{525,850}},{1,{24,24},{575,800}},{1,{24,24},{550,475}},{1,{24,24},{875,800}},{1,{24,24},{450,825}},{1,{24,24},{675,75}},{1,{24,24},{675,575}},{1,{24,24},{800,300}},{1,{24,24},{450,75}},{1,{24,24},{950,850}},{1,{24,24},{650,725}},{1,{24,24},{975,300}},{2,{24,24},{25,175}},{1,{24,24},{300,175}},{1,{24,24},{125,850}},{2,{24,24},{200,0}},{1,{24,24},{550,50}},{1,{24,24},{525,150}},{1,{24,24},{775,600}},{1,{24,24},{325,450}},{1,{24,24},{800,575}},{1,{24,24},{825,550}},{1,{24,24},{375,25}},{1,{24,24},{850,525}},{1,{24,24},{875,500}},{1,{24,24},{425,0}},{1,{24,24},{550,775}},{1,{24,24},{125,675}},{1,{24,24},{950,25}},{1,{24,24},{975,400}},{1,{24,24},{875,375}},{1,{24,24},{125,725}},{1,{24,24},{450,900}},{1,{24,24},{475,875}},{1,{24,24},{300,500}},{1,{24,24},{525,825}},{1,{24,24},{250,200}},{1,{24,24},{650,550}},{2,{24,24},{375,75}},{1,{24,24},{975,600}},{1,{24,24},{300,750}},{1,{24,24},{725,625}},{1,{24,24},{800,550}},{1,{24,24},{225,800}},{1,{24,24},{775,575}},{1,{24,24},{850,500}},{1,{24,24},{650,450}},{1,{24,24},{875,475}},{1,{24,24},{475,150}},{1,{24,24},{450,675}},{1,{24,24},{900,450}},{1,{24,24},{225,375}},{1,{24,24},{825,525}},{1,{24,24},{50,200}},{1,{24,24},{925,425}},{1,{24,24},{950,400}},{1,{24,24},{475,700}},{1,{24,24},{250,625}},{1,{24,24},{975,375}},{1,{24,24},{375,950}},{1,{24,24},{175,600}},{1,{24,24},{350,975}},{1,{24,24},{800,500}},{1,{24,24},{825,925}},{1,{24,24},{350,950}},{1,{24,24},{450,875}},{1,{24,24},{350,475}},{1,{24,24},{825,675}},{1,{24,24},{375,425}},{1,{24,24},{725,425}},{1,{24,24},{750,425}},{1,{24,24},{225,550}},{1,{24,24},{125,550}},{1,{24,24},{75,600}},{1,{24,24},{950,425}},{1,{24,24},{125,200}},{1,{24,24},{975,250}},{1,{24,24},{25,375}},{1,{24,24},{600,725}},{1,{24,24},{625,50}},{1,{24,24},{775,100}},{1,{24,24},{550,425}},{1,{24,24},{925,200}},{1,{24,24},{850,75}},{1,{24,24},{600,525}},{1,{24,24},{725,250}},{2,{24,24},{100,75}},{1,{24,24},{775,550}},{1,{24,24},{250,0}},{1,{24,24},{225,425}},{1,{24,24},{450,375}},{1,{24,24},{825,500}},{1,{24,24},{875,450}},{1,{24,24},{375,875}},{1,{24,24},{925,475}},{1,{24,24},{975,350}},{1,{24,24},{400,500}},{1,{24,24},{375,850}},{1,{24,24},{550,675}},{1,{24,24},{400,900}},{1,{24,24},{700,500}},{1,{24,24},{500,825}},{1,{24,24},{475,825}},{1,{24,24},{825,775}},{1,{24,24},{550,750}},{1,{24,24},{375,775}},{1,{24,24},{200,825}},{1,{24,24},{750,650}},{1,{24,24},{125,575}},{1,{24,24},{700,850}},{1,{24,24},{125,350}},{1,{24,24},{375,500}},{1,{24,24},{675,625}},{1,{24,24},{425,625}},{1,{24,24},{425,950}},{1,{24,24},{200,75}},{1,{24,24},{825,475}},{1,{24,24},{400,925}},{2,{24,24},{100,250}},{1,{24,24},{250,300}},{1,{24,24},{875,425}},{1,{24,24},{775,750}},{1,{24,24},{0,375}},{1,{24,24},{300,650}},{1,{24,24},{350,700}},{1,{24,24},{150,500}},{1,{24,24},{325,950}},{1,{24,24},{350,925}},{1,{24,24},{425,850}},{1,{24,24},{525,750}},{1,{24,24},{500,775}},{1,{24,24},{600,675}},{2,{24,24},{25,100}},{1,{24,24},{200,50}},{1,{24,24},{675,600}},{1,{24,24},{725,550}},{1,{24,24},{550,575}},{1,{24,24},{275,75}},{1,{24,24},{825,450}},{1,{24,24},{925,350}},{1,{24,24},{950,325}},{1,{24,24},{400,250}},{1,{24,24},{950,200}},{1,{24,24},{250,25}},{1,{24,24},{325,925}},{1,{24,24},{675,650}},{2,{24,24},{200,225}},{1,{24,24},{275,975}},{1,{24,24},{425,475}},{1,{24,24},{475,775}},{1,{24,24},{525,725}},{1,{24,24},{150,850}},{1,{24,24},{550,700}},{1,{24,24},{650,600}},{1,{24,24},{75,700}},{1,{24,24},{750,500}},{1,{24,24},{875,700}},{1,{24,24},{925,175}},{1,{24,24},{75,900}},{1,{24,24},{0,450}},{1,{24,24},{800,450}},{1,{24,24},{200,950}},{1,{24,24},{950,300}},{1,{24,24},{975,275}},{1,{24,24},{975,850}},{1,{24,24},{150,50}},{1,{24,24},{0,50}},{1,{24,24},{875,600}},{1,{24,24},{50,125}},{1,{24,24},{350,875}},{1,{24,24},{25,75}},{1,{24,24},{500,725}},{1,{24,24},{675,200}},{1,{24,24},{25,675}},{1,{24,24},{525,450}},{1,{24,24},{400,325}},{1,{24,24},{275,175}},{1,{24,24},{150,825}},{1,{24,24},{375,925}},{1,{24,24},{700,375}},{1,{24,24},{550,275}},{1,{24,24},{600,625}},{1,{24,24},{700,150}},{1,{24,24},{625,600}},{1,{24,24},{650,575}},{1,{24,24},{125,250}},{1,{24,24},{0,950}},{1,{24,24},{475,650}},{1,{24,24},{600,275}},{1,{24,24},{575,100}},{1,{24,24},{575,275}},{1,{24,24},{775,450}},{1,{24,24},{700,525}},{1,{24,24},{800,425}},{1,{24,24},{975,975}},{1,{24,24},{0,300}},{1,{24,24},{875,350}},{1,{24,24},{675,375}},{1,{24,24},{525,600}},{1,{24,24},{150,700}},{1,{24,24},{525,225}},{1,{24,24},{225,975}},{1,{24,24},{250,950}},{1,{24,24},{700,450}},{1,{24,24},{275,925}},{1,{24,24},{375,375}},{1,{24,24},{300,450}},{1,{24,24},{350,850}},{1,{24,24},{700,175}},{1,{24,24},{950,275}},{1,{24,24},{825,400}},{1,{24,24},{350,50}},{1,{24,24},{925,25}},{1,{24,24},{400,800}},{1,{24,24},{500,275}},{1,{24,24},{450,750}},{2,{24,24},{50,25}},{1,{24,24},{975,150}},{1,{24,24},{625,350}},{1,{24,24},{525,675}},{1,{24,24},{200,775}},{1,{24,24},{650,100}},{1,{24,24},{550,650}},{1,{24,24},{525,625}},{1,{24,24},{625,575}},{1,{24,24},{600,600}},{1,{24,24},{0,875}},{1,{24,24},{675,525}},{1,{24,24},{675,350}},{1,{24,24},{475,0}},{1,{24,24},{150,75}},{1,{24,24},{550,800}},{1,{24,24},{125,375}},{1,{24,24},{150,900}},{1,{24,24},{900,250}},{1,{24,24},{850,350}},{1,{24,24},{275,375}},{1,{24,24},{875,325}},{1,{24,24},{450,100}},{1,{24,24},{0,250}},{1,{24,24},{600,925}},{1,{24,24},{900,300}},{1,{24,24},{450,200}},{1,{24,24},{275,900}},{1,{24,24},{650,475}},{1,{24,24},{250,400}},{1,{24,24},{150,425}},{1,{24,24},{600,250}},{1,{24,24},{175,725}},{1,{24,24},{850,625}},{1,{24,24},{325,225}},{1,{24,24},{225,500}},{1,{24,24},{900,650}},{1,{24,24},{450,725}},{1,{24,24},{550,175}},{1,{24,24},{550,125}},{1,{24,24},{125,600}},{1,{24,24},{0,200}},{1,{24,24},{150,100}},{1,{24,24},{525,650}},{1,{24,24},{550,625}},{1,{24,24},{625,550}},{1,{24,24},{250,850}},{1,{24,24},{700,475}},{1,{24,24},{825,350}},{1,{24,24},{25,600}},{1,{24,24},{375,325}},{1,{24,24},{700,0}},{1,{24,24},{125,925}},{1,{24,24},{450,625}},{1,{24,24},{600,75}},{1,{24,24},{550,100}},{1,{24,24},{100,225}},{1,{24,24},{350,775}},{1,{24,24},{675,100}},{1,{24,24},{450,275}},{1,{24,24},{875,850}},{1,{24,24},{400,625}},{1,{24,24},{975,200}},{1,{24,24},{825,425}},{1,{24,24},{175,650}},{1,{24,24},{100,850}},{1,{24,24},{950,700}},{1,{24,24},{175,125}},{1,{24,24},{100,50}},{1,{24,24},{775,625}},{1,{24,24},{125,50}},{1,{24,24},{850,150}},{1,{24,24},{50,25}},{1,{24,24},{325,825}},{1,{24,24},{350,800}},{1,{24,24},{400,750}},{1,{24,24},{275,875}},{1,{24,24},{300,125}},{1,{24,24},{800,0}},{1,{24,24},{650,950}},{1,{24,24},{550,550}},{1,{24,24},{500,650}},{1,{24,24},{325,475}},{1,{24,24},{475,725}},{2,{24,24},{125,0}},{1,{24,24},{475,600}},{1,{24,24},{425,650}},{2,{24,24},{150,50}},{1,{24,24},{200,300}},{1,{24,24},{850,300}},{1,{24,24},{0,100}},{1,{24,24},{925,225}},{1,{24,24},{325,275}},{1,{24,24},{775,25}},{1,{24,24},{500,75}},{1,{24,24},{100,825}},{1,{24,24},{725,975}},{1,{24,24},{375,275}},{1,{24,24},{775,425}},{1,{24,24},{300,525}},{1,{24,24},{575,25}},{1,{24,24},{275,850}},{1,{24,24},{575,200}},{1,{24,24},{300,825}},{1,{24,24},{725,650}},{2,{24,24},{225,100}},{1,{24,24},{675,550}},{1,{24,24},{500,625}},{1,{24,24},{800,475}},{2,{24,24},{275,50}},{1,{24,24},{800,325}},{1,{24,24},{850,275}},{1,{24,24},{975,125}},{1,{24,24},{875,250}},{1,{24,24},{950,175}},{1,{24,24},{275,825}},{1,{24,24},{800,375}},{1,{24,24},{600,225}},{1,{24,24},{850,650}},{1,{24,24},{375,400}},{1,{24,24},{225,0}},{1,{24,24},{275,25}},{1,{24,24},{750,300}},{2,{24,24},{150,200}},{1,{24,24},{475,200}},{1,{24,24},{475,625}},{1,{24,24},{400,225}},{2,{24,24},{25,0}},{1,{24,24},{225,50}},{1,{24,24},{475,675}},{1,{24,24},{600,200}},{1,{24,24},{375,250}},{1,{24,24},{475,375}},{1,{24,24},{450,650}},{1,{24,24},{350,500}},{1,{24,24},{650,825}},{1,{24,24},{925,100}},{1,{24,24},{300,600}},{1,{24,24},{200,225}},{1,{24,24},{125,875}},{1,{24,24},{25,125}},{1,{24,24},{150,925}},{1,{24,24},{225,325}},{1,{24,24},{700,100}},{1,{24,24},{525,300}},{1,{24,24},{175,900}},{1,{24,24},{150,375}},{1,{24,24},{200,875}},{1,{24,24},{800,250}},{1,{24,24},{300,575}},{1,{24,24},{850,250}},{1,{24,24},{75,25}},{1,{24,24},{675,0}},{2,{24,24},{225,75}},{1,{24,24},{325,675}},{1,{24,24},{800,525}},{1,{24,24},{300,775}},{1,{24,24},{350,725}},{1,{24,24},{225,775}},{1,{24,24},{650,525}},{1,{24,24},{675,475}},{1,{24,24},{375,700}},{1,{24,24},{350,200}},{1,{24,24},{25,900}},{1,{24,24},{525,550}},{1,{24,24},{375,125}},{1,{24,24},{625,525}},{1,{24,24},{575,500}},{1,{24,24},{600,475}},{1,{24,24},{250,525}},{1,{24,24},{925,75}},{1,{24,24},{200,125}},{1,{24,24},{675,400}},{1,{24,24},{500,700}},{1,{24,24},{275,750}},{1,{24,24},{450,600}},{1,{24,24},{25,50}},{1,{24,24},{675,300}},{1,{24,24},{900,175}},{1,{24,24},{350,75}},{1,{24,24},{525,875}},{1,{24,24},{725,875}},{1,{24,24},{725,475}},{1,{24,24},{250,50}},{2,{24,24},{100,0}},{1,{24,24},{900,925}},{2,{24,24},{50,400}},{1,{24,24},{250,800}},{1,{24,24},{750,75}},{1,{24,24},{550,350}},{1,{24,24},{800,175}},{1,{24,24},{825,75}},{1,{24,24},{275,775}},{1,{24,24},{300,975}},{1,{24,24},{350,125}},{1,{24,24},{475,125}},{1,{24,24},{125,450}},{1,{24,24},{725,0}},{1,{24,24},{750,600}},{1,{24,24},{250,475}},{1,{24,24},{350,350}},{1,{24,24},{375,675}},{1,{24,24},{725,350}},{1,{24,24},{725,575}},{1,{24,24},{550,25}},{1,{24,24},{750,325}},{1,{24,24},{500,550}},{1,{24,24},{0,25}},{1,{24,24},{575,475}},{1,{24,24},{700,350}},{1,{24,24},{400,700}},{1,{24,24},{825,225}},{1,{24,24},{850,200}},{1,{24,24},{875,175}},{1,{24,24},{50,725}},{1,{24,24},{300,0}},{1,{24,24},{475,425}},{1,{24,24},{875,750}},{1,{24,24},{150,875}},{1,{24,24},{225,300}},{1,{24,24},{350,100}},{1,{24,24},{325,700}},{1,{24,24},{175,250}},{1,{24,24},{375,650}},{1,{24,24},{475,550}},{1,{24,24},{350,675}},{1,{24,24},{300,625}},{1,{24,24},{900,200}},{1,{24,24},{600,425}},{1,{24,24},{450,425}},{1,{24,24},{650,375}},{1,{24,24},{625,25}},{1,{24,24},{50,550}},{1,{24,24},{625,250}},{1,{24,24},{500,100}},{1,{24,24},{500,175}},{1,{24,24},{250,450}},{2,{24,24},{175,100}},{1,{24,24},{975,875}},{1,{24,24},{100,950}},{1,{24,24},{825,200}},{1,{24,24},{650,175}},{1,{24,24},{850,175}},{1,{24,24},{325,75}},{1,{24,24},{300,800}},{1,{24,24},{175,575}},{1,{24,24},{900,125}},{1,{24,24},{300,275}},{1,{24,24},{100,900}},{1,{24,24},{375,100}},{1,{24,24},{175,825}},{1,{24,24},{175,300}},{1,{24,24},{250,750}},{1,{24,24},{275,250}},{1,{24,24},{400,175}},{1,{24,24},{925,975}},{1,{24,24},{300,700}},{1,{24,24},{550,450}},{2,{24,24},{350,50}},{1,{24,24},{775,925}},{1,{24,24},{675,150}},{1,{24,24},{500,875}},{1,{24,24},{475,525}},{1,{24,24},{500,500}},{1,{24,24},{575,425}},{1,{24,24},{625,375}},{1,{24,24},{725,275}},{1,{24,24},{600,300}},{1,{24,24},{275,200}},{1,{24,24},{350,425}},{1,{24,24},{775,225}},{1,{24,24},{800,200}},{1,{24,24},{675,325}},{1,{24,24},{800,675}},{1,{24,24},{725,500}},{1,{24,24},{975,25}},{1,{24,24},{0,975}},{1,{24,24},{450,325}},{1,{24,24},{175,200}},{1,{24,24},{575,525}},{1,{24,24},{225,275}},{1,{24,24},{350,25}},{1,{24,24},{700,550}},{1,{24,24},{100,875}},{1,{24,24},{325,250}},{1,{24,24},{175,800}},{1,{24,24},{250,725}},{1,{24,24},{850,100}},{1,{24,24},{300,675}},{1,{24,24},{325,650}},{1,{24,24},{800,50}},{1,{24,24},{375,600}},{1,{24,24},{675,775}},{1,{24,24},{425,250}},{1,{24,24},{575,225}},{1,{24,24},{325,500}},{1,{24,24},{475,175}},{1,{24,24},{400,575}},{1,{24,24},{125,650}},{1,{24,24},{75,275}},{1,{24,24},{600,375}},{1,{24,24},{725,600}},{1,{24,24},{750,150}},{1,{24,24},{925,50}},{1,{24,24},{850,125}},{1,{24,24},{75,875}},{1,{24,24},{525,350}},{1,{24,24},{175,625}},{1,{24,24},{250,700}},{1,{24,24},{100,150}},{1,{24,24},{175,400}},{1,{24,24},{275,675}},{1,{24,24},{275,475}},{1,{24,24},{450,800}},{1,{24,24},{250,100}},{1,{24,24},{400,550}},{1,{24,24},{575,350}},{1,{24,24},{275,500}},{1,{24,24},{475,475}},{1,{24,24},{75,550}},{1,{24,24},{900,800}},{1,{24,24},{575,950}},{1,{24,24},{475,950}},{1,{24,24},{575,375}},{1,{24,24},{650,300}},{1,{24,24},{675,275}},{1,{24,24},{725,225}},{1,{24,24},{775,175}},{1,{24,24},{825,125}},{1,{24,24},{250,375}},{1,{24,24},{800,150}},{1,{24,24},{325,200}},{1,{24,24},{125,800}},{1,{24,24},{725,400}},{1,{24,24},{375,550}},{2,{24,24},{25,200}},{1,{24,24},{50,850}},{1,{24,24},{525,400}},{1,{24,24},{175,975}},{2,{24,24},{0,250}},{2,{24,24},{50,350}},{1,{24,24},{400,350}},{1,{24,24},{150,0}},{1,{24,24},{925,0}},{1,{24,24},{25,875}},{1,{24,24},{950,350}},{2,{24,24},{125,125}},{1,{24,24},{350,225}},{1,{24,24},{325,575}},{1,{24,24},{375,525}},{1,{24,24},{225,725}},{1,{24,24},{125,325}},{1,{24,24},{325,0}},{1,{24,24},{675,975}},{1,{24,24},{150,550}},{1,{24,24},{25,325}},{1,{24,24},{650,200}},{1,{24,24},{650,250}},{1,{24,24},{725,175}},{1,{24,24},{900,75}},{1,{24,24},{775,125}},{1,{24,24},{25,475}},{1,{24,24},{875,25}},{1,{24,24},{275,425}},{1,{24,24},{725,150}},{1,{24,24},{850,50}},{1,{24,24},{525,975}},{1,{24,24},{100,775}},{1,{24,24},{200,675}},{1,{24,24},{325,550}},{1,{24,24},{550,225}},{1,{24,24},{75,625}},{2,{24,24},{75,375}},{1,{24,24},{625,400}},{1,{24,24},{900,100}},{2,{24,24},{50,200}},{1,{24,24},{825,50}},{1,{24,24},{75,775}},{1,{24,24},{750,625}},{1,{24,24},{225,625}},{1,{24,24},{150,175}},{1,{24,24},{750,350}},{1,{24,24},{875,825}},{1,{24,24},{200,975}},{1,{24,24},{350,625}},{1,{24,24},{825,25}},{1,{24,24},{0,675}},{1,{24,24},{50,700}},{1,{24,24},{0,825}},{1,{24,24},{125,700}},{1,{24,24},{750,725}},{1,{24,24},{375,450}},{1,{24,24},{575,250}},{1,{24,24},{950,475}},{1,{24,24},{575,125}},{1,{24,24},{550,200}},{1,{24,24},{50,750}},{1,{24,24},{150,650}},{1,{24,24},{100,25}},{1,{24,24},{250,550}},{1,{24,24},{275,525}},{1,{24,24},{525,275}},{1,{24,24},{325,400}},{1,{24,24},{950,225}},{1,{24,24},{550,250}},{1,{24,24},{700,400}},{1,{24,24},{325,875}},{1,{24,24},{150,475}},{1,{24,24},{575,675}},{1,{24,24},{150,625}},{1,{24,24},{650,425}},{1,{24,24},{300,475}},{1,{24,24},{50,525}},{1,{24,24},{525,250}},{1,{24,24},{600,175}},{1,{24,24},{675,50}},{1,{24,24},{725,50}},{1,{24,24},{750,25}},{1,{24,24},{125,225}},{1,{24,24},{0,500}},{1,{24,24},{475,850}},{1,{24,24},{200,550}},{1,{24,24},{0,150}},{1,{24,24},{125,475}},{1,{24,24},{400,475}},{1,{24,24},{350,600}},{1,{24,24},{350,400}},{1,{24,24},{625,175}},{1,{24,24},{275,150}},{1,{24,24},{875,50}},{1,{24,24},{575,175}},{1,{24,24},{700,50}},{1,{24,24},{50,100}},{1,{24,24},{800,25}},{1,{24,24},{350,375}},{1,{24,24},{450,350}},{1,{24,24},{225,225}},{1,{24,24},{650,75}},{1,{24,24},{0,700}},{1,{24,24},{0,475}},{1,{24,24},{625,325}},{1,{24,24},{600,100}},{1,{24,24},{525,800}},{1,{24,24},{900,275}},{1,{24,24},{250,825}},{1,{24,24},{325,325}},{1,{24,24},{150,350}},{1,{24,24},{300,950}},{1,{24,24},{750,750}},{1,{24,24},{0,625}},{2,{24,24},{125,75}},{1,{24,24},{325,300}},{1,{24,24},{350,275}},{1,{24,24},{850,850}},{1,{24,24},{625,0}},{1,{24,24},{0,600}},{1,{24,24},{25,575}},{1,{24,24},{575,50}},{1,{24,24},{175,950}},{1,{24,24},{600,0}},{1,{24,24},{75,175}},{1,{24,24},{425,350}},{1,{24,24},{275,300}},{1,{24,24},{50,225}},{1,{24,24},{475,575}},{1,{24,24},{275,950}},{1,{24,24},{400,25}},{1,{24,24},{500,575}},{1,{24,24},{0,525}},{1,{24,24},{950,925}},{1,{24,24},{350,175}},{1,{24,24},{125,625}},{1,{24,24},{175,325}},{1,{24,24},{425,75}},{1,{24,24},{25,450}},{1,{24,24},{250,775}},{1,{24,24},{100,975}},{1,{24,24},{925,675}},{1,{24,24},{200,175}},{2,{24,24},{225,125}},{1,{24,24},{225,75}},{1,{24,24},{125,100}}}}}
+local icons = {{"align-vertical-distribute-center","chevron-down","list-restart","table-cells-split","gavel","dna-off","refresh-ccw-dot","venus","bean","circle-question-mark","folder-code","bolt","heater","feather","align-horizontal-distribute-center","grip-vertical","pill-bottle","person-standing","badge-swiss-franc","between-horizontal-end","file-braces-corner","rotate-cw","house-plus","bus-front","shield-ellipsis","between-vertical-end","globe-lock","tags","concierge-bell","bookmark-minus","file-down","picture-in-picture","messages-square","scissors","file-check-corner","phone-call","anchor","hand-helping","text-wrap","birdhouse","wifi-off","cloud-alert","message-square","cloud-download","folder-plus","cctv-off","mirror-round","user-round","pointer","between-horizontal-start","chevrons-up-down","brush","message-circle-more","parentheses","book-up-2","flame","chevrons-up","square-dashed","square-mouse-pointer","superscript","signal","wifi-cog","hexagon","navigation-2-off","eye-off","arrows-up-from-line","file-code-corner","square-centerline-dashed-horizontal","panels-right-bottom","scaling","hash","arrow-left-from-line","ship","ticket-percent","calendar-clock","x","non-binary","voicemail","presentation","tree-palm","badge","captions-off","align-vertical-justify-center","download","mouse-right","lens-convex","focus","diamond-percent","arrow-big-up","volume-x","mouse-pointer-click","face-slightly-smiling-plus","hard-drive","grid-2x2-x","package-minus","cloud","pipette","corner-left-down","badge-cent","cloud-lightning","user-round-pen","arrow-left-to-line","book-open-text","monitor-cloud","parking-meter","cat","heart-handshake","dam","trees","ham","circle-pause","chess-king","bean-off","rat","separator-horizontal","ambulance","signal-zero","citrus","phone-missed","calendar-off","chart-column","battery-medium","square-minus","star-check","decimals-arrow-left","folder-output","menu","image-down","terminal","circle-dot-dashed","medal","cake-slice","git-graph","armchair","tickets","qr-code","copy","goal","trending-down","creative-commons","layers-arrow-down","ev-charger","user-star","road","nfc","align-center-horizontal","car","notebook-tabs","ear","videotape","sun-moon","chart-scatter","podium","toolbox","calendar","calendar-cog","gallery-horizontal","clipboard-x","list-sort-ascending","book-open","circle-pile","rectangle-ellipsis","badge-plus","badge-info","file-headphone","bow-arrow","clipboard-pen-line","user-round-key","folder-search","utensils-crossed","arrow-up","arrow-up-from-dot","align-vertical-justify-start","layers-minus","pause","shrub","flag","biceps-flexed","align-horizontal-distribute-end","donut","calendar-plus-2","move-vertical","file-pen-line","badge-russian-ruble","radius","pilcrow","corner-left-up","georgian-lari","cable","book-user","square-arrow-down","circle-plus","view","cctv","circle-arrow-left","square-off","octagon-alert","panel-bottom-dashed","book-a","align-end-vertical","thumbs-up","globe","rabbit","layers-plus","banknote-arrow-down","message-square-off","dice-4","message-circle-x","folder-x","message-circle-warning","map","move","arrow-up-left","award","arrow-down-wide-narrow","unfold-horizontal","lens-concave","motorbike","music-4","shield-x","file-volume","disc-3","file-signal","columns-4","archive-x","square-dashed-kanban","mouse-pointer-2","clock-arrow-up","clock-fading","pencil-sparkles","vegan","star-plus","message-circle-plus","credit-card-plus","fast-forward","user-pen","chess-knight","wifi-pen","files","send-to-back","alarm-clock","shopping-basket","send","brush-cleaning","skip-back","book-audio","file-scan","midi-port","message-square-dashed","chevrons-left","umbrella","skip-forward","clipboard-copy","map-pin-off","arrow-up-from-line","circle-chevron-up","circle-small","align-vertical-space-between","lamp-desk","circle-arrow-up","zap","beaker","paintbrush","broccoli","chevron-up","pen-tool","database-check","form","pencil-ruler","dna","arrow-big-down-dash","chart-area","bug-off","card-sim","map-pin-search","eye-dashed","ellipse","spell-check","popcorn","blocks","layer-arrow-up","microchip","badge-minus","cloud-sun","circle","shield-alert","map-minus","separator-vertical","scan-square","ampersands","user-search","fence","square-user-round","sunrise","strikethrough","calendar-days","folder-bookmark","banknote-arrow-up","zoom-out","dollar-sign","message-square-quote","zoom-in","zodiac-virgo","list-chevrons-down-up","list-minus","cloud-hail","contact","eye-closed","app-window-mac","folder-lock","ellipsis","copy-check","zodiac-pisces","satellite","bookmark-plus","text-align-justify","folder-key","coffee","circle-power","zodiac-libra","hourglass","tickets-plane","folder-git","zodiac-leo","bomb","layers-2","battery-full","zodiac-gemini","user-minus","chart-gantt","folder-tree","command","badge-dollar-sign","align-start-vertical","briefcase-conveyor-belt","message-circle-question-mark","square-arrow-out-up-right","bluetooth-off","save","square-square","cannabis","zodiac-aries","book","grip-horizontal","circle-minus","audio-waveform","moon-star","arrow-down-narrow-wide","zodiac-aquarius","database-backup","wand","receipt-turkish-lira","robot-arm","calendar-minus-2","copy-minus","x-line-top","folder-input","book-image","stamp","mouse-left","tag-plus","shirt","infinity","server-off","move-up","worm","workflow","plug-2","wine-off","chess-rook","brackets","calendar-heart","list-ordered","wine","star-x","mic-off","wind-arrow-down","arrow-big-left","square-split-horizontal","joystick","phone-forwarded","clover","sun-snow","sofa","wifi-sync","square-arrow-out-up-left","funnel-x","wifi-high","clock-2","calendar-fold","fish-off","baby","database-x","fold-vertical","wifi","hop","face-angry","van","cigarette","minus","wheat-off","wheat","diamond-plus","weight-tilde","file-chart-column","triangle-dashed","git-pull-request-closed","badge-check","weight","shrimp","layers-arrow-up","plug-zap","heading-4","chess-queen","graduation-cap","grid-3x2","zodiac-sagittarius","webcam-off","square-dashed-bottom-code","clock-7","ethernet-port","scan-text","webcam","shower-head","equal-not","waypoints","move-down","clock-arrow-down","ticket-slash","ruler","waves-vertical","waves-ladder","circle-user-round","waves-horizontal","settings-2","list-filter","map-pin-check","egg-off","waves-arrow-down","cog","dog","watch","swords","spotlight","panel-right-dashed","washing-machine","paper-bag","truck-electric","house-wifi","check-line","wand-sparkles","bubbles","bot","chart-bar-increasing","wallpaper","playing-card","air-vent","wallet-minimal","dot","wallet-cards","wallet","file-symlink","clipboard-paste","chevron-last","book-heart","vote","circle-parking","globe-check","cloud-check","panel-left","circle-chevron-right","volume-off","search-alert","squares-unite","arrow-down-up","git-fork","forward","brain-circuit","between-vertical-start","database","panel-right","volume-1","volume","volleyball","log-out","git-branch-plus","clipboard-minus","file-text","touchpad","video","ship-wheel","table-rows-split","milk-off","tv-minimal","cloud-upload","banknote","vibrate","message-circle-dashed-check","drumstick","venus-and-mars","calendar-search","pound-sterling","map-pin-x-inside","bell-ring","circle-chevron-left","vector-polygon","arrow-down","arrow-up-down","folder-dot","vault","badge-x","whole-word","monitor","disc-2","trending-up-down","utility-pole","user-shield","utensils","tv-minimal-play","circle-stop","align-vertical-space-around","users-round","users","user-x","arrow-big-down","circle-parking-off","calendar-x-2","user-plus","move-diagonal-2","bandage","gallery-horizontal-end","panel-top-dashed","user-round-x","user-round-search","tram-front","message-square-plus","fuel","user-round-cog","audio-lines","user-round-check","user-round-arrow-left","user-lock","flip-vertical-2","rocket","user-key","ear-off","square-chart-gantt","save-check","shuffle","user","printer","megaphone-off","usb-c-port","arrow-big-right","section","file-clock","magnet","toy-brick","square-chevron-down","dice-1","drill","app-window","robot-vacuum","hand-metal","upload","spell-check-2","unplug","square","list-plus","unlink","rotate-ccw-key","university","chart-pie","ungroup","unfold-vertical","copy-slash","wind","undo-2","layout-panel-left","undo","circle-percent","underline","circle-arrow-out-down-right","square-x","italic","chart-column-increasing","umbrella-off","step-forward","type-outline","a-arrow-down","broom-sparkles","sticker","folder-minus","file-minus","flower","turntable","turkish-lira","truck","import","badge-turkish-lira","square-terminal","file-music","trophy","beef","route-off","file-user","folder-search-2","square-radical","triangle-alert","image-upscale","book-type","triangle","signpost-big","trending-up","cloudy","thermometer-snowflake","square-percent","tree-deciduous","navigation-off","arrow-left","car-taxi-front","trash-2","message-square-share","chevrons-right-left","transgender","chevron-left","train-front-tunnel","milestone","file-chart-column-increasing","traffic-cone","square-dimensions","face-slightly-smiling","align-end-horizontal","layer-arrow-down","equal","megaphone","calendar-x","tractor","tower-control","egg","receipt-swiss-franc","touchpad-off","ship-cargo","circle-pound-sterling","video-off","japanese-yen","torus","tornado","tool-case","library","file-terminal","circle-chevron-down","accessibility","toilet","square-library","amphora","salad","tally-2","toggle-left","timer-reset","pin-off","timer","sheet","circle-check-big","timeline","ticket-x","map-pinned","corner-down-left","circuit-board","square-dot","list-clock","save-plus","monitor-check","folder-open-dot","book-dashed","line-squiggle","thermometer-sun","bluetooth","tree-pine","receipt-indian-rupee","thermometer","theater","heading-3","text-quote","origami","text-cursor-input","flask-conical","text-cursor","funnel","square-star","folder-sync","ice-cream-cone","zodiac-ophiuchus","text-align-end","text-align-center","arrow-up-narrow-wide","fishing-hook","test-tubes","test-tube-diagonal","brick-wall-fire","frame","calendar-arrow-down","clock-12","star-minus","switch-camera","tent","images","lollipop","book-text","telescope","lamp-floor","file-plus-corner","image","iteration-cw","badge-euro","bike","angle","tangent","settings","list-chevrons-up-down","tally-3","calendar-minus","scan-box","option","banknote-check","scroll-text","server-plus","tag","tablets","tablet-smartphone","toggle-right","table-properties","ferris-wheel","camera-off","table-of-contents","table-columns-split","table-cells-merge","table-2","table","group","syringe","battery","cookie","tent-tree","swiss-franc","rectangle-horizontal","snail","sunset","sun-medium","bitcoin","sun-dim","battery-plus","database-search","school","file-diff","folder-open","subscript","stretch-vertical","spline-pointer","stretch-horizontal","axis-3d","mic-audio-lines","stone","binoculars","house-plug","sticky-note-x","chart-bar-stacked","rose","factory","mail-minus","git-commit-vertical","sticky-note-check","sticky-note","stethoscope","clipboard-pen","bottle-wine","alarm-clock-off","step-back","list","star-off","square-arrow-right","sandwich","badge-pound-sterling","bookmark-check","star","wrench-off","squirrel","a-arrow-up","clock-check","flag-off","squircle","vibrate-off","face-grinning","zodiac-cancer","squares-exclude","file-code","square-user","chart-column-big","square-text","monitor-pause","cassette-tape","battery-low","square-stack","square-split-vertical","signpost","square-slash","calendar-arrow-up","landmark","fish-symbol","square-sigma","loader","bold","dice-2","file-type","clipboard-clock","beer","lectern","square-scissors","square-round-corner","layers","binary","move-diagonal","square-plus","door-closed","square-play","layout-template","square-pilcrow","square-pi","monitor-off","bookmark-off","hand-heart","square-pause","scan-qr-code","message-square-check","iteration-ccw","square-parking","radar","brain","square-m","square-kanban","bed-single","key","clock-11","square-equal","ticket-plus","arrow-up-0-1","bell-electric","square-divide","heading","book-open-check","panel-top-close","lasso-select","soup","speech","puzzle","square-dashed-bottom","bus","square-code","audio-lines-x","chart-no-axes-gantt","file-spreadsheet","square-chevron-up","clipboard-list","pen-line","contact-round","square-chevron-left","keyboard-off","rewind","file-badge","battery-warning","mail-question-mark","arrow-down-from-line","briefcase","biohazard","rectangle-circle","braces","scale-3d","panel-top-bottom-dashed","mail-x","square-dashed-mouse-pointer","user-cog","lock-open","square-centerline-dashed-vertical","pizza","list-indent-decrease","arrow-up-wide-narrow","square-bottom-dashed-scissors","clock-5","square-asterisk","rotate-ccw","align-horizontal-justify-center","square-arrow-up-right","antenna","memory-stick","scan-eye","search","square-check","heart-plus","square-arrow-right-exit","map-pin-minus-inside","git-merge","gallery-vertical-end","square-arrow-right-enter","hand-coins","zodiac-capricorn","wifi-low","move-right","clock","file-pen","git-compare-arrows","cloud-sun-rain","align-horizontal-justify-start","square-arrow-out-down-left","headset","square-arrow-down-right","calendar-plus","git-commit-horizontal","arrow-down-z-a","bath","navigation-2","unlink-2","sprout","spray-can","folder-check","sport-shoe","book-key","ribbon","microwave","smartphone-nfc","gallery-vertical","shield-plus","folder","square-dashed-text","map-pin-pen","move-up-left","speaker","folder-heart","sparkles","sparkle","spade","arrow-up-a-z","file-up","square-dashed-top-solid","solar-panel","soap-dispenser-droplet","snowflake","swatch-book","receipt-cent","spool","folder-archive","folder-symlink","columns-3","ban","message-square-x","paint-roller","chevrons-left-right-ellipsis","archive","smartphone","sliders-vertical","building-2","circle-slash-2","sliders-horizontal","cake","cloud-rain","chart-bar","circle-play","wrench","skull","siren","signature","flag-triangle-right","signal-medium","signal-low","bell","keyboard","sigma","music-3","chart-bar-big","user-check","proportions","eject","plane","webhook-off","carrot","square-arrow-left","file-cog","circle-dashed","move-up-right","panels-left-bottom","shopping-bag","mailbox","squares-subtract","shield-user","shield-question-mark","split","list-sort-descending","shield-off","forklift","hand-platter","alarm-clock-minus","heart-x","eraser","book-marked","shield-lock","bluetooth-connected","rotate-ccw-square","chart-no-axes-column","cannabis-off","folder-kanban","shield-keyhole","mars-stroke","shield-half","shield-cog-corner","shield-cog","file-box","shield-check","paint-bucket","glass-water","shield-ban","glasses","piggy-bank","shield","cuboid","cloud-off","check-check","activity","axe","plane-takeoff","shelving-unit","cloud-rain-wind","shell","clipboard","copy-x","file-axis-3d","radical","chart-column-decreasing","share","bug-play","align-vertical-distribute-start","shapes","waves-arrow-up","tally-5","server-crash","server-cog","server","circle-divide","send-horizontal","search-x","search-slash","life-buoy","search-code","cloud-sync","volume-2","battery-charging","russian-ruble","square-arrow-up-left","brick-wall-shield","footprints","scroll","building","screen-share-off","screen-share","list-indent-increase","tag-x","book-alert","link-2","astroid","bell-minus","image-up","closed-caption","drum","arrow-up-z-a","sun","scan-search","pyramid","file-key","monitor-up","scan-face","scissors-line-dashed","scan-barcode","scan","ratio","ticket-check","combine","printer-check","save-off","mountain","mars","picture-in-picture-2","radio-off","flower-2","house-heart","squares-intersect","saudi-riyal","satellite-dish","keyboard-music","star-half","playing-cards-fan","code-xml","pencil-line","mails","brain-cog","tablet","sailboat","pi","trash","book-down","hdmi-port","trailer","case-upper","circle-fading-arrow-up","rows-4","croissant","rows-3","rows-2","barcode","router","route","bed","rectangle-vertical","divide","grape","rotate-cw-fading-clock","party-popper","file-chart-pie","rotate-ccw-clock","rotate-3d","dice-6","roller-coaster","blender","notepad-text","zap-off","square-check-big","link","reply","replace-all","laptop-minimal","replace","repeat-off","map-pin-minus","repeat-2","chart-spline","message-square-more","repeat-1","chart-candlestick","repeat","arrow-down-a-z","remove-formatting","regex","move-horizontal","file-sliders","refrigerator","refresh-cw-off","cup-soda","refresh-cw","power","sword","radio","redo","earth","slice","dice-3","milk","mouse-pointer-ban","crown","circle-slash","circle-star","rotate-cw-square","atom","package-x","bed-double","rectangle-goggles","circle-dot","file-exclamation-point","hand-fist","message-circle-code","folder-git-2","message-square-code","grip","towel-rack","receipt-russian-ruble","arrow-big-left-dash","circle-arrow-right","dumbbell","receipt-japanese-yen","receipt-euro","phone-incoming","scale","rainbow","flashlight","panel-top-open","panel-right-close","radio-receiver","notebook","redo-2","radiation","square-menu","quote","monitor-smartphone","laptop","scan-line","clock-4","square-arrow-up","book-minus","file-question-mark","projector","line-dot-right-horizontal","save-pen","arrow-down-to-line","power-off","refresh-ccw","venetian-mask","calendar-check-2","popsicle","spline","banknote-x","git-pull-request-create-arrow","link-2-off","circle-check","plus","plug","playing-cards","play-off","play","plane-landing","timer-off","arrow-big-right-dash","pin","pill","message-square-diff","backpack","pilcrow-left","pickaxe","piano","circle-alert","mic-signal","arrow-down-right","phone-off","receipt","wifi-zero","phone","flashlight-off","phi","percent","image-off","pentagon","pencil-off","database-arrow-down","pen-off","square-chevron-right","mail-search","heading-2","bone-fracture","pc-case","moon","parasol","paperclip","tally-1","ampersand","ad","shopping-cart","align-vertical-justify-end","panel-top","alarm-smoke","panel-right-open","file-input","clock-8","hand-grab","cloud-cog","blend","hd","radio-tower","list-tree","droplet","panel-left-right-dashed","eye","panel-left-open","panel-left-dashed","banana","gpu","message-square-lock","file-minus-corner","circle-equal","face-slightly-frowning","panel-bottom-close","panel-bottom","panda","text-initial","arrow-up-right","paintbrush-vertical","leafy-green","message-square-dot","file-chart-line","columns-3-cog","package-search","package-plus","minimize-2","package-open","component","cone","package-2","file-image","package","palette","barrel","gallery-thumbnails","orbit","cpu","omega","thumbs-down","merge","hamburger","octagon-pause","hat-glasses","code","octagon-minus","monitor-cog","nut-off","nut","file-video-camera","notepad-text-dashed","kanban","bone","apple","rocking-chair","bot-off","list-collapse","mic","newspaper","circle-arrow-out-up-left","network","cable-car","arrow-down-left","square-activity","navigation","cigarette-off","music-2","message-circle","circle-arrow-out-up-right","car-battery","face-neutral","fold-horizontal","shovel","calendar-1","cloud-moon","square-arrow-out-down-right","move-left","clock-plus","circle-euro","cloud-snow","anvil","arrow-big-up-dash","move-down-right","move-down-left","move-3d","maximize","mouse-pointer","mouse-off","chevrons-down-up","clipboard-plus","circle-x","list-end","lock-keyhole-open","circle-ellipsis","chevrons-right","audio-lines-off","message-square-reply","corner-down-right","cloud-backup","summary","lamp-wall-down","mop","paw-print","ellipsis-vertical","globe-off","square-stop","arrow-up-1-0","align-horizontal-justify-end","scan-heart","align-vertical-distribute-end","heart-crack","airplay","monitor-stop","monitor-speaker","monitor-play","monitor-x","bell-check","database-minus","square-pen","map-pin-plus","monitor-dot","dice-5","octagon","ticket","locate","lock-keyhole","train-front","bookmark","microscope","album","mic-vocal","chart-bar-decreasing","database-plus","calendar-sync","funnel-plus","store","circle-arrow-down","notebook-pen","egg-fried","case-sensitive","message-square-warning","corner-right-up","message-square-text","ruler-dimension-line","user-round-plus","panel-left-close","message-square-heart","pilcrow-right","user-round-minus","message-circle-off","message-circle-heart","mail-plus","message-circle-dashed","message-circle-check","maximize-2","mouse-pointer-2-off","drone","slash","credit-card-x","aperture","arrow-right-left","layout-panel-top","vector-square","circle-gauge","map-pin-x","check","text-search","arrow-down-to-dot","monitor-down","delete","chef-hat","fan","map-pin","file-archive","signal-high","inbox","flip-horizontal-2","bell-off","image-play","align-horizontal-space-between","mail-clock","calendar-check","database-zap","droplets","mail-check","broom","mail-badge","layout-list","file-search","mail","alarm-clock-plus","circle-dollar-sign","usb","house","receipt-pound-sterling","logs","log-in","id-card","mouse","minimize","lock","calculator","galaxy","locate-fixed","book-x","mirror-rectangular","loader-pinwheel","loader-circle","crosshair","headphone-off","asterisk","list-video","octagon-x","languages","lightbulb","alarm-clock-check","guitar","list-music","beer-off","scooter","square-parking-off","notebook-text","arrow-right-to-line","ticket-minus","tally-4","zodiac-taurus","list-checks","door-open","flag-triangle-left","grid-3x3","file","list-check","pocket-knife","book-copy","castle","car-front","clock-alert","reply-all","cloud-moon-rain","clipboard-type","line-style","list-todo","printer-x","calendar-range","list-start","ligature","a-large-small","library-big","leaf","map-plus","layout-grid","layout-freeform","layout-dashboard","database-arrow-up","arrow-right-from-line","flame-kindling","square-power","lasso","bring-to-front","bird","land-plot","bell-plus","lamp-wall-up","lamp-ceiling","lamp","folders","mail-warning","key-square","file-play","kayak","chevrons-left-right","chart-line","file-lock","cast","circle-fading-plus","clock-10","undo-dot","target","list-filter-plus","inspection-panel","drama","info","baseline","martini","contrast","indian-rupee","candy-off","image-plus","book-check","image-minus","book-lock","id-card-lanyard","briefcase-medical","calendars","text-align-start","ice-cream-bowl","hop-off","warehouse","sticky-notes","drafting-compass","save-all","hotel","hospital","highlighter","helicopter","heart-pulse","fishing-rod","book-headphones","credit-card","heart-off","heart-minus","heart","shredder","panel-bottom-open","heading-6","heading-5","credit-card-check","balloon","map-pin-plus-inside","bookmark-x","badge-question-mark","pen","heading-1","candy-cane","haze","hard-hat","gamepad-2","hard-drive-upload","hard-drive-download","external-link","handbag","shield-minus","circle-off","dessert","eclipse","church","hand","cylinder","badge-japanese-yen","hammer","receipt-text","fingerprint-pattern","grid-2x2-check","grid-2x2","globe-x","file-output","disc-album","git-pull-request-draft","arrow-down-0-1","captions","git-pull-request-create","construction","philippine-peso","badge-alert","git-merge-conflict","folder-pen","cross","git-compare","chevron-right","sticky-note-minus","square-arrow-down-left","share-2","git-branch","gift","ghost","gem","gauge","gamepad-directional","chess-pawn","gamepad","briefcase-business","fullscreen","message-circle-reply","folder-up","triangle-right","folder-clock","folder-root","mop-sparkles","type","webhook","compass","align-horizontal-distribute-start","folder-cog","folder-closed","pointer-off","turtle","camera","flask-round","flask-conical-off","git-pull-request","bluetooth-searching","arrow-up-to-line","squircle-dashed","clock-3","badge-percent","face-expressionless","fish","fire-extinguisher","grid-2x2-plus","film","box","file-x-corner","clock-1","file-heart","file-x","space","file-type-corner","file-stack","file-search-corner","corner-up-left","clock-6","zodiac-scorpio","key-round","headphones","tv","file-digit","file-check","rss","file-braces","at-sign","map-pin-check-inside","sticky-note-off","music","handshake","expand","circle-user","copy-plus","euro","equal-approximately","shrink","earth-lock","droplet-off","search-check","clipboard-check","columns-2","dock","disc","align-center-vertical","diff","dices","diamond-minus","cloud-fog","mosque","diameter","map-pin-house","package-check","chevron-first","pencil","currency","list-x","crop","caravan","corner-up-right","corner-right-down","clock-arrow-left","copyright","copyleft","badge-indian-rupee","boxes","redo-dot","container","align-start-horizontal","chart-column-stacked","file-plus","git-pull-request-arrow","computer","decimals-arrow-right","bell-dot","folder-down","coins","club","align-horizontal-space-around","door-closed-locked","cloud-drizzle","diamond","blinds","clock-arrow-right","clock-9","book-search","git-branch-minus","clapperboard","recycle","mountain-snow","luggage","circle-arrow-out-down-left","bot-message-square","phone-outgoing","smartphone-charging","chevrons-down","train-track","chess-bishop","cherry","sticky-note-plus","chart-no-axes-column-increasing","chart-no-axes-column-decreasing","chart-network","chart-no-axes-combined","metronome","case-lower","arrow-down-1-0","credit-card-minus","candy","arrow-left-right","lightbulb-off","panels-top-left","beef-off","locate-off","bug","test-tube","brick-wall","cooking-pot","boom-box","book-up","book-plus","laptop-minimal-check","mail-open","square-function","baggage-claim","variable","arrow-right","archive-restore"},{"rbxassetid://97854828246256","rbxassetid://96738291359702"},{[48]={{1,{24,24},{150,25}},{1,{24,24},{175,450}},{1,{24,24},{825,250}},{1,{24,24},{925,850}},{1,{24,24},{750,200}},{1,{24,24},{100,700}},{1,{24,24},{425,900}},{2,{24,24},{50,300}},{1,{24,24},{50,350}},{1,{24,24},{175,500}},{1,{24,24},{0,900}},{1,{24,24},{50,400}},{1,{24,24},{650,350}},{1,{24,24},{425,425}},{1,{24,24},{25,100}},{1,{24,24},{750,225}},{1,{24,24},{750,525}},{1,{24,24},{500,750}},{1,{24,24},{300,75}},{1,{24,24},{100,325}},{1,{24,24},{250,600}},{1,{24,24},{925,450}},{1,{24,24},{375,625}},{1,{24,24},{500,50}},{1,{24,24},{775,675}},{1,{24,24},{50,375}},{1,{24,24},{125,825}},{1,{24,24},{825,975}},{1,{24,24},{325,425}},{1,{24,24},{300,200}},{1,{24,24},{800,75}},{1,{24,24},{875,400}},{1,{24,24},{200,925}},{1,{24,24},{550,850}},{1,{24,24},{100,750}},{1,{24,24},{425,825}},{1,{24,24},{75,125}},{1,{24,24},{475,500}},{2,{24,24},{0,25}},{1,{24,24},{325,125}},{2,{24,24},{275,150}},{1,{24,24},{475,250}},{1,{24,24},{225,900}},{1,{24,24},{375,350}},{1,{24,24},{550,375}},{1,{24,24},{425,175}},{1,{24,24},{600,550}},{2,{24,24},{150,175}},{1,{24,24},{925,375}},{1,{24,24},{75,350}},{1,{24,24},{525,125}},{1,{24,24},{100,425}},{1,{24,24},{825,300}},{1,{24,24},{925,325}},{1,{24,24},{450,50}},{1,{24,24},{450,450}},{1,{24,24},{500,150}},{1,{24,24},{650,925}},{1,{24,24},{775,825}},{1,{24,24},{925,825}},{1,{24,24},{550,925}},{2,{24,24},{350,75}},{1,{24,24},{600,400}},{1,{24,24},{975,225}},{1,{24,24},{725,125}},{1,{24,24},{225,100}},{1,{24,24},{25,825}},{1,{24,24},{625,925}},{1,{24,24},{300,925}},{1,{24,24},{900,500}},{1,{24,24},{225,750}},{1,{24,24},{75,200}},{1,{24,24},{975,500}},{2,{24,24},{75,25}},{1,{24,24},{200,350}},{2,{24,24},{400,50}},{1,{24,24},{800,400}},{2,{24,24},{275,100}},{1,{24,24},{775,525}},{2,{24,24},{225,0}},{1,{24,24},{225,150}},{1,{24,24},{200,375}},{1,{24,24},{75,100}},{1,{24,24},{700,125}},{1,{24,24},{675,500}},{1,{24,24},{600,450}},{1,{24,24},{200,700}},{1,{24,24},{500,300}},{1,{24,24},{125,125}},{2,{24,24},{150,225}},{1,{24,24},{725,450}},{1,{24,24},{550,300}},{1,{24,24},{275,700}},{1,{24,24},{875,100}},{1,{24,24},{300,900}},{1,{24,24},{0,725}},{1,{24,24},{650,625}},{1,{24,24},{650,125}},{1,{24,24},{225,125}},{1,{24,24},{275,450}},{2,{24,24},{250,75}},{1,{24,24},{25,250}},{1,{24,24},{75,400}},{1,{24,24},{550,600}},{1,{24,24},{900,350}},{1,{24,24},{450,150}},{1,{24,24},{825,175}},{1,{24,24},{100,675}},{2,{24,24},{175,50}},{1,{24,24},{650,325}},{1,{24,24},{350,325}},{1,{24,24},{300,325}},{1,{24,24},{75,325}},{1,{24,24},{950,375}},{1,{24,24},{725,700}},{1,{24,24},{175,25}},{1,{24,24},{575,900}},{1,{24,24},{625,75}},{1,{24,24},{350,900}},{1,{24,24},{25,525}},{1,{24,24},{100,500}},{1,{24,24},{200,200}},{1,{24,24},{800,800}},{1,{24,24},{900,775}},{1,{24,24},{650,150}},{1,{24,24},{600,325}},{1,{24,24},{125,975}},{1,{24,24},{200,800}},{1,{24,24},{875,975}},{1,{24,24},{650,25}},{1,{24,24},{225,875}},{1,{24,24},{400,150}},{1,{24,24},{425,525}},{1,{24,24},{50,175}},{2,{24,24},{75,50}},{1,{24,24},{575,725}},{1,{24,24},{775,0}},{1,{24,24},{25,925}},{2,{24,24},{150,75}},{1,{24,24},{475,300}},{1,{24,24},{50,975}},{1,{24,24},{850,0}},{2,{24,24},{75,250}},{1,{24,24},{650,700}},{1,{24,24},{825,375}},{1,{24,24},{125,0}},{1,{24,24},{75,500}},{1,{24,24},{750,450}},{1,{24,24},{400,425}},{2,{24,24},{325,50}},{1,{24,24},{800,925}},{1,{24,24},{500,125}},{1,{24,24},{975,325}},{2,{24,24},{25,125}},{1,{24,24},{425,150}},{1,{24,24},{175,375}},{1,{24,24},{950,0}},{1,{24,24},{325,375}},{1,{24,24},{800,275}},{1,{24,24},{50,425}},{1,{24,24},{300,375}},{1,{24,24},{625,700}},{1,{24,24},{0,350}},{1,{24,24},{100,250}},{1,{24,24},{750,125}},{1,{24,24},{50,450}},{1,{24,24},{425,275}},{2,{24,24},{300,25}},{1,{24,24},{475,450}},{2,{24,24},{325,25}},{1,{24,24},{250,75}},{1,{24,24},{100,200}},{1,{24,24},{25,150}},{1,{24,24},{950,100}},{1,{24,24},{850,400}},{1,{24,24},{725,750}},{1,{24,24},{500,400}},{1,{24,24},{0,425}},{1,{24,24},{0,125}},{1,{24,24},{825,0}},{1,{24,24},{0,550}},{1,{24,24},{325,850}},{1,{24,24},{500,375}},{1,{24,24},{325,50}},{1,{24,24},{325,975}},{1,{24,24},{775,500}},{1,{24,24},{625,150}},{1,{24,24},{700,250}},{1,{24,24},{425,125}},{1,{24,24},{400,100}},{1,{24,24},{975,575}},{1,{24,24},{250,425}},{2,{24,24},{300,75}},{1,{24,24},{400,200}},{1,{24,24},{350,300}},{1,{24,24},{750,850}},{1,{24,24},{575,625}},{1,{24,24},{750,475}},{1,{24,24},{450,25}},{1,{24,24},{50,75}},{2,{24,24},{25,50}},{1,{24,24},{50,900}},{1,{24,24},{525,775}},{1,{24,24},{925,125}},{1,{24,24},{75,300}},{1,{24,24},{425,700}},{1,{24,24},{350,450}},{1,{24,24},{675,450}},{1,{24,24},{350,575}},{1,{24,24},{700,425}},{1,{24,24},{375,725}},{1,{24,24},{300,875}},{1,{24,24},{50,250}},{1,{24,24},{0,325}},{1,{24,24},{150,125}},{2,{24,24},{125,150}},{1,{24,24},{625,425}},{1,{24,24},{925,250}},{1,{24,24},{225,950}},{1,{24,24},{550,900}},{1,{24,24},{900,0}},{1,{24,24},{200,600}},{1,{24,24},{275,600}},{1,{24,24},{475,275}},{1,{24,24},{100,125}},{1,{24,24},{750,825}},{1,{24,24},{775,400}},{1,{24,24},{625,100}},{1,{24,24},{575,150}},{1,{24,24},{600,650}},{2,{24,24},{125,225}},{1,{24,24},{800,875}},{1,{24,24},{775,350}},{1,{24,24},{400,375}},{1,{24,24},{450,400}},{2,{24,24},{75,225}},{1,{24,24},{275,350}},{2,{24,24},{250,175}},{1,{24,24},{800,100}},{1,{24,24},{775,650}},{1,{24,24},{50,50}},{1,{24,24},{900,575}},{1,{24,24},{750,675}},{1,{24,24},{125,400}},{1,{24,24},{925,575}},{1,{24,24},{400,75}},{1,{24,24},{350,525}},{1,{24,24},{800,350}},{1,{24,24},{575,550}},{1,{24,24},{600,50}},{2,{24,24},{250,25}},{1,{24,24},{900,600}},{1,{24,24},{525,175}},{1,{24,24},{625,475}},{1,{24,24},{75,225}},{1,{24,24},{50,600}},{1,{24,24},{100,575}},{1,{24,24},{200,0}},{1,{24,24},{450,575}},{1,{24,24},{200,450}},{2,{24,24},{350,100}},{1,{24,24},{100,300}},{1,{24,24},{850,375}},{1,{24,24},{200,325}},{1,{24,24},{50,575}},{1,{24,24},{725,525}},{1,{24,24},{0,775}},{1,{24,24},{225,700}},{1,{24,24},{625,625}},{1,{24,24},{75,725}},{1,{24,24},{25,200}},{1,{24,24},{375,225}},{1,{24,24},{50,475}},{1,{24,24},{25,550}},{1,{24,24},{525,575}},{1,{24,24},{750,100}},{1,{24,24},{200,625}},{1,{24,24},{825,700}},{1,{24,24},{900,400}},{1,{24,24},{200,250}},{1,{24,24},{100,925}},{1,{24,24},{875,275}},{1,{24,24},{50,300}},{1,{24,24},{75,650}},{1,{24,24},{675,25}},{1,{24,24},{900,550}},{1,{24,24},{775,325}},{1,{24,24},{700,725}},{1,{24,24},{675,725}},{1,{24,24},{125,75}},{2,{24,24},{125,200}},{1,{24,24},{400,450}},{1,{24,24},{875,775}},{1,{24,24},{975,775}},{1,{24,24},{925,800}},{1,{24,24},{150,400}},{1,{24,24},{100,800}},{1,{24,24},{50,325}},{2,{24,24},{475,0}},{1,{24,24},{0,800}},{1,{24,24},{375,750}},{2,{24,24},{0,450}},{2,{24,24},{25,425}},{1,{24,24},{225,825}},{1,{24,24},{925,150}},{1,{24,24},{300,425}},{1,{24,24},{225,525}},{1,{24,24},{775,75}},{1,{24,24},{200,25}},{1,{24,24},{700,225}},{1,{24,24},{150,675}},{1,{24,24},{100,650}},{2,{24,24},{125,325}},{1,{24,24},{550,825}},{1,{24,24},{250,250}},{1,{24,24},{950,950}},{1,{24,24},{725,200}},{1,{24,24},{625,125}},{1,{24,24},{200,475}},{2,{24,24},{175,275}},{1,{24,24},{450,550}},{2,{24,24},{100,25}},{1,{24,24},{825,100}},{2,{24,24},{200,250}},{1,{24,24},{25,425}},{1,{24,24},{75,950}},{1,{24,24},{250,150}},{2,{24,24},{225,225}},{2,{24,24},{100,200}},{1,{24,24},{75,525}},{1,{24,24},{400,525}},{1,{24,24},{425,325}},{1,{24,24},{175,175}},{1,{24,24},{175,0}},{1,{24,24},{300,225}},{1,{24,24},{750,375}},{1,{24,24},{850,700}},{1,{24,24},{150,300}},{1,{24,24},{975,425}},{1,{24,24},{675,950}},{1,{24,24},{225,350}},{2,{24,24},{300,150}},{1,{24,24},{350,150}},{1,{24,24},{775,200}},{1,{24,24},{450,225}},{1,{24,24},{25,300}},{1,{24,24},{225,925}},{1,{24,24},{275,0}},{2,{24,24},{325,125}},{1,{24,24},{25,750}},{2,{24,24},{375,25}},{1,{24,24},{700,625}},{1,{24,24},{625,725}},{1,{24,24},{75,475}},{1,{24,24},{75,675}},{2,{24,24},{425,25}},{1,{24,24},{775,150}},{1,{24,24},{225,250}},{1,{24,24},{925,750}},{1,{24,24},{850,325}},{1,{24,24},{900,900}},{1,{24,24},{950,525}},{1,{24,24},{875,150}},{1,{24,24},{625,800}},{1,{24,24},{350,825}},{2,{24,24},{25,400}},{2,{24,24},{50,375}},{1,{24,24},{400,875}},{2,{24,24},{100,325}},{1,{24,24},{200,425}},{1,{24,24},{500,25}},{1,{24,24},{100,450}},{1,{24,24},{875,200}},{2,{24,24},{75,350}},{1,{24,24},{775,900}},{1,{24,24},{975,175}},{2,{24,24},{150,275}},{1,{24,24},{225,25}},{1,{24,24},{725,900}},{1,{24,24},{700,325}},{1,{24,24},{400,850}},{1,{24,24},{725,25}},{1,{24,24},{775,950}},{1,{24,24},{600,900}},{2,{24,24},{225,200}},{1,{24,24},{875,675}},{1,{24,24},{75,850}},{2,{24,24},{325,100}},{1,{24,24},{175,525}},{1,{24,24},{125,425}},{1,{24,24},{700,200}},{1,{24,24},{300,50}},{1,{24,24},{725,75}},{1,{24,24},{150,750}},{2,{24,24},{175,250}},{1,{24,24},{525,475}},{1,{24,24},{675,175}},{2,{24,24},{250,100}},{1,{24,24},{425,225}},{1,{24,24},{650,500}},{2,{24,24},{425,0}},{2,{24,24},{400,25}},{1,{24,24},{475,325}},{2,{24,24},{25,375}},{1,{24,24},{175,675}},{2,{24,24},{50,175}},{1,{24,24},{325,625}},{1,{24,24},{200,150}},{2,{24,24},{0,400}},{1,{24,24},{775,700}},{1,{24,24},{975,75}},{1,{24,24},{375,900}},{1,{24,24},{25,950}},{1,{24,24},{225,400}},{1,{24,24},{975,0}},{1,{24,24},{825,150}},{2,{24,24},{100,350}},{2,{24,24},{125,275}},{1,{24,24},{800,775}},{1,{24,24},{50,650}},{1,{24,24},{25,800}},{1,{24,24},{650,750}},{2,{24,24},{100,300}},{1,{24,24},{825,650}},{1,{24,24},{100,725}},{2,{24,24},{150,250}},{1,{24,24},{500,675}},{1,{24,24},{700,25}},{2,{24,24},{25,75}},{1,{24,24},{700,675}},{2,{24,24},{175,225}},{2,{24,24},{200,200}},{1,{24,24},{25,650}},{2,{24,24},{225,175}},{1,{24,24},{550,875}},{1,{24,24},{75,975}},{1,{24,24},{725,375}},{1,{24,24},{275,550}},{2,{24,24},{275,125}},{1,{24,24},{600,150}},{1,{24,24},{25,775}},{2,{24,24},{300,100}},{1,{24,24},{800,950}},{1,{24,24},{675,850}},{1,{24,24},{525,700}},{2,{24,24},{325,75}},{1,{24,24},{250,975}},{2,{24,24},{225,25}},{1,{24,24},{350,650}},{1,{24,24},{425,200}},{2,{24,24},{400,0}},{1,{24,24},{75,450}},{1,{24,24},{100,400}},{1,{24,24},{300,300}},{2,{24,24},{0,375}},{1,{24,24},{475,800}},{1,{24,24},{75,0}},{2,{24,24},{50,325}},{1,{24,24},{725,100}},{2,{24,24},{75,300}},{2,{24,24},{25,350}},{1,{24,24},{175,700}},{1,{24,24},{450,250}},{1,{24,24},{125,500}},{1,{24,24},{250,225}},{2,{24,24},{100,275}},{1,{24,24},{375,300}},{1,{24,24},{150,800}},{1,{24,24},{425,300}},{1,{24,24},{575,650}},{1,{24,24},{75,575}},{2,{24,24},{175,200}},{1,{24,24},{975,450}},{1,{24,24},{700,950}},{1,{24,24},{175,100}},{1,{24,24},{450,500}},{1,{24,24},{200,725}},{1,{24,24},{475,50}},{1,{24,24},{25,400}},{1,{24,24},{675,125}},{1,{24,24},{475,750}},{2,{24,24},{225,150}},{2,{24,24},{125,250}},{2,{24,24},{250,125}},{1,{24,24},{325,750}},{1,{24,24},{600,350}},{1,{24,24},{475,225}},{1,{24,24},{125,750}},{2,{24,24},{125,50}},{2,{24,24},{350,25}},{1,{24,24},{475,975}},{1,{24,24},{825,950}},{1,{24,24},{750,400}},{2,{24,24},{75,175}},{1,{24,24},{25,700}},{1,{24,24},{400,0}},{2,{24,24},{0,350}},{1,{24,24},{900,225}},{1,{24,24},{475,350}},{2,{24,24},{75,275}},{1,{24,24},{525,50}},{1,{24,24},{850,450}},{1,{24,24},{500,600}},{1,{24,24},{150,275}},{1,{24,24},{100,550}},{2,{24,24},{175,175}},{1,{24,24},{100,175}},{1,{24,24},{125,175}},{1,{24,24},{900,25}},{2,{24,24},{200,150}},{1,{24,24},{250,125}},{2,{24,24},{375,50}},{1,{24,24},{250,900}},{1,{24,24},{225,575}},{2,{24,24},{125,100}},{2,{24,24},{275,75}},{2,{24,24},{100,225}},{2,{24,24},{300,50}},{2,{24,24},{100,150}},{1,{24,24},{50,625}},{1,{24,24},{0,175}},{2,{24,24},{0,325}},{2,{24,24},{350,0}},{2,{24,24},{50,275}},{1,{24,24},{0,225}},{1,{24,24},{400,275}},{1,{24,24},{475,100}},{2,{24,24},{50,250}},{1,{24,24},{600,575}},{1,{24,24},{100,275}},{1,{24,24},{0,925}},{1,{24,24},{400,825}},{2,{24,24},{175,150}},{2,{24,24},{200,125}},{2,{24,24},{100,100}},{1,{24,24},{400,725}},{1,{24,24},{150,775}},{2,{24,24},{325,0}},{1,{24,24},{50,275}},{2,{24,24},{0,300}},{2,{24,24},{25,275}},{2,{24,24},{125,175}},{1,{24,24},{275,625}},{1,{24,24},{575,775}},{2,{24,24},{150,150}},{1,{24,24},{425,400}},{1,{24,24},{575,975}},{1,{24,24},{475,900}},{1,{24,24},{700,775}},{2,{24,24},{25,300}},{1,{24,24},{700,600}},{1,{24,24},{200,900}},{2,{24,24},{250,50}},{1,{24,24},{175,75}},{1,{24,24},{825,600}},{1,{24,24},{50,800}},{1,{24,24},{225,850}},{2,{24,24},{50,125}},{1,{24,24},{925,650}},{1,{24,24},{425,375}},{1,{24,24},{625,200}},{1,{24,24},{175,50}},{1,{24,24},{600,750}},{1,{24,24},{450,525}},{2,{24,24},{275,25}},{1,{24,24},{850,675}},{2,{24,24},{300,0}},{1,{24,24},{800,850}},{1,{24,24},{850,225}},{2,{24,24},{0,275}},{1,{24,24},{425,925}},{2,{24,24},{50,225}},{1,{24,24},{525,100}},{2,{24,24},{75,200}},{2,{24,24},{100,175}},{1,{24,24},{25,725}},{2,{24,24},{125,300}},{2,{24,24},{200,75}},{1,{24,24},{775,275}},{2,{24,24},{150,125}},{1,{24,24},{325,350}},{2,{24,24},{225,50}},{1,{24,24},{300,350}},{1,{24,24},{825,825}},{1,{24,24},{800,225}},{1,{24,24},{150,450}},{2,{24,24},{275,0}},{1,{24,24},{700,975}},{2,{24,24},{25,225}},{1,{24,24},{0,0}},{1,{24,24},{175,350}},{1,{24,24},{950,750}},{1,{24,24},{675,250}},{1,{24,24},{575,300}},{1,{24,24},{225,675}},{2,{24,24},{150,100}},{2,{24,24},{175,75}},{2,{24,24},{200,50}},{1,{24,24},{950,75}},{1,{24,24},{275,100}},{1,{24,24},{925,725}},{1,{24,24},{550,325}},{2,{24,24},{250,0}},{1,{24,24},{375,50}},{1,{24,24},{900,475}},{1,{24,24},{25,850}},{1,{24,24},{500,425}},{1,{24,24},{850,775}},{2,{24,24},{75,150}},{1,{24,24},{50,950}},{1,{24,24},{475,25}},{2,{24,24},{0,225}},{1,{24,24},{500,975}},{2,{24,24},{100,125}},{1,{24,24},{750,0}},{2,{24,24},{25,25}},{1,{24,24},{625,975}},{2,{24,24},{0,200}},{1,{24,24},{925,275}},{1,{24,24},{0,275}},{1,{24,24},{100,475}},{2,{24,24},{50,150}},{1,{24,24},{325,800}},{1,{24,24},{575,75}},{2,{24,24},{75,125}},{1,{24,24},{100,525}},{2,{24,24},{175,25}},{1,{24,24},{775,375}},{1,{24,24},{200,650}},{2,{24,24},{0,175}},{1,{24,24},{625,950}},{1,{24,24},{525,325}},{1,{24,24},{75,50}},{1,{24,24},{125,900}},{1,{24,24},{75,750}},{1,{24,24},{175,925}},{1,{24,24},{450,125}},{2,{24,24},{25,150}},{2,{24,24},{75,100}},{1,{24,24},{250,575}},{1,{24,24},{750,575}},{2,{24,24},{150,25}},{1,{24,24},{500,950}},{1,{24,24},{225,450}},{2,{24,24},{375,0}},{1,{24,24},{725,300}},{2,{24,24},{175,0}},{2,{24,24},{0,150}},{2,{24,24},{50,100}},{1,{24,24},{550,500}},{1,{24,24},{150,725}},{1,{24,24},{125,525}},{1,{24,24},{50,0}},{2,{24,24},{75,75}},{1,{24,24},{875,725}},{1,{24,24},{100,100}},{1,{24,24},{625,750}},{1,{24,24},{950,875}},{2,{24,24},{125,25}},{2,{24,24},{0,125}},{1,{24,24},{700,575}},{2,{24,24},{150,0}},{1,{24,24},{975,475}},{1,{24,24},{175,475}},{2,{24,24},{50,75}},{2,{24,24},{0,100}},{1,{24,24},{425,675}},{1,{24,24},{700,75}},{1,{24,24},{650,50}},{1,{24,24},{975,625}},{1,{24,24},{175,875}},{1,{24,24},{400,975}},{1,{24,24},{575,575}},{1,{24,24},{650,275}},{1,{24,24},{325,150}},{1,{24,24},{400,650}},{2,{24,24},{0,50}},{1,{24,24},{100,350}},{2,{24,24},{200,25}},{1,{24,24},{850,475}},{2,{24,24},{75,0}},{2,{24,24},{50,0}},{1,{24,24},{50,925}},{2,{24,24},{0,0}},{1,{24,24},{375,825}},{1,{24,24},{975,950}},{1,{24,24},{350,550}},{1,{24,24},{950,975}},{1,{24,24},{50,875}},{1,{24,24},{975,675}},{1,{24,24},{425,500}},{1,{24,24},{275,725}},{2,{24,24},{150,300}},{1,{24,24},{975,925}},{1,{24,24},{900,975}},{1,{24,24},{25,275}},{1,{24,24},{625,275}},{1,{24,24},{925,950}},{1,{24,24},{975,900}},{1,{24,24},{400,125}},{1,{24,24},{175,750}},{1,{24,24},{300,250}},{1,{24,24},{200,500}},{1,{24,24},{850,825}},{1,{24,24},{850,900}},{1,{24,24},{900,950}},{1,{24,24},{975,50}},{1,{24,24},{275,800}},{1,{24,24},{500,0}},{1,{24,24},{950,900}},{1,{24,24},{425,600}},{1,{24,24},{425,450}},{1,{24,24},{25,975}},{1,{24,24},{750,275}},{1,{24,24},{150,200}},{1,{24,24},{450,0}},{1,{24,24},{50,150}},{1,{24,24},{850,975}},{1,{24,24},{525,900}},{1,{24,24},{200,850}},{1,{24,24},{925,900}},{1,{24,24},{50,500}},{1,{24,24},{850,550}},{1,{24,24},{425,775}},{1,{24,24},{25,350}},{1,{24,24},{450,950}},{1,{24,24},{600,825}},{1,{24,24},{850,950}},{1,{24,24},{925,875}},{1,{24,24},{975,825}},{2,{24,24},{100,50}},{1,{24,24},{850,925}},{1,{24,24},{375,475}},{1,{24,24},{375,200}},{1,{24,24},{875,900}},{1,{24,24},{900,875}},{1,{24,24},{950,825}},{1,{24,24},{975,800}},{1,{24,24},{800,975}},{1,{24,24},{700,275}},{1,{24,24},{775,975}},{1,{24,24},{125,275}},{1,{24,24},{150,600}},{1,{24,24},{925,925}},{1,{24,24},{875,875}},{1,{24,24},{575,750}},{1,{24,24},{675,825}},{1,{24,24},{950,800}},{1,{24,24},{825,900}},{1,{24,24},{300,150}},{1,{24,24},{850,875}},{1,{24,24},{175,225}},{1,{24,24},{750,50}},{1,{24,24},{600,800}},{1,{24,24},{850,25}},{1,{24,24},{625,300}},{1,{24,24},{900,825}},{1,{24,24},{950,775}},{1,{24,24},{800,725}},{1,{24,24},{975,750}},{1,{24,24},{325,25}},{1,{24,24},{150,975}},{1,{24,24},{750,950}},{1,{24,24},{400,50}},{1,{24,24},{400,600}},{1,{24,24},{825,875}},{1,{24,24},{275,325}},{1,{24,24},{500,850}},{1,{24,24},{500,350}},{1,{24,24},{125,950}},{1,{24,24},{525,425}},{1,{24,24},{925,775}},{1,{24,24},{800,900}},{1,{24,24},{975,725}},{1,{24,24},{400,300}},{1,{24,24},{75,425}},{1,{24,24},{100,0}},{1,{24,24},{725,950}},{1,{24,24},{625,450}},{1,{24,24},{825,850}},{1,{24,24},{775,775}},{1,{24,24},{600,775}},{1,{24,24},{375,0}},{1,{24,24},{325,175}},{1,{24,24},{750,925}},{2,{24,24},{0,425}},{1,{24,24},{950,725}},{1,{24,24},{25,0}},{1,{24,24},{600,125}},{1,{24,24},{575,325}},{1,{24,24},{975,700}},{2,{24,24},{25,325}},{1,{24,24},{625,225}},{2,{24,24},{275,175}},{1,{24,24},{775,875}},{1,{24,24},{0,850}},{1,{24,24},{850,800}},{1,{24,24},{200,400}},{1,{24,24},{900,750}},{1,{24,24},{425,725}},{1,{24,24},{525,75}},{1,{24,24},{225,175}},{1,{24,24},{650,975}},{1,{24,24},{700,925}},{1,{24,24},{975,525}},{1,{24,24},{750,875}},{1,{24,24},{275,275}},{1,{24,24},{300,725}},{1,{24,24},{675,225}},{1,{24,24},{775,850}},{1,{24,24},{550,525}},{1,{24,24},{75,375}},{1,{24,24},{400,400}},{1,{24,24},{75,800}},{1,{24,24},{550,150}},{1,{24,24},{325,100}},{1,{24,24},{650,400}},{1,{24,24},{800,825}},{1,{24,24},{825,800}},{1,{24,24},{900,150}},{1,{24,24},{425,25}},{1,{24,24},{575,600}},{1,{24,24},{900,725}},{1,{24,24},{775,50}},{1,{24,24},{925,700}},{1,{24,24},{725,325}},{1,{24,24},{950,675}},{1,{24,24},{975,650}},{1,{24,24},{450,700}},{1,{24,24},{275,225}},{1,{24,24},{500,475}},{1,{24,24},{675,925}},{1,{24,24},{725,675}},{1,{24,24},{625,500}},{1,{24,24},{775,250}},{1,{24,24},{700,900}},{1,{24,24},{500,800}},{1,{24,24},{425,100}},{1,{24,24},{850,750}},{1,{24,24},{900,700}},{1,{24,24},{0,400}},{1,{24,24},{575,450}},{1,{24,24},{225,475}},{1,{24,24},{950,650}},{2,{24,24},{50,50}},{1,{24,24},{200,100}},{1,{24,24},{250,175}},{1,{24,24},{600,975}},{1,{24,24},{950,50}},{1,{24,24},{100,375}},{1,{24,24},{425,800}},{1,{24,24},{175,850}},{1,{24,24},{550,950}},{1,{24,24},{875,650}},{1,{24,24},{625,675}},{1,{24,24},{775,800}},{1,{24,24},{475,75}},{1,{24,24},{825,750}},{1,{24,24},{75,250}},{1,{24,24},{550,75}},{1,{24,24},{225,650}},{1,{24,24},{850,725}},{1,{24,24},{500,200}},{1,{24,24},{775,475}},{1,{24,24},{250,500}},{1,{24,24},{900,675}},{1,{24,24},{525,500}},{1,{24,24},{700,650}},{1,{24,24},{300,550}},{1,{24,24},{150,250}},{1,{24,24},{950,150}},{1,{24,24},{25,225}},{1,{24,24},{250,275}},{1,{24,24},{375,75}},{1,{24,24},{650,675}},{1,{24,24},{525,0}},{1,{24,24},{950,450}},{1,{24,24},{450,775}},{1,{24,24},{875,225}},{1,{24,24},{725,850}},{2,{24,24},{175,125}},{1,{24,24},{400,675}},{1,{24,24},{600,950}},{1,{24,24},{625,650}},{1,{24,24},{975,100}},{1,{24,24},{300,25}},{1,{24,24},{650,900}},{1,{24,24},{100,600}},{1,{24,24},{675,875}},{1,{24,24},{375,975}},{1,{24,24},{125,25}},{1,{24,24},{725,825}},{1,{24,24},{25,175}},{1,{24,24},{150,950}},{1,{24,24},{825,575}},{1,{24,24},{850,575}},{1,{24,24},{950,625}},{1,{24,24},{750,250}},{1,{24,24},{800,750}},{1,{24,24},{675,425}},{1,{24,24},{375,575}},{1,{24,24},{900,50}},{1,{24,24},{825,725}},{1,{24,24},{575,400}},{2,{24,24},{250,200}},{2,{24,24},{300,125}},{1,{24,24},{425,750}},{1,{24,24},{525,200}},{1,{24,24},{475,400}},{1,{24,24},{500,450}},{1,{24,24},{100,625}},{1,{24,24},{75,75}},{1,{24,24},{925,625}},{1,{24,24},{875,125}},{1,{24,24},{550,975}},{1,{24,24},{575,0}},{1,{24,24},{550,400}},{1,{24,24},{125,150}},{1,{24,24},{300,100}},{1,{24,24},{950,250}},{2,{24,24},{25,250}},{1,{24,24},{625,900}},{1,{24,24},{650,875}},{1,{24,24},{75,825}},{1,{24,24},{700,825}},{1,{24,24},{200,275}},{1,{24,24},{675,675}},{1,{24,24},{825,325}},{1,{24,24},{725,775}},{1,{24,24},{875,75}},{1,{24,24},{625,825}},{1,{24,24},{325,600}},{1,{24,24},{700,875}},{1,{24,24},{600,500}},{1,{24,24},{400,775}},{1,{24,24},{900,625}},{1,{24,24},{800,125}},{1,{24,24},{925,600}},{1,{24,24},{950,575}},{1,{24,24},{975,550}},{1,{24,24},{150,150}},{1,{24,24},{50,825}},{1,{24,24},{675,900}},{1,{24,24},{575,925}},{1,{24,24},{625,875}},{1,{24,24},{650,850}},{1,{24,24},{900,850}},{1,{24,24},{900,425}},{1,{24,24},{725,800}},{1,{24,24},{125,775}},{1,{24,24},{450,475}},{1,{24,24},{500,250}},{1,{24,24},{150,225}},{1,{24,24},{250,875}},{1,{24,24},{900,325}},{1,{24,24},{650,0}},{1,{24,24},{75,150}},{1,{24,24},{700,800}},{1,{24,24},{775,725}},{1,{24,24},{550,0}},{1,{24,24},{150,525}},{1,{24,24},{800,700}},{1,{24,24},{375,175}},{1,{24,24},{150,575}},{1,{24,24},{250,350}},{1,{24,24},{275,400}},{2,{24,24},{450,0}},{1,{24,24},{875,625}},{1,{24,24},{950,550}},{1,{24,24},{525,950}},{1,{24,24},{525,375}},{1,{24,24},{600,875}},{1,{24,24},{625,850}},{1,{24,24},{125,300}},{1,{24,24},{500,525}},{1,{24,24},{675,800}},{1,{24,24},{250,925}},{1,{24,24},{350,250}},{2,{24,24},{200,100}},{1,{24,24},{650,650}},{1,{24,24},{225,600}},{1,{24,24},{550,725}},{2,{24,24},{75,325}},{1,{24,24},{0,575}},{1,{24,24},{950,600}},{1,{24,24},{875,0}},{1,{24,24},{25,625}},{1,{24,24},{375,800}},{1,{24,24},{325,900}},{1,{24,24},{925,550}},{1,{24,24},{825,275}},{1,{24,24},{725,925}},{1,{24,24},{575,875}},{1,{24,24},{600,850}},{1,{24,24},{750,775}},{1,{24,24},{775,300}},{1,{24,24},{650,800}},{1,{24,24},{250,675}},{1,{24,24},{425,550}},{1,{24,24},{0,75}},{1,{24,24},{700,300}},{1,{24,24},{50,775}},{1,{24,24},{150,325}},{1,{24,24},{700,750}},{1,{24,24},{175,275}},{1,{24,24},{400,950}},{1,{24,24},{600,25}},{1,{24,24},{250,325}},{1,{24,24},{750,175}},{1,{24,24},{725,725}},{1,{24,24},{350,750}},{1,{24,24},{750,700}},{1,{24,24},{825,625}},{1,{24,24},{800,650}},{1,{24,24},{275,575}},{1,{24,24},{850,600}},{1,{24,24},{925,300}},{1,{24,24},{200,750}},{1,{24,24},{875,575}},{1,{24,24},{175,775}},{1,{24,24},{850,425}},{1,{24,24},{525,925}},{1,{24,24},{200,575}},{1,{24,24},{200,525}},{1,{24,24},{450,175}},{1,{24,24},{25,25}},{1,{24,24},{350,0}},{1,{24,24},{575,700}},{1,{24,24},{925,525}},{1,{24,24},{175,550}},{1,{24,24},{950,500}},{1,{24,24},{300,400}},{1,{24,24},{0,750}},{1,{24,24},{325,525}},{1,{24,24},{450,850}},{1,{24,24},{175,425}},{1,{24,24},{450,975}},{1,{24,24},{25,500}},{1,{24,24},{100,75}},{1,{24,24},{500,925}},{2,{24,24},{250,150}},{1,{24,24},{875,950}},{1,{24,24},{650,775}},{1,{24,24},{675,750}},{1,{24,24},{575,850}},{1,{24,24},{0,650}},{1,{24,24},{800,625}},{1,{24,24},{875,550}},{1,{24,24},{900,525}},{1,{24,24},{525,525}},{1,{24,24},{925,500}},{1,{24,24},{50,675}},{2,{24,24},{200,175}},{1,{24,24},{275,125}},{1,{24,24},{675,700}},{1,{24,24},{750,800}},{1,{24,24},{375,150}},{1,{24,24},{275,650}},{1,{24,24},{425,975}},{1,{24,24},{525,25}},{1,{24,24},{500,900}},{1,{24,24},{475,925}},{1,{24,24},{950,125}},{1,{24,24},{875,925}},{1,{24,24},{425,50}},{1,{24,24},{325,725}},{1,{24,24},{175,150}},{1,{24,24},{225,200}},{1,{24,24},{75,925}},{1,{24,24},{500,225}},{1,{24,24},{500,325}},{1,{24,24},{275,50}},{1,{24,24},{750,975}},{1,{24,24},{700,700}},{1,{24,24},{600,700}},{1,{24,24},{650,225}},{1,{24,24},{300,850}},{1,{24,24},{800,600}},{1,{24,24},{575,825}},{1,{24,24},{875,525}},{1,{24,24},{625,775}},{1,{24,24},{925,400}},{2,{24,24},{0,75}},{1,{24,24},{450,300}},{1,{24,24},{750,550}},{1,{24,24},{450,925}},{1,{24,24},{875,300}},{1,{24,24},{325,775}},{1,{24,24},{900,375}},{1,{24,24},{425,875}},{1,{24,24},{250,650}},{1,{24,24},{425,575}},{1,{24,24},{750,900}},{1,{24,24},{525,850}},{1,{24,24},{575,800}},{1,{24,24},{550,475}},{1,{24,24},{875,800}},{1,{24,24},{450,825}},{1,{24,24},{675,75}},{1,{24,24},{675,575}},{1,{24,24},{800,300}},{1,{24,24},{450,75}},{1,{24,24},{950,850}},{1,{24,24},{650,725}},{1,{24,24},{975,300}},{2,{24,24},{25,175}},{1,{24,24},{300,175}},{1,{24,24},{125,850}},{2,{24,24},{200,0}},{1,{24,24},{550,50}},{1,{24,24},{525,150}},{1,{24,24},{775,600}},{1,{24,24},{325,450}},{1,{24,24},{800,575}},{1,{24,24},{825,550}},{1,{24,24},{375,25}},{1,{24,24},{850,525}},{1,{24,24},{875,500}},{1,{24,24},{425,0}},{1,{24,24},{550,775}},{1,{24,24},{125,675}},{1,{24,24},{950,25}},{1,{24,24},{975,400}},{1,{24,24},{875,375}},{1,{24,24},{125,725}},{1,{24,24},{450,900}},{1,{24,24},{475,875}},{1,{24,24},{300,500}},{1,{24,24},{525,825}},{1,{24,24},{250,200}},{1,{24,24},{650,550}},{2,{24,24},{375,75}},{1,{24,24},{975,600}},{1,{24,24},{300,750}},{1,{24,24},{725,625}},{1,{24,24},{800,550}},{1,{24,24},{225,800}},{1,{24,24},{775,575}},{1,{24,24},{850,500}},{1,{24,24},{650,450}},{1,{24,24},{875,475}},{1,{24,24},{475,150}},{1,{24,24},{450,675}},{1,{24,24},{900,450}},{1,{24,24},{225,375}},{1,{24,24},{825,525}},{1,{24,24},{50,200}},{1,{24,24},{925,425}},{1,{24,24},{950,400}},{1,{24,24},{475,700}},{1,{24,24},{250,625}},{1,{24,24},{975,375}},{1,{24,24},{375,950}},{1,{24,24},{175,600}},{1,{24,24},{350,975}},{1,{24,24},{800,500}},{1,{24,24},{825,925}},{1,{24,24},{350,950}},{1,{24,24},{450,875}},{1,{24,24},{350,475}},{1,{24,24},{825,675}},{1,{24,24},{375,425}},{1,{24,24},{725,425}},{1,{24,24},{750,425}},{1,{24,24},{225,550}},{1,{24,24},{125,550}},{1,{24,24},{75,600}},{1,{24,24},{950,425}},{1,{24,24},{125,200}},{1,{24,24},{975,250}},{1,{24,24},{25,375}},{1,{24,24},{600,725}},{1,{24,24},{625,50}},{1,{24,24},{775,100}},{1,{24,24},{550,425}},{1,{24,24},{925,200}},{1,{24,24},{850,75}},{1,{24,24},{600,525}},{1,{24,24},{725,250}},{2,{24,24},{100,75}},{1,{24,24},{775,550}},{1,{24,24},{250,0}},{1,{24,24},{225,425}},{1,{24,24},{450,375}},{1,{24,24},{825,500}},{1,{24,24},{875,450}},{1,{24,24},{375,875}},{1,{24,24},{925,475}},{1,{24,24},{975,350}},{1,{24,24},{400,500}},{1,{24,24},{375,850}},{1,{24,24},{550,675}},{1,{24,24},{400,900}},{1,{24,24},{700,500}},{1,{24,24},{500,825}},{1,{24,24},{475,825}},{1,{24,24},{825,775}},{1,{24,24},{550,750}},{1,{24,24},{375,775}},{1,{24,24},{200,825}},{1,{24,24},{750,650}},{1,{24,24},{125,575}},{1,{24,24},{700,850}},{1,{24,24},{125,350}},{1,{24,24},{375,500}},{1,{24,24},{675,625}},{1,{24,24},{425,625}},{1,{24,24},{425,950}},{1,{24,24},{200,75}},{1,{24,24},{825,475}},{1,{24,24},{400,925}},{2,{24,24},{100,250}},{1,{24,24},{250,300}},{1,{24,24},{875,425}},{1,{24,24},{775,750}},{1,{24,24},{0,375}},{1,{24,24},{300,650}},{1,{24,24},{350,700}},{1,{24,24},{150,500}},{1,{24,24},{325,950}},{1,{24,24},{350,925}},{1,{24,24},{425,850}},{1,{24,24},{525,750}},{1,{24,24},{500,775}},{1,{24,24},{600,675}},{2,{24,24},{25,100}},{1,{24,24},{200,50}},{1,{24,24},{675,600}},{1,{24,24},{725,550}},{1,{24,24},{550,575}},{1,{24,24},{275,75}},{1,{24,24},{825,450}},{1,{24,24},{925,350}},{1,{24,24},{950,325}},{1,{24,24},{400,250}},{1,{24,24},{950,200}},{1,{24,24},{250,25}},{1,{24,24},{325,925}},{1,{24,24},{675,650}},{2,{24,24},{200,225}},{1,{24,24},{275,975}},{1,{24,24},{425,475}},{1,{24,24},{475,775}},{1,{24,24},{525,725}},{1,{24,24},{150,850}},{1,{24,24},{550,700}},{1,{24,24},{650,600}},{1,{24,24},{75,700}},{1,{24,24},{750,500}},{1,{24,24},{875,700}},{1,{24,24},{925,175}},{1,{24,24},{75,900}},{1,{24,24},{0,450}},{1,{24,24},{800,450}},{1,{24,24},{200,950}},{1,{24,24},{950,300}},{1,{24,24},{975,275}},{1,{24,24},{975,850}},{1,{24,24},{150,50}},{1,{24,24},{0,50}},{1,{24,24},{875,600}},{1,{24,24},{50,125}},{1,{24,24},{350,875}},{1,{24,24},{25,75}},{1,{24,24},{500,725}},{1,{24,24},{675,200}},{1,{24,24},{25,675}},{1,{24,24},{525,450}},{1,{24,24},{400,325}},{1,{24,24},{275,175}},{1,{24,24},{150,825}},{1,{24,24},{375,925}},{1,{24,24},{700,375}},{1,{24,24},{550,275}},{1,{24,24},{600,625}},{1,{24,24},{700,150}},{1,{24,24},{625,600}},{1,{24,24},{650,575}},{1,{24,24},{125,250}},{1,{24,24},{0,950}},{1,{24,24},{475,650}},{1,{24,24},{600,275}},{1,{24,24},{575,100}},{1,{24,24},{575,275}},{1,{24,24},{775,450}},{1,{24,24},{700,525}},{1,{24,24},{800,425}},{1,{24,24},{975,975}},{1,{24,24},{0,300}},{1,{24,24},{875,350}},{1,{24,24},{675,375}},{1,{24,24},{525,600}},{1,{24,24},{150,700}},{1,{24,24},{525,225}},{1,{24,24},{225,975}},{1,{24,24},{250,950}},{1,{24,24},{700,450}},{1,{24,24},{275,925}},{1,{24,24},{375,375}},{1,{24,24},{300,450}},{1,{24,24},{350,850}},{1,{24,24},{700,175}},{1,{24,24},{950,275}},{1,{24,24},{825,400}},{1,{24,24},{350,50}},{1,{24,24},{925,25}},{1,{24,24},{400,800}},{1,{24,24},{500,275}},{1,{24,24},{450,750}},{2,{24,24},{50,25}},{1,{24,24},{975,150}},{1,{24,24},{625,350}},{1,{24,24},{525,675}},{1,{24,24},{200,775}},{1,{24,24},{650,100}},{1,{24,24},{550,650}},{1,{24,24},{525,625}},{1,{24,24},{625,575}},{1,{24,24},{600,600}},{1,{24,24},{0,875}},{1,{24,24},{675,525}},{1,{24,24},{675,350}},{1,{24,24},{475,0}},{1,{24,24},{150,75}},{1,{24,24},{550,800}},{1,{24,24},{125,375}},{1,{24,24},{150,900}},{1,{24,24},{900,250}},{1,{24,24},{850,350}},{1,{24,24},{275,375}},{1,{24,24},{875,325}},{1,{24,24},{450,100}},{1,{24,24},{0,250}},{1,{24,24},{600,925}},{1,{24,24},{900,300}},{1,{24,24},{450,200}},{1,{24,24},{275,900}},{1,{24,24},{650,475}},{1,{24,24},{250,400}},{1,{24,24},{150,425}},{1,{24,24},{600,250}},{1,{24,24},{175,725}},{1,{24,24},{850,625}},{1,{24,24},{325,225}},{1,{24,24},{225,500}},{1,{24,24},{900,650}},{1,{24,24},{450,725}},{1,{24,24},{550,175}},{1,{24,24},{550,125}},{1,{24,24},{125,600}},{1,{24,24},{0,200}},{1,{24,24},{150,100}},{1,{24,24},{525,650}},{1,{24,24},{550,625}},{1,{24,24},{625,550}},{1,{24,24},{250,850}},{1,{24,24},{700,475}},{1,{24,24},{825,350}},{1,{24,24},{25,600}},{1,{24,24},{375,325}},{1,{24,24},{700,0}},{1,{24,24},{125,925}},{1,{24,24},{450,625}},{1,{24,24},{600,75}},{1,{24,24},{550,100}},{1,{24,24},{100,225}},{1,{24,24},{350,775}},{1,{24,24},{675,100}},{1,{24,24},{450,275}},{1,{24,24},{875,850}},{1,{24,24},{400,625}},{1,{24,24},{975,200}},{1,{24,24},{825,425}},{1,{24,24},{175,650}},{1,{24,24},{100,850}},{1,{24,24},{950,700}},{1,{24,24},{175,125}},{1,{24,24},{100,50}},{1,{24,24},{775,625}},{1,{24,24},{125,50}},{1,{24,24},{850,150}},{1,{24,24},{50,25}},{1,{24,24},{325,825}},{1,{24,24},{350,800}},{1,{24,24},{400,750}},{1,{24,24},{275,875}},{1,{24,24},{300,125}},{1,{24,24},{800,0}},{1,{24,24},{650,950}},{1,{24,24},{550,550}},{1,{24,24},{500,650}},{1,{24,24},{325,475}},{1,{24,24},{475,725}},{2,{24,24},{125,0}},{1,{24,24},{475,600}},{1,{24,24},{425,650}},{2,{24,24},{150,50}},{1,{24,24},{200,300}},{1,{24,24},{850,300}},{1,{24,24},{0,100}},{1,{24,24},{925,225}},{1,{24,24},{325,275}},{1,{24,24},{775,25}},{1,{24,24},{500,75}},{1,{24,24},{100,825}},{1,{24,24},{725,975}},{1,{24,24},{375,275}},{1,{24,24},{775,425}},{1,{24,24},{300,525}},{1,{24,24},{575,25}},{1,{24,24},{275,850}},{1,{24,24},{575,200}},{1,{24,24},{300,825}},{1,{24,24},{725,650}},{2,{24,24},{225,100}},{1,{24,24},{675,550}},{1,{24,24},{500,625}},{1,{24,24},{800,475}},{2,{24,24},{275,50}},{1,{24,24},{800,325}},{1,{24,24},{850,275}},{1,{24,24},{975,125}},{1,{24,24},{875,250}},{1,{24,24},{950,175}},{1,{24,24},{275,825}},{1,{24,24},{800,375}},{1,{24,24},{600,225}},{1,{24,24},{850,650}},{1,{24,24},{375,400}},{1,{24,24},{225,0}},{1,{24,24},{275,25}},{1,{24,24},{750,300}},{2,{24,24},{150,200}},{1,{24,24},{475,200}},{1,{24,24},{475,625}},{1,{24,24},{400,225}},{2,{24,24},{25,0}},{1,{24,24},{225,50}},{1,{24,24},{475,675}},{1,{24,24},{600,200}},{1,{24,24},{375,250}},{1,{24,24},{475,375}},{1,{24,24},{450,650}},{1,{24,24},{350,500}},{1,{24,24},{650,825}},{1,{24,24},{925,100}},{1,{24,24},{300,600}},{1,{24,24},{200,225}},{1,{24,24},{125,875}},{1,{24,24},{25,125}},{1,{24,24},{150,925}},{1,{24,24},{225,325}},{1,{24,24},{700,100}},{1,{24,24},{525,300}},{1,{24,24},{175,900}},{1,{24,24},{150,375}},{1,{24,24},{200,875}},{1,{24,24},{800,250}},{1,{24,24},{300,575}},{1,{24,24},{850,250}},{1,{24,24},{75,25}},{1,{24,24},{675,0}},{2,{24,24},{225,75}},{1,{24,24},{325,675}},{1,{24,24},{800,525}},{1,{24,24},{300,775}},{1,{24,24},{350,725}},{1,{24,24},{225,775}},{1,{24,24},{650,525}},{1,{24,24},{675,475}},{1,{24,24},{375,700}},{1,{24,24},{350,200}},{1,{24,24},{25,900}},{1,{24,24},{525,550}},{1,{24,24},{375,125}},{1,{24,24},{625,525}},{1,{24,24},{575,500}},{1,{24,24},{600,475}},{1,{24,24},{250,525}},{1,{24,24},{925,75}},{1,{24,24},{200,125}},{1,{24,24},{675,400}},{1,{24,24},{500,700}},{1,{24,24},{275,750}},{1,{24,24},{450,600}},{1,{24,24},{25,50}},{1,{24,24},{675,300}},{1,{24,24},{900,175}},{1,{24,24},{350,75}},{1,{24,24},{525,875}},{1,{24,24},{725,875}},{1,{24,24},{725,475}},{1,{24,24},{250,50}},{2,{24,24},{100,0}},{1,{24,24},{900,925}},{2,{24,24},{50,400}},{1,{24,24},{250,800}},{1,{24,24},{750,75}},{1,{24,24},{550,350}},{1,{24,24},{800,175}},{1,{24,24},{825,75}},{1,{24,24},{275,775}},{1,{24,24},{300,975}},{1,{24,24},{350,125}},{1,{24,24},{475,125}},{1,{24,24},{125,450}},{1,{24,24},{725,0}},{1,{24,24},{750,600}},{1,{24,24},{250,475}},{1,{24,24},{350,350}},{1,{24,24},{375,675}},{1,{24,24},{725,350}},{1,{24,24},{725,575}},{1,{24,24},{550,25}},{1,{24,24},{750,325}},{1,{24,24},{500,550}},{1,{24,24},{0,25}},{1,{24,24},{575,475}},{1,{24,24},{700,350}},{1,{24,24},{400,700}},{1,{24,24},{825,225}},{1,{24,24},{850,200}},{1,{24,24},{875,175}},{1,{24,24},{50,725}},{1,{24,24},{300,0}},{1,{24,24},{475,425}},{1,{24,24},{875,750}},{1,{24,24},{150,875}},{1,{24,24},{225,300}},{1,{24,24},{350,100}},{1,{24,24},{325,700}},{1,{24,24},{175,250}},{1,{24,24},{375,650}},{1,{24,24},{475,550}},{1,{24,24},{350,675}},{1,{24,24},{300,625}},{1,{24,24},{900,200}},{1,{24,24},{600,425}},{1,{24,24},{450,425}},{1,{24,24},{650,375}},{1,{24,24},{625,25}},{1,{24,24},{50,550}},{1,{24,24},{625,250}},{1,{24,24},{500,100}},{1,{24,24},{500,175}},{1,{24,24},{250,450}},{2,{24,24},{175,100}},{1,{24,24},{975,875}},{1,{24,24},{100,950}},{1,{24,24},{825,200}},{1,{24,24},{650,175}},{1,{24,24},{850,175}},{1,{24,24},{325,75}},{1,{24,24},{300,800}},{1,{24,24},{175,575}},{1,{24,24},{900,125}},{1,{24,24},{300,275}},{1,{24,24},{100,900}},{1,{24,24},{375,100}},{1,{24,24},{175,825}},{1,{24,24},{175,300}},{1,{24,24},{250,750}},{1,{24,24},{275,250}},{1,{24,24},{400,175}},{1,{24,24},{925,975}},{1,{24,24},{300,700}},{1,{24,24},{550,450}},{2,{24,24},{350,50}},{1,{24,24},{775,925}},{1,{24,24},{675,150}},{1,{24,24},{500,875}},{1,{24,24},{475,525}},{1,{24,24},{500,500}},{1,{24,24},{575,425}},{1,{24,24},{625,375}},{1,{24,24},{725,275}},{1,{24,24},{600,300}},{1,{24,24},{275,200}},{1,{24,24},{350,425}},{1,{24,24},{775,225}},{1,{24,24},{800,200}},{1,{24,24},{675,325}},{1,{24,24},{800,675}},{1,{24,24},{725,500}},{1,{24,24},{975,25}},{1,{24,24},{0,975}},{1,{24,24},{450,325}},{1,{24,24},{175,200}},{1,{24,24},{575,525}},{1,{24,24},{225,275}},{1,{24,24},{350,25}},{1,{24,24},{700,550}},{1,{24,24},{100,875}},{1,{24,24},{325,250}},{1,{24,24},{175,800}},{1,{24,24},{250,725}},{1,{24,24},{850,100}},{1,{24,24},{300,675}},{1,{24,24},{325,650}},{1,{24,24},{800,50}},{1,{24,24},{375,600}},{1,{24,24},{675,775}},{1,{24,24},{425,250}},{1,{24,24},{575,225}},{1,{24,24},{325,500}},{1,{24,24},{475,175}},{1,{24,24},{400,575}},{1,{24,24},{125,650}},{1,{24,24},{75,275}},{1,{24,24},{600,375}},{1,{24,24},{725,600}},{1,{24,24},{750,150}},{1,{24,24},{925,50}},{1,{24,24},{850,125}},{1,{24,24},{75,875}},{1,{24,24},{525,350}},{1,{24,24},{175,625}},{1,{24,24},{250,700}},{1,{24,24},{100,150}},{1,{24,24},{175,400}},{1,{24,24},{275,675}},{1,{24,24},{275,475}},{1,{24,24},{450,800}},{1,{24,24},{250,100}},{1,{24,24},{400,550}},{1,{24,24},{575,350}},{1,{24,24},{275,500}},{1,{24,24},{475,475}},{1,{24,24},{75,550}},{1,{24,24},{900,800}},{1,{24,24},{575,950}},{1,{24,24},{475,950}},{1,{24,24},{575,375}},{1,{24,24},{650,300}},{1,{24,24},{675,275}},{1,{24,24},{725,225}},{1,{24,24},{775,175}},{1,{24,24},{825,125}},{1,{24,24},{250,375}},{1,{24,24},{800,150}},{1,{24,24},{325,200}},{1,{24,24},{125,800}},{1,{24,24},{725,400}},{1,{24,24},{375,550}},{2,{24,24},{25,200}},{1,{24,24},{50,850}},{1,{24,24},{525,400}},{1,{24,24},{175,975}},{2,{24,24},{0,250}},{2,{24,24},{50,350}},{1,{24,24},{400,350}},{1,{24,24},{150,0}},{1,{24,24},{925,0}},{1,{24,24},{25,875}},{1,{24,24},{950,350}},{2,{24,24},{125,125}},{1,{24,24},{350,225}},{1,{24,24},{325,575}},{1,{24,24},{375,525}},{1,{24,24},{225,725}},{1,{24,24},{125,325}},{1,{24,24},{325,0}},{1,{24,24},{675,975}},{1,{24,24},{150,550}},{1,{24,24},{25,325}},{1,{24,24},{650,200}},{1,{24,24},{650,250}},{1,{24,24},{725,175}},{1,{24,24},{900,75}},{1,{24,24},{775,125}},{1,{24,24},{25,475}},{1,{24,24},{875,25}},{1,{24,24},{275,425}},{1,{24,24},{725,150}},{1,{24,24},{850,50}},{1,{24,24},{525,975}},{1,{24,24},{100,775}},{1,{24,24},{200,675}},{1,{24,24},{325,550}},{1,{24,24},{550,225}},{1,{24,24},{75,625}},{2,{24,24},{75,375}},{1,{24,24},{625,400}},{1,{24,24},{900,100}},{2,{24,24},{50,200}},{1,{24,24},{825,50}},{1,{24,24},{75,775}},{1,{24,24},{750,625}},{1,{24,24},{225,625}},{1,{24,24},{150,175}},{1,{24,24},{750,350}},{1,{24,24},{875,825}},{1,{24,24},{200,975}},{1,{24,24},{350,625}},{1,{24,24},{825,25}},{1,{24,24},{0,675}},{1,{24,24},{50,700}},{1,{24,24},{0,825}},{1,{24,24},{125,700}},{1,{24,24},{750,725}},{1,{24,24},{375,450}},{1,{24,24},{575,250}},{1,{24,24},{950,475}},{1,{24,24},{575,125}},{1,{24,24},{550,200}},{1,{24,24},{50,750}},{1,{24,24},{150,650}},{1,{24,24},{100,25}},{1,{24,24},{250,550}},{1,{24,24},{275,525}},{1,{24,24},{525,275}},{1,{24,24},{325,400}},{1,{24,24},{950,225}},{1,{24,24},{550,250}},{1,{24,24},{700,400}},{1,{24,24},{325,875}},{1,{24,24},{150,475}},{1,{24,24},{575,675}},{1,{24,24},{150,625}},{1,{24,24},{650,425}},{1,{24,24},{300,475}},{1,{24,24},{50,525}},{1,{24,24},{525,250}},{1,{24,24},{600,175}},{1,{24,24},{675,50}},{1,{24,24},{725,50}},{1,{24,24},{750,25}},{1,{24,24},{125,225}},{1,{24,24},{0,500}},{1,{24,24},{475,850}},{1,{24,24},{200,550}},{1,{24,24},{0,150}},{1,{24,24},{125,475}},{1,{24,24},{400,475}},{1,{24,24},{350,600}},{1,{24,24},{350,400}},{1,{24,24},{625,175}},{1,{24,24},{275,150}},{1,{24,24},{875,50}},{1,{24,24},{575,175}},{1,{24,24},{700,50}},{1,{24,24},{50,100}},{1,{24,24},{800,25}},{1,{24,24},{350,375}},{1,{24,24},{450,350}},{1,{24,24},{225,225}},{1,{24,24},{650,75}},{1,{24,24},{0,700}},{1,{24,24},{0,475}},{1,{24,24},{625,325}},{1,{24,24},{600,100}},{1,{24,24},{525,800}},{1,{24,24},{900,275}},{1,{24,24},{250,825}},{1,{24,24},{325,325}},{1,{24,24},{150,350}},{1,{24,24},{300,950}},{1,{24,24},{750,750}},{1,{24,24},{0,625}},{2,{24,24},{125,75}},{1,{24,24},{325,300}},{1,{24,24},{350,275}},{1,{24,24},{850,850}},{1,{24,24},{625,0}},{1,{24,24},{0,600}},{1,{24,24},{25,575}},{1,{24,24},{575,50}},{1,{24,24},{175,950}},{1,{24,24},{600,0}},{1,{24,24},{75,175}},{1,{24,24},{425,350}},{1,{24,24},{275,300}},{1,{24,24},{50,225}},{1,{24,24},{475,575}},{1,{24,24},{275,950}},{1,{24,24},{400,25}},{1,{24,24},{500,575}},{1,{24,24},{0,525}},{1,{24,24},{950,925}},{1,{24,24},{350,175}},{1,{24,24},{125,625}},{1,{24,24},{175,325}},{1,{24,24},{425,75}},{1,{24,24},{25,450}},{1,{24,24},{250,775}},{1,{24,24},{100,975}},{1,{24,24},{925,675}},{1,{24,24},{200,175}},{2,{24,24},{225,125}},{1,{24,24},{225,75}},{1,{24,24},{125,100}}}}}
 local iconIndices: { string } = icons[1]
 local idIndices: { string } = icons[2]
 local iconRegistry: { [number]: { number | { number } } } = icons[3]
@@ -17297,22 +17183,22 @@ do
 									task.wait()
 								until game:IsLoaded()
 
-								copyright = "Copyright (c) 2026 Project Resonance. All rights reserved."
+								copyright = "Copyright (c) 2026 Project Nexxyre Lite. All rights reserved."
 
 								StarterGui = game:GetService("StarterGui")
 
 								fn17 = function(arg, arg2, arg3)
 									StarterGui:SetCore("SendNotification", {
-										Title = arg or "Resonance",
+										Title = arg or "Nexxyre Lite",
 										Text = arg2 or "Notification",
 										Duration = arg3 or 5,
-										Icon = "rbxassetid://79685990879972",
+										Icon = "rbxassetid://110359575866013",
 									})
 								end
 
 								placeId = game.PlaceId
 								if placeId ~= 6961824067 then
-									fn17("Resonance", "This game is not supported; couldn't start the script", 3)
+									fn17("Nexxyre Lite", "This game is not supported; couldn't start the script", 3)
 									return
 								end
 
@@ -17360,7 +17246,7 @@ do
 						end
 
 						if not lib3 then
-							fn17("Resonance", "Failed to load the UI Library! GitHub might be down/blocked by your ISP. Try using a VPN!", 5)
+							fn17("Nexxyre Lite", "Failed to load the UI Library! GitHub might be down/blocked by your ISP. Try using a VPN!", 5)
 							getgenv().ResonanceRunning = false
 							return
 						end
@@ -17501,7 +17387,7 @@ do
 						tbl6.Corner.CornerRadius = UDim.new(1, 0)
 						tbl6.Corner.Parent = tbl6.Frame
 						v21 = nil
-						n34 = 97643101798871
+						n34 = 133336949793666
 						n35 = 1
 						tbl7 = nil
 
@@ -17511,11 +17397,11 @@ do
 							end
 
 							lib:Notify({
-								Title = arg2 or "Resonance",
+								Title = arg2 or "Nexxyre Lite",
 								Description = arg,
 								Time = arg4 or 5,
 								SoundId = arg3 or n34,
-								BigIcon = "rbxassetid://79685990879972",
+								BigIcon = "rbxassetid://110359575866013",
 								Volume = n35,
 								IconColor = Color3.new(1, 1, 1),
 							})
@@ -17690,7 +17576,7 @@ do
 							AspectRatio = 1,
 							TeleportLocation = workspace.Waypoints.BlueHouse,
 							SoundsExternalDelay = 0.1,
-							CustomNotificationSound = "97643101798871",
+							CustomNotificationSound = "133336949793666",
 							ShiftLockKey = "LeftAlt",
 							IsBarrierBroken = false,
 							LagLines = 11,
@@ -19036,7 +18922,7 @@ do
 			getgenv().SnowballDragCleanup = snowballCleanup
 		end
 
-							copyright = "Copyright (c) 2026 Project Resonance. All rights reserved."
+							copyright = "Copyright (c) 2026 Project Nexxyre Lite. All rights reserved."
 
 							tbl12.NotifyEvent = function(arg, arg2, arg3)
 								local notificationSettings = tbl7.NotificationSettings
@@ -20535,7 +20421,7 @@ end
 										local ok, result = pcall(v25.Callback, v25.Player)
 
 										if not ok then
-											warn(("[Resonance] %s failed: %s"):format(arg, tostring(result)))
+											warn(("[Nexxyre Lite] %s failed: %s"):format(arg, tostring(result)))
 										end
 
 										task.wait()
@@ -31006,7 +30892,7 @@ end
 			kickServerState.Running = false
 
 			if not ok then
-				warn("[Resonance] Target Kick Server failed: " .. tostring(result))
+				warn("[Nexxyre Lite] Target Kick Server failed: " .. tostring(result))
 			end
 
 			return ok and #tbl17 > 0
@@ -31841,11 +31727,11 @@ end
 			tbl12.UpdateServerHopButton()
 
 			local v22 = lib:Notify({
-				Title = "Resonance",
+				Title = "Nexxyre Lite",
 				Description = "Attempting to serverhop..",
 				Persist = true,
 				SoundId = n34,
-				BigIcon = "rbxassetid://79685990879972",
+				BigIcon = "rbxassetid://110359575866013",
 				Volume = n35,
 				IconColor = Color3.new(1, 1, 1),
 			})
@@ -32243,7 +32129,7 @@ end
 
 			local function fn21(arg8)
 				if tbl12.IsProtectedPlayer(arg8) then
-					return fn18("This player has Resonance immunity.")
+					return fn18("This player has Nexxyre Lite immunity.")
 				end
 
 				if not flag13 then
@@ -32332,7 +32218,7 @@ end
 			local ok, result = pcall(arg2, arg3)
 
 			if not ok then
-				warn(("[Resonance] %s failed: %s"):format(arg, tostring(result)))
+				warn(("[Nexxyre Lite] %s failed: %s"):format(arg, tostring(result)))
 			end
 		end
 
@@ -34607,7 +34493,7 @@ Escape Timer: %*]]
 
 						if tbl8.AutoReset then
 							if tbl9.KickFlags >= 4 and tbl8.AutoLeave then
-								return localPlayer:Kick("Resonance (Auto Reset)\nAvoided Kick")
+								return localPlayer:Kick("Nexxyre Lite (Auto Reset)\nAvoided Kick")
 							end
 							local v22, v23, v24 = tbl12.Char()
 
@@ -35825,13 +35711,13 @@ Escape Timer: %*]]
 		lib.ForceCheckbox = true
 
 		v19 = lib:CreateWindow({
-			Title = "<b>Resonance</b>",
-			Footer = ("<b>Project Resonance %* | FTAP</b>"):format("v2.9"),
+			Title = "<b>Nexxyre Lite</b>",
+			Footer = ("<b>Project Nexxyre Lite %* | FTAP</b>"):format("v2.9"),
 			ToggleKeybind = Enum.KeyCode.RightShift,
 			Center = true,
 			AutoShow = true,
 			EnableSidebarResize = true,
-			Icon = 79685990879972,
+			Icon = 110359575866013,
 			IconSize = UDim2.fromOffset(32, 32),
 			CornerRadius = 6,
 			Compact = true,
@@ -35908,7 +35794,7 @@ Escape Timer: %*]]
 			label.Position = UDim2.fromOffset(viewportSize.X * 0.5, viewportSize.Y * 0.8)
 		end
 
-		Watermark = lib:AddDraggableLabel("Resonance", 79685990879972)
+		Watermark = lib:AddDraggableLabel("Nexxyre Lite", 110359575866013)
 		Watermark:SetVisible(true)
 
 		task.spawn(function()
@@ -35922,7 +35808,7 @@ Escape Timer: %*]]
 				local floor = math.floor
 				local dataPing = Stats2.Network.ServerStatsItem["Data Ping"]
 				local getValue = dataPing.GetValue
-				setText(v23, ("Resonance %s | %s fps | %s ms"):format("v2.9", math.floor(Stats2.Workspace.Heartbeat:GetValue()), floor(getValue(dataPing))))
+				setText(v23, ("Nexxyre Lite %s | %s fps | %s ms"):format("v2.9", math.floor(Stats2.Workspace.Heartbeat:GetValue()), floor(getValue(dataPing))))
 				task.wait(1)
 			end
 		end)
@@ -35935,7 +35821,7 @@ Escape Timer: %*]]
 			Target = v19:AddTab("<b>Target</b>", "crosshair", "Single/multiple target actions"),
 			Blobman = v19:AddTab("<b>Blobman</b>", "venetian-mask", "Single/multiple Blobman target actions"),
 			Toys = v19:AddTab("<b>Toys</b>", "shapes", "Actions you can do with Toys"),
-			Snowball = v19:AddTab("<b>Snowball</b>", "snowflake", "Bola de neve grande na montanha"),
+			Funs = v19:AddTab("<b>Funs</b>", "rocket", "Bola de neve, Superman e soco"),
 			Visual = v19:AddTab("<b>Visual</b>", "eye", "Stuff only you can see"),
 			AutoClicker = v19:AddTab("<b>Auto-Clicker</b>", "mouse-pointer-click", "Make figures out of players"),
 			Keybinds = v19:AddTab("<b>Keybinds</b>", "keyboard", "Keybinds you can press for specific action"),
@@ -35944,8 +35830,45 @@ Escape Timer: %*]]
 			Settings = v19:AddTab("<b>Settings</b>", "settings", "GUI Settings"),
 		}
 
+		do
+			-- pontinho verde na aba Funs (novidades)
+			local funsButton = tbl15.Funs and tbl15.Funs.Button
+			if funsButton then
+				local dot = Instance.new("Frame")
+				dot.Name = "NewDot"
+				dot.Position = UDim2.fromOffset(29, 5)
+				dot.Size = UDim2.fromOffset(7, 7)
+				dot.BackgroundColor3 = Color3.fromRGB(74, 222, 128)
+				dot.BorderSizePixel = 0
+				dot.ZIndex = 2
+				local dotCorner = Instance.new("UICorner")
+				dotCorner.CornerRadius = UDim.new(1, 0)
+				dotCorner.Parent = dot
+				dot.Parent = funsButton
+			end
+		end
+
+		local function addNewBadge(groupbox)
+			if not groupbox or not groupbox.Holder then
+				return
+			end
+			local label = nil
+			for _, descendant in ipairs(groupbox.Holder:GetDescendants()) do
+				if descendant:IsA("TextLabel") and descendant.Text == groupbox.Name then
+					label = descendant
+					break
+				end
+			end
+			if not label then
+				return
+			end
+			label.RichText = true
+			label.Text = groupbox.Name .. ' <font size="9" color="#4ade80">new</font>'
+		end
+
 	do
-		local SnowballBox = tbl15.Snowball:AddLeftGroupbox("Bola de neve", "snowflake")
+		local SnowballBox = tbl15.Funs:AddLeftGroupbox("Bola de neve", "snowflake")
+		addNewBadge(SnowballBox)
 		SnowballBox:AddLabel("Gera uma bola de neve grande na montanha e controla ela de longe.")
 
 		SnowballBox:AddButton({
@@ -36015,10 +35938,8 @@ Escape Timer: %*]]
 		end
 		Greetings:AddLabel({ Text = ("%s, <b>%s</b> "):format(greeting, localPlayer.DisplayName), DoesWrap = true })
 		Greetings:AddDivider()
-		Greetings:AddLabel({ Text = "Welcome to <b><font color=\"#fffb00\">Resonance</font></b>", DoesWrap = true })
-		Greetings:AddLabel({ Text = "Maintained and developed by: <font color=\"#baa4ff\">marshel (@t0c9)</font>", DoesWrap = true })
-		Greetings:AddLabel({ Text = "Thanks for buying! Your license is <b>lifetime</b>", DoesWrap = true })
-        Greetings:AddLabel({ Text = "<font color=\"#baa4ff\">кряк это плохо мне вообщем жалко маршела то что его труды взяли и слили by: doomguy (knightsouls)</font>", DoesWrap = true })
+		Greetings:AddLabel({ Text = "Welcome to <b><font color=\"#ff2400\">Nexxyre Lite</font></b>", DoesWrap = true })
+		Greetings:AddLabel({ Text = "Developed by: <font color=\"#baa4ff\">elixe (@Izimfumbejt)</font>", DoesWrap = true })
 	end
 
 		do
@@ -36639,6 +36560,7 @@ Escape Timer: %*]]
 			local AnimS = Animations:AddSlider("AnimS", { Text = "Animation Speed", Default = 1, Min = 0, Max = 100 })
 			local v22 = nil
 			local str5 = "Struggle"
+			local supermanStop
 
 			local function fn21()
 				if v22 then
@@ -36649,6 +36571,9 @@ Escape Timer: %*]]
 			end
 
 			local function fn22(arg)
+				if supermanStop then
+					supermanStop(false, true)
+				end
 				fn21()
 				if not (toggles.AnimationToggle and toggles.AnimationToggle.Value) then
 					return
@@ -36718,6 +36643,968 @@ Escape Timer: %*]]
 					fn22(AnimationToPlay.Value)
 				end
 			end)
+
+			-- ===== Superman (voo com pose) =====
+			-- Voo fisico: BodyVelocity + BodyGyro + PlatformStand (mesma base do
+			-- Flight), com os mesmos controles: WASD voa, Espaco sobe, Ctrl/Shift
+			-- desce. A pose e montada nas juntas (Motor6D.Transform) do
+			-- personagem local e o corpo e inclinado pelo BodyGyro. O Humanoid
+			-- fica em PlatformStand, entao nao puxa, nao trava e nao treme.
+			local supermanActive = false
+			local supermanStopping = false
+			local supermanStopToast = false
+			local supermanStopClock = 0
+			local supermanCharacter = nil
+			local supermanRoot = nil
+			local supermanJoints = nil
+			local supermanRig = "R6"
+			local supermanConnections = {}
+			local supermanLastClock = 0
+			local supermanPoseTime = 0
+			local supermanLegPhase = 0
+			local supermanLegAmt = 0
+			local supermanVelocityMover = nil
+			local supermanGyroMover = nil
+			local supermanVel = Vector3.zero
+			local supermanHeading = Vector3.new(0, 0, -1)
+			local supermanPitch = 0
+			local supermanRoll = 0
+			local supermanYaw = 0
+			local supermanTakeoffUntil = 0
+			local supermanRayParams = nil
+			local supermanControl = nil
+			local supermanFinish
+			local supermanStopAnim
+			local supermanSkipLanding = false
+			local supermanAntiKickSaved = nil
+			local standActive = false
+			local standToken = nil
+			local standCancel = nil
+
+			local SUPERMAN_PITCH_LEVEL = math.rad(-82)
+			local SUPERMAN_HOVER_CLEARANCE = 7
+			local SUPERMAN_TAKEOFF_SPEED = 30
+			-- Animacao R6 usada no voo (ja publicada no catalogo, nao precisa publicar).
+			-- Levitate (313762630). Troque o numero por outra da lista de animacoes se quiser.
+			-- Vazio = usa a pose local (so voce ve).
+			local SUPERMAN_FLY_ANIM_ID = "313762630"
+			local supermanAnimTrack = nil
+			local supermanLookRemote = nil
+			local supermanLookOrig = nil
+			local supermanLookClock = 0
+			local supermanLookCycle = 0
+			local supermanLookDesired = nil
+			local supermanRestoreGeneration = 0
+			local supermanRestoreConn = nil
+
+			local function supermanDisconnect()
+				for _, connection in ipairs(supermanConnections) do
+					pcall(function() connection:Disconnect() end)
+				end
+				table.clear(supermanConnections)
+			end
+
+			local function supermanDestroyMovers()
+				if supermanVelocityMover then
+					pcall(function() supermanVelocityMover:Destroy() end)
+					supermanVelocityMover = nil
+				end
+				if supermanGyroMover then
+					pcall(function() supermanGyroMover:Destroy() end)
+					supermanGyroMover = nil
+				end
+			end
+
+			local function supermanCreateMovers(root)
+				supermanDestroyMovers()
+				local velocityMover = Instance.new("BodyVelocity")
+				velocityMover.Name = "SupermanVelocity"
+				velocityMover.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+				velocityMover.Velocity = Vector3.zero
+				velocityMover.Parent = root
+				local gyroMover = Instance.new("BodyGyro")
+				gyroMover.Name = "SupermanGyro"
+				gyroMover.P = 90000
+				gyroMover.D = 1000
+				gyroMover.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+				gyroMover.CFrame = root.CFrame
+				gyroMover.Parent = root
+				supermanVelocityMover = velocityMover
+				supermanGyroMover = gyroMover
+			end
+
+			local function supermanResetJoints()
+				if supermanJoints then
+					for _, joint in pairs(supermanJoints) do
+						if typeof(joint) == "Instance" and joint:IsA("Motor6D") then
+							pcall(function()
+								joint.Transform = CFrame.new()
+							end)
+						end
+					end
+				end
+				supermanJoints = nil
+			end
+
+			local function supermanPlayAnim()
+				local id = tostring(SUPERMAN_FLY_ANIM_ID):match("%d+")
+				if not id then
+					return
+				end
+				local character = supermanCharacter or localPlayer.Character
+				local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+				local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+				if not animator then
+					return
+				end
+				supermanStopAnim()
+				local animation = Instance.new("Animation")
+				animation.AnimationId = "rbxassetid://" .. id
+				local track = animator:LoadAnimation(animation)
+				track.Priority = Enum.AnimationPriority.Action2
+				track.Looped = true
+				track:Play()
+				supermanAnimTrack = track
+			end
+
+			local function supermanGetCharacter()
+				local character = localPlayer.Character
+				if not character then
+					return nil
+				end
+				local humanoid = character:FindFirstChildOfClass("Humanoid")
+				local root = character:FindFirstChild("HumanoidRootPart")
+				if not humanoid or humanoid.Health <= 0 or not root or not root:IsA("BasePart") then
+					return nil
+				end
+				return character, humanoid, root
+			end
+
+			local function supermanGatherJoints(character)
+				local motors = {}
+				for _, d in ipairs(character:GetDescendants()) do
+					if d:IsA("Motor6D") then
+						motors[d.Name] = d
+					end
+				end
+				local map = {}
+				local r6 = motors["Right Shoulder"] and motors["Left Shoulder"]
+				if r6 then
+					map.rightArm = motors["Right Shoulder"]
+					map.leftArm = motors["Left Shoulder"]
+					map.rightLeg = motors["Right Hip"]
+					map.leftLeg = motors["Left Hip"]
+					map.neck = motors["Neck"]
+					return map, "R6"
+				end
+				map.rightArm = motors["RightShoulder"]
+				map.leftArm = motors["LeftShoulder"]
+				map.rightLeg = motors["RightHip"]
+				map.leftLeg = motors["LeftHip"]
+				map.neck = motors["Neck"]
+				for _, name in ipairs({ "RootJoint", "Waist", "RightElbow", "LeftElbow", "RightWrist", "LeftWrist", "RightKnee", "LeftKnee", "RightAnkle", "LeftAnkle" }) do
+					if motors[name] then
+						map["extra_" .. name] = motors[name]
+					end
+				end
+				return map, "R15"
+			end
+
+			-- delta: rotacao desejada nos eixos do personagem em pe (repouso)
+			local function supermanSetJoint(joint, delta)
+				if not joint then
+					return
+				end
+				local c0 = joint.C0.Rotation
+				joint.Transform = c0:Inverse() * delta.Rotation * c0
+			end
+
+			local function supermanReadInput()
+				local forward, strafe, vertical = 0, 0, 0
+				if UserInputService:GetFocusedTextBox() then
+					return 0, 0, 0
+				end
+				if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+					forward += 1
+				end
+				if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+					forward -= 1
+				end
+				if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+					strafe -= 1
+				end
+				if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+					strafe += 1
+				end
+				if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+					vertical += 1
+				end
+				if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then
+					vertical -= 1
+				end
+				if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
+					local ok, control = pcall(function()
+						if supermanControl then
+							return supermanControl
+						end
+						local module = require(localPlayer.PlayerScripts:WaitForChild("PlayerModule"):WaitForChild("ControlModule"))
+						supermanControl = module
+						return module
+					end)
+					if ok and control then
+						local moveVector = control:GetMoveVector()
+						strafe += moveVector.X
+						forward -= moveVector.Z
+						local humanoid = supermanCharacter and supermanCharacter:FindFirstChildOfClass("Humanoid")
+						if humanoid and humanoid.Jump then
+							vertical += 1
+						end
+					end
+				end
+				return forward, strafe, vertical
+			end
+
+			supermanStopAnim = function()
+				if supermanAnimTrack then
+					local track = supermanAnimTrack
+					supermanAnimTrack = nil
+					pcall(function() track:Stop(0.1) end)
+					pcall(function() track:Destroy() end)
+				end
+			end
+
+			local function supermanBindCharacter(character)
+				local joints, rig = supermanGatherJoints(character)
+				if not joints.rightArm and not joints.leftArm then
+					return false
+				end
+				local root = character:FindFirstChild("HumanoidRootPart")
+				if not root or not root:IsA("BasePart") then
+					return false
+				end
+				if supermanRoot and supermanRoot ~= root then
+					supermanDestroyMovers()
+				end
+				local rayParams = RaycastParams.new()
+				rayParams.FilterType = Enum.RaycastFilterType.Exclude
+				rayParams.FilterDescendantsInstances = { character }
+				supermanRayParams = rayParams
+				supermanJoints = joints
+				-- guarda os C0 originais para a pose replicada (remote "Look", mesma logica do Look Figures)
+				supermanLookClock = 0
+				supermanLookCycle = 0
+				supermanLookDesired = nil
+				local keepLookOrig = supermanLookOrig ~= nil
+					and supermanLookOrig.character == character
+					and supermanLookOrig.neckJoint ~= nil
+					and supermanLookOrig.neckJoint.Parent ~= nil
+				if not keepLookOrig then
+					supermanLookOrig = nil
+					do
+						local motors = {}
+						for _, d in ipairs(character:GetDescendants()) do
+							if d:IsA("Motor6D") then
+								motors[d.Name] = d
+							end
+						end
+						local neckJoint = joints.neck
+						local armJoint = joints.rightArm
+						local rootJoint = motors["RootJoint"]
+						if neckJoint and armJoint and rootJoint then
+							supermanLookOrig = {
+								character = character,
+								neck = neckJoint.C0,
+								shoulder = armJoint.C0,
+								root = rootJoint.C0,
+								neckJoint = neckJoint,
+								armJoint = armJoint,
+								rootJoint = rootJoint,
+							}
+						end
+						if not supermanLookRemote then
+							local ok, remote = pcall(function()
+								return ReplicatedStorage:WaitForChild("CharacterEvents", 2):FindFirstChild("Look")
+							end)
+							if ok and remote then
+								supermanLookRemote = remote
+							end
+						end
+					end
+				end
+				supermanRig = rig
+				supermanCharacter = character
+				supermanRoot = root
+				supermanCreateMovers(root)
+				return true
+			end
+
+			local function supermanApplyPose()
+				local character, humanoid, root = supermanGetCharacter()
+				if not character then
+					return
+				end
+				if character ~= supermanCharacter or root ~= supermanRoot then
+					if not supermanBindCharacter(character) then
+						return
+					end
+					root = supermanRoot
+					if not root then
+						return
+					end
+				end
+				if not supermanVelocityMover or supermanVelocityMover.Parent ~= root or not supermanGyroMover or supermanGyroMover.Parent ~= root then
+					supermanCreateMovers(root)
+				end
+				-- o Flight usa o mesmo corpo: desliga para os dois nao brigarem
+				if tbl8.Flight and toggles and toggles.FlyT then
+					pcall(function() toggles.FlyT:SetValue(false) end)
+				end
+				local now = os.clock()
+				local dt = math.clamp(now - supermanLastClock, 0, 0.1)
+				supermanLastClock = now
+				supermanPoseTime += dt
+
+				if humanoid.PlatformStand ~= true and not humanoid.Sit then
+					humanoid.PlatformStand = true
+				end
+				local forward, strafe, vertical = 0, 0, 0
+				if not supermanStopping then
+					forward, strafe, vertical = supermanReadInput()
+				end
+
+				local camera = currentCamera or workspace.CurrentCamera
+				local speed = 50 * (tbl9.FlightSpeed or 1)
+				local inputDir = Vector3.zero
+				if camera then
+					inputDir = camera.CFrame.RightVector * strafe + camera.CFrame.LookVector * forward + Vector3.new(0, vertical, 0)
+				end
+				if inputDir.Magnitude > 1 then
+					inputDir = inputDir.Unit
+				end
+
+				-- nao deixa o corpo raspar no chao: sobe ate uma altura minima
+				local hoverLift = 0
+				if not supermanStopping and supermanRayParams then
+					local hit = workspace:Raycast(root.Position, Vector3.new(0, -32, 0), supermanRayParams)
+					if hit and hit.Distance < SUPERMAN_HOVER_CLEARANCE then
+						hoverLift = math.clamp((SUPERMAN_HOVER_CLEARANCE - hit.Distance) * 6, 0, 30)
+					end
+					if now < supermanTakeoffUntil then
+						hoverLift = math.max(hoverLift, SUPERMAN_TAKEOFF_SPEED)
+					end
+					if vertical > 0 then
+						hoverLift = 0
+					elseif vertical < 0 then
+						hoverLift *= 0.35
+					end
+				end
+
+				local targetVel = inputDir * speed
+				if hoverLift > 0 then
+					targetVel += Vector3.new(0, hoverLift, 0)
+				end
+				if supermanStopping then
+					targetVel = Vector3.zero
+				end
+				supermanVel = supermanVel:Lerp(targetVel, math.clamp(dt * 9, 0, 1))
+				if supermanStopping and supermanVel.Magnitude < 2 then
+					supermanVel = Vector3.zero
+				end
+				supermanVelocityMover.Velocity = supermanVel
+
+				-- direcao do voo (horizontal) para onde o corpo aponta
+				local travel = inputDir
+				if travel.Magnitude < 0.05 then
+					travel = supermanVel
+				end
+				local flat = Vector3.new(travel.X, 0, travel.Z)
+				local wantHeading = nil
+				if flat.Magnitude > 0.05 then
+					wantHeading = flat.Unit
+				elseif camera then
+					local look = camera.CFrame.LookVector
+					wantHeading = Vector3.new(look.X, 0, look.Z)
+				end
+				if wantHeading and wantHeading.Magnitude > 0.05 then
+					wantHeading = wantHeading.Unit
+					local headingAlpha = math.clamp(dt * (4 + 6 * math.clamp(travel.Magnitude / speed, 0, 1)), 0, 1)
+					local newHeading = Vector3.new(
+						supermanHeading.X + (wantHeading.X - supermanHeading.X) * headingAlpha,
+						0,
+						supermanHeading.Z + (wantHeading.Z - supermanHeading.Z) * headingAlpha
+					)
+					if newHeading.Magnitude > 0.05 then
+						supermanHeading = newHeading.Unit
+					end
+				end
+
+				local targetYaw = math.atan2(-supermanHeading.X, -supermanHeading.Z)
+				local yawDelta = (targetYaw - supermanYaw + math.pi) % (2 * math.pi) - math.pi
+				supermanYaw += yawDelta * math.clamp(dt * 8, 0, 1)
+
+				-- verticalAmt: +1 subindo, -1 descendo
+				local verticalAmt = 0
+				if inputDir.Magnitude > 0.05 then
+					verticalAmt = math.clamp(inputDir.Y / inputDir.Magnitude, -1, 1)
+				end
+				local targetPitch = SUPERMAN_PITCH_LEVEL
+				if supermanStopping then
+					targetPitch = 0
+				elseif verticalAmt > 0.05 then
+					targetPitch = SUPERMAN_PITCH_LEVEL + math.rad(44) * verticalAmt
+				elseif verticalAmt < -0.05 then
+					targetPitch = SUPERMAN_PITCH_LEVEL + math.rad(26) * verticalAmt
+				end
+				local bob = 0
+				if not supermanStopping then
+					bob = math.sin(supermanPoseTime * 2.2) * math.rad(2.2) + math.sin(supermanPoseTime * 5.1) * math.rad(0.6)
+				end
+				supermanPitch += ((targetPitch + bob) - supermanPitch) * math.clamp(dt * 6, 0, 1)
+				local targetRoll = 0
+				if not supermanStopping then
+					targetRoll = math.rad(-24) * math.clamp(strafe, -1, 1)
+				end
+				supermanRoll += (targetRoll - supermanRoll) * math.clamp(dt * 6, 0, 1)
+
+				local bodyRot = CFrame.fromEulerAnglesYXZ(supermanPitch, supermanYaw, supermanRoll)
+				supermanGyroMover.CFrame = CFrame.new(root.Position) * bodyRot
+
+				-- pose animada nas juntas
+				local amp = 1
+				if supermanStopping then
+					amp = math.clamp(math.abs(supermanPitch) / math.rad(40), 0, 1)
+				end
+				local moveAmt = math.clamp(supermanVel.Magnitude / speed, 0, 1)
+				if supermanStopping then
+					moveAmt = 0
+				end
+				local joints = supermanJoints
+				if joints then
+					-- para outras animacoes de brigarem, mas mantem a de voo (replica para todos)
+					if not supermanStopping then
+						for _, playingTrack in ipairs(humanoid:GetPlayingAnimationTracks()) do
+							if playingTrack ~= supermanAnimTrack then
+								pcall(function() playingTrack:Stop(0) end)
+							end
+						end
+					end
+					-- pose replicada para todos usando o remote "Look" do jogo
+					local lookOrig = supermanLookOrig
+					if lookOrig then
+						local armRot = CFrame.Angles(0, 0, math.rad(-14)) * CFrame.Angles(math.rad(172), 0, 0)
+						local shoulderC0 = CFrame.new(lookOrig.shoulder.Position) * (armRot * lookOrig.shoulder.Rotation)
+						local headPitch = math.clamp(-supermanPitch + math.rad(6), math.rad(-20), math.rad(92))
+						local neckRot = CFrame.Angles(headPitch, 0, -supermanRoll * 0.7)
+						local neckC0 = CFrame.new(lookOrig.neck.Position) * (neckRot * lookOrig.neck.Rotation)
+						local rootC0 = lookOrig.root or lookOrig.rootJoint.C0
+						supermanLookDesired = {
+							armJoint = lookOrig.armJoint,
+							neckJoint = lookOrig.neckJoint,
+							shoulderC0 = shoulderC0,
+							neckC0 = neckC0,
+						}
+						pcall(function() lookOrig.armJoint.C0 = shoulderC0 end)
+						pcall(function() lookOrig.neckJoint.C0 = neckC0 end)
+						supermanLookClock += dt
+						if supermanLookClock >= 0.05 then
+							supermanLookClock = supermanLookClock % 0.05
+							supermanLookCycle = (supermanLookCycle % 20) + 1
+							local remote = supermanLookRemote
+							if remote then
+								pcall(function() remote:FireServer(neckC0, rootC0, shoulderC0, "high") end)
+								if supermanLookCycle % 5 == 0 then
+									pcall(function() remote:FireServer(neckC0, rootC0, shoulderC0, "medium") end)
+								end
+								if supermanLookCycle % 10 == 0 then
+									pcall(function() remote:FireServer(neckC0, rootC0, shoulderC0, "low") end)
+								end
+								if supermanLookCycle == 20 then
+									pcall(function() remote:FireServer(neckC0, rootC0, shoulderC0, "lowest") end)
+								end
+							end
+						end
+					end
+				end
+
+				if supermanStopping then
+					if (math.abs(supermanPitch) < math.rad(4) and supermanVel.Magnitude < 6) or now - supermanStopClock > 0.8 then
+						supermanFinish()
+					end
+				end
+			end
+
+			-- ===== Pouso: animacao "Mega Insane" =====
+			local function supermanPlayLanding()
+				local character = localPlayer.Character
+				if not character then
+					return
+				end
+				local humanoid = character:FindFirstChildOfClass("Humanoid")
+				if not humanoid or humanoid.Health <= 0 then
+					return
+				end
+				local animator = humanoid:FindFirstChildOfClass("Animator")
+				if not animator then
+					return
+				end
+				local animation = Instance.new("Animation")
+				animation.AnimationId = "rbxassetid://184574340"
+				local track = animator:LoadAnimation(animation)
+				track.Looped = false
+				track:Play()
+				track:AdjustSpeed(1)
+			end
+
+			-- ===== Anti-kick automatico durante o Superman (so Break PCLD) =====
+			local function supermanEnableAntiKick()
+				if supermanAntiKickSaved then
+					return
+				end
+				supermanAntiKickSaved = {}
+				for _, name in ipairs({ "AntiKick2" }) do
+					local toggle = toggles and toggles[name]
+					local wasOn = toggle and toggle.Value == true
+					supermanAntiKickSaved[name] = wasOn
+					if not wasOn then
+						if toggle and toggle.SetValue then
+							pcall(function() toggle:SetValue(true) end)
+						else
+							pcall(function() tbl12.SetRuntimeToggle(name, true) end)
+						end
+					end
+				end
+			end
+
+			local function supermanRestoreAntiKick()
+				if not supermanAntiKickSaved then
+					return
+				end
+				for name, wasOn in pairs(supermanAntiKickSaved) do
+					if not wasOn then
+						local toggle = toggles and toggles[name]
+						if toggle and toggle.SetValue then
+							pcall(function() toggle:SetValue(false) end)
+						else
+							pcall(function() tbl12.SetRuntimeToggle(name, false) end)
+						end
+					end
+				end
+				supermanAntiKickSaved = nil
+			end
+
+			local function supermanLookRestore()
+				local orig = supermanLookOrig
+				supermanLookDesired = nil
+				supermanLookClock = 0
+				supermanLookCycle = 0
+				supermanRestoreGeneration += 1
+				local generation = supermanRestoreGeneration
+				if supermanRestoreConn then
+					pcall(function() supermanRestoreConn:Disconnect() end)
+					supermanRestoreConn = nil
+				end
+				if not orig then
+					return
+				end
+				local remote = supermanLookRemote
+				local function applyLocal()
+					if orig.neckJoint and orig.neckJoint.Parent then
+						pcall(function() orig.neckJoint.C0 = orig.neck end)
+					end
+					if orig.armJoint and orig.armJoint.Parent then
+						pcall(function() orig.armJoint.C0 = orig.shoulder end)
+					end
+					if orig.rootJoint and orig.rootJoint.Parent then
+						pcall(function() orig.rootJoint.C0 = orig.root end)
+					end
+				end
+				local function fireOrig()
+					if remote and orig.root then
+						for _, mode in ipairs({ "high", "medium", "low", "lowest" }) do
+							pcall(function() remote:FireServer(orig.neck, orig.root, orig.shoulder, mode) end)
+						end
+					end
+				end
+				applyLocal()
+				fireOrig()
+				-- repete: chamadas atrasadas do remote e a replicacao do servidor
+				-- podem chegar depois e deixar o corpo na pose. Forca o normal de volta.
+				task.delay(0.25, function()
+					if supermanRestoreGeneration ~= generation then
+						return
+					end
+					applyLocal()
+					fireOrig()
+				end)
+				task.delay(0.6, function()
+					if supermanRestoreGeneration ~= generation then
+						return
+					end
+					applyLocal()
+					fireOrig()
+				end)
+				task.delay(1.1, function()
+					if supermanRestoreGeneration ~= generation then
+						return
+					end
+					applyLocal()
+					fireOrig()
+				end)
+				local guardEnd = os.clock() + 1.3
+				supermanRestoreConn = RunService.RenderStepped:Connect(function()
+					if supermanRestoreGeneration ~= generation or os.clock() >= guardEnd then
+						if supermanRestoreConn then
+							pcall(function() supermanRestoreConn:Disconnect() end)
+							supermanRestoreConn = nil
+						end
+						return
+					end
+					applyLocal()
+				end)
+				supermanLookOrig = nil
+			end
+
+			supermanFinish = function(skipLanding)
+				local character = supermanCharacter
+				local root = supermanRoot
+				local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+				local showToast = supermanStopToast
+				supermanRestoreAntiKick()
+				supermanActive = false
+				supermanStopping = false
+				supermanStopToast = false
+				supermanSkipLanding = false
+				supermanCharacter = nil
+				supermanRoot = nil
+				supermanVel = Vector3.zero
+				supermanPitch = 0
+				supermanRoll = 0
+				supermanDestroyMovers()
+				supermanStopAnim()
+				supermanLookRestore()
+				supermanResetJoints()
+				supermanDisconnect()
+				if humanoid and humanoid.Parent then
+					pcall(function()
+						humanoid.PlatformStand = false
+					end)
+				end
+				if root and root.Parent then
+					pcall(function()
+						root.AssemblyLinearVelocity = Vector3.zero
+						root.AssemblyAngularVelocity = Vector3.zero
+					end)
+				end
+				local doLanding = not (skipLanding == true) and not supermanSkipLanding
+				supermanSkipLanding = false
+				if doLanding then
+					pcall(supermanPlayLanding)
+				end
+				if showToast and fn18 then
+					fn18("Animacao do Superman encerrada", "Superman", nil)
+				end
+			end
+
+			tbl12.StopSuperman = function()
+				supermanFinish(true)
+			end
+
+			supermanStop = function(showToast, skipLanding)
+				if not supermanActive then
+					return
+				end
+				if supermanStopping then
+					return
+				end
+				supermanStopping = true
+				supermanStopToast = showToast == true
+				supermanSkipLanding = skipLanding == true
+				supermanStopClock = os.clock()
+				supermanStopAnim()
+			end
+
+			local function supermanStart()
+				if supermanActive and not supermanStopping then
+					if fn18 then
+						fn18("Animacao do Superman ja esta ativa", "Superman", nil)
+					end
+					return
+				end
+				if supermanActive and supermanStopping then
+					supermanStopping = false
+					supermanStopToast = false
+					if fn18 then
+						fn18("Animacao do Superman ativada", "Superman", nil)
+					end
+					return
+				end
+				local character = supermanGetCharacter()
+				if not character then
+					if fn18 then
+						fn18("Personagem nao encontrado", "Superman", nil)
+					end
+					return
+				end
+				supermanRestoreGeneration += 1
+				if supermanRestoreConn then
+					pcall(function() supermanRestoreConn:Disconnect() end)
+					supermanRestoreConn = nil
+				end
+				fn21()
+				if standCancel then
+					pcall(standCancel)
+				end
+				if not supermanBindCharacter(character) then
+					if fn18 then
+						fn18("Nao achei as juntas do personagem", "Superman", nil)
+					end
+					return
+				end
+				-- desliga o Flight para os dois nao brigarem pelo mesmo corpo
+				if tbl8.Flight and toggles and toggles.FlyT then
+					pcall(function() toggles.FlyT:SetValue(false) end)
+				end
+				supermanEnableAntiKick()
+				supermanActive = true
+				supermanStopping = false
+				supermanStopToast = false
+				supermanVel = Vector3.zero
+				supermanPitch = 0
+				supermanRoll = 0
+				supermanPoseTime = 0
+				supermanLegPhase = 0
+				supermanLegAmt = 0
+				local camera = currentCamera or workspace.CurrentCamera
+				if camera then
+					local look = camera.CFrame.LookVector
+					local flat = Vector3.new(look.X, 0, look.Z)
+					if flat.Magnitude > 0.05 then
+						supermanHeading = flat.Unit
+					end
+				end
+				supermanYaw = math.atan2(-supermanHeading.X, -supermanHeading.Z)
+				supermanLastClock = os.clock()
+				supermanTakeoffUntil = supermanLastClock + 0.4
+				local function supermanFrame()
+					if supermanActive then
+						pcall(supermanApplyPose)
+					end
+				end
+				-- PreSimulation roda depois do Animator: a pose nao e sobrescrita
+				supermanConnections[#supermanConnections + 1] = RunService.PreSimulation:Connect(supermanFrame)
+				-- RenderStepped: reaplica a pose local depois da replicacao do servidor,
+				-- senao o eco do remote (atrasado pelo ping) sobrescreve a pose no seu cliente
+				supermanConnections[#supermanConnections + 1] = RunService.RenderStepped:Connect(function()
+					local desired = supermanLookDesired
+					if desired and supermanActive then
+						if desired.armJoint and desired.armJoint.Parent then
+							pcall(function() desired.armJoint.C0 = desired.shoulderC0 end)
+						end
+						if desired.neckJoint and desired.neckJoint.Parent then
+							pcall(function() desired.neckJoint.C0 = desired.neckC0 end)
+						end
+					end
+				end)
+				supermanConnections[#supermanConnections + 1] = localPlayer.CharacterAdded:Connect(function(newCharacter)
+					task.wait(1)
+					if not supermanActive then
+						return
+					end
+					if newCharacter and newCharacter.Parent then
+						supermanBindCharacter(newCharacter)
+					end
+				end)
+				if fn18 then
+					fn18("Animacao do Superman ativada (" .. supermanRig .. ")", "Superman", nil)
+				end
+			end
+
+			local FunsSuperman = tbl15.Funs:AddRightGroupbox("Superman", "rocket")
+			addNewBadge(FunsSuperman)
+			FunsSuperman:AddLabel("Voo Superman (WASD voa, Espaco sobe, Ctrl desce)", true)
+
+			FunsSuperman:AddButton({
+				Text = "Comecar Animacao",
+				Func = function()
+					supermanStart()
+				end,
+			})
+
+			FunsSuperman:AddButton({
+				Text = "Terminar Animacao",
+				Func = function()
+					if not supermanActive then
+						return
+					end
+					supermanStop(true)
+				end,
+			})
+
+			-- ===== Soco com fling (botao mobile + tecla) =====
+			local PUNCH_RANGE = 8
+			local PUNCH_ANIMATION = "rbxassetid://204062532"
+			local punchCooldown = 0.55
+			local punchLastClock = 0
+			local punchTrack = nil
+
+			local function punchPlayAnimation(humanoid)
+				local animator = humanoid:FindFirstChildOfClass("Animator")
+				if not animator then
+					return
+				end
+				if punchTrack then
+					pcall(function() punchTrack:Stop(0) end)
+					pcall(function() punchTrack:Destroy() end)
+					punchTrack = nil
+				end
+				local animation = Instance.new("Animation")
+				animation.AnimationId = PUNCH_ANIMATION
+				local track = animator:LoadAnimation(animation)
+				track.Looped = false
+				track:Play()
+				track:AdjustSpeed(1.35)
+				punchTrack = track
+				task.delay(1, function()
+					if punchTrack == track then
+						punchTrack = nil
+						pcall(function() track:Destroy() end)
+					end
+				end)
+			end
+
+			local function punchFlingTarget(target, lookDir, origin)
+				local tChar, tRoot, tHumanoid = target.character, target.root, target.humanoid
+				if not (tChar and tChar.Parent and tRoot and tRoot.Parent and tHumanoid and tHumanoid.Parent and tHumanoid.Health > 0) then
+					return
+				end
+				local delta = tRoot.Position - origin
+				local flatDelta = Vector3.new(delta.X, 0, delta.Z)
+				local direction = flatDelta
+				if direction.Magnitude < 0.1 then
+					direction = lookDir
+				else
+					direction = direction.Unit
+				end
+				local setOwner = tbl11 and tbl11.SetNetworkOwner
+				local ragdollRemote = tbl11 and tbl11.RagdollRemote
+				task.spawn(function()
+					if ragdollRemote and ragdollRemote:IsA("RemoteEvent") then
+						pcall(function() ragdollRemote:FireServer(tRoot, 0.6) end)
+					end
+					-- pega o controle do corpo do alvo pelo mesmo remote do grab
+					if setOwner and setOwner:IsA("RemoteEvent") then
+						local started = os.clock()
+						while tRoot.Parent and os.clock() - started < 0.3 do
+							local owned = false
+							pcall(function() owned = tRoot:GetNetworkOwner() == localPlayer end)
+							if owned then
+								break
+							end
+							pcall(function() setOwner:FireServer(tRoot, CFrame.new(tRoot.Position)) end)
+							RunService.Heartbeat:Wait()
+						end
+					end
+					if not tRoot.Parent or not tHumanoid.Parent or tHumanoid.Health <= 0 then
+						return
+					end
+					local launch = direction * 260 + Vector3.new(0, 115, 0)
+					pcall(function() tHumanoid.PlatformStand = true end)
+					local bodyVelocity = Instance.new("BodyVelocity")
+					bodyVelocity.Name = "RscPunchFling"
+					bodyVelocity.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+					bodyVelocity.P = 12500
+					bodyVelocity.Velocity = launch
+					bodyVelocity.Parent = tRoot
+					local bodyAngular = Instance.new("BodyAngularVelocity")
+					bodyAngular.Name = "RscPunchSpin"
+					bodyAngular.MaxTorque = Vector3.new(math.huge, math.huge, math.huge)
+					bodyAngular.AngularVelocity = Vector3.new(math.random(-14, 14), math.random(-14, 14), math.random(-14, 14))
+					bodyAngular.Parent = tRoot
+					pcall(function()
+						tRoot.AssemblyLinearVelocity = launch
+						tRoot.AssemblyAngularVelocity = bodyAngular.AngularVelocity
+					end)
+					task.delay(0.55, function()
+						pcall(function() bodyVelocity:Destroy() end)
+						pcall(function() bodyAngular:Destroy() end)
+						if tRoot.Parent and tHumanoid.Parent and tHumanoid.Health > 0 then
+							pcall(function() tHumanoid.PlatformStand = false end)
+						end
+						if tbl11 and tbl11.DestroyGrabLine and tbl11.DestroyGrabLine:IsA("RemoteEvent") then
+							pcall(function() tbl11.DestroyGrabLine:FireServer(tRoot) end)
+						end
+					end)
+				end)
+			end
+
+			local function punch()
+				if supermanActive or standActive then
+					return
+				end
+				local now = os.clock()
+				if now - punchLastClock < punchCooldown then
+					return
+				end
+				local character, humanoid, root = supermanGetCharacter()
+				if not character or not humanoid or not root then
+					return
+				end
+				punchLastClock = now
+				pcall(punchPlayAnimation, humanoid)
+				local origin = root.Position
+				local look = root.CFrame.LookVector
+				local flatLook = Vector3.new(look.X, 0, look.Z)
+				if flatLook.Magnitude > 0.05 then
+					flatLook = flatLook.Unit
+				else
+					flatLook = Vector3.new(0, 0, -1)
+				end
+				local targets = {}
+				for _, player in ipairs(Players:GetPlayers()) do
+					if player ~= localPlayer then
+						local tChar, tRoot, tHumanoid = tbl12.Char(player)
+						if tChar and tRoot and tHumanoid and tHumanoid.Health > 0 and tRoot:IsA("BasePart") then
+							local delta = tRoot.Position - origin
+							local flatDelta = Vector3.new(delta.X, 0, delta.Z)
+							local distance = flatDelta.Magnitude
+							if distance <= PUNCH_RANGE and math.abs(delta.Y) <= 7 then
+								local inFront = distance < 1.5
+								if not inFront and distance > 0.05 then
+									inFront = flatLook:Dot(flatDelta.Unit) >= math.cos(math.rad(70))
+								end
+								if inFront then
+									targets[#targets + 1] = { character = tChar, root = tRoot, humanoid = tHumanoid }
+								end
+							end
+						end
+					end
+				end
+				if #targets == 0 then
+					return
+				end
+				task.delay(0.12, function()
+					if not character.Parent or not root.Parent then
+						return
+					end
+					for _, target in ipairs(targets) do
+						if target.root.Parent and target.humanoid.Parent and target.humanoid.Health > 0 then
+							if (target.root.Position - root.Position).Magnitude <= PUNCH_RANGE + 2 then
+								punchFlingTarget(target, flatLook, origin)
+							end
+						end
+					end
+				end)
+			end
+
+			local FunsPunch = tbl15.Funs:AddLeftGroupbox("Soco", "hand")
+			addNewBadge(FunsPunch)
+			FunsPunch:AddLabel("Soco com fling: acerta quem estiver perto (range de 8 studs).", true)
+			FunsPunch:AddButton({
+				Text = "Dar soco",
+				Func = function()
+					punch()
+				end,
+			}):AddKeyPicker("PunchKey", { Text = "Soco", Default = "F", Mode = "Press", NoUI = false })
 		end
 	end
 
@@ -37979,7 +38866,7 @@ Escape Timer: %*]]
 
 		v21:AddButton({
 			Text = "TP To Void Platform",
-			Tooltip = "Teleports you to a platform where victim cant spawn anti-kick shurikens, though it affects you as well [ONLY WORKS WHEN YOU HAVE RESONANCE ANTI-KICK ON AND ONLY WORKS GOOD ON CHEATERS]",
+			Tooltip = "Teleports you to a platform where victim cant spawn anti-kick shurikens, though it affects you as well [ONLY WORKS WHEN YOU HAVE NEXXYRE LITE ANTI-KICK ON AND ONLY WORKS GOOD ON CHEATERS]",
 			Func = function()
 				local v22
 				v22, v22 = tbl12.Char()
@@ -39246,11 +40133,11 @@ Escape Timer: %*]]
 				end
 
 				local v24 = lib:Notify({
-					Title = "Resonance",
+					Title = "Nexxyre Lite",
 					Description = "Destroyed 0/" .. #tbl16 .. " toys",
 					Persist = true,
 					SoundId = n34,
-					BigIcon = "rbxassetid://79685990879972",
+					BigIcon = "rbxassetid://110359575866013",
 					Volume = n35,
 					IconColor = Color3.new(1, 1, 1),
 				})
@@ -40486,14 +41373,14 @@ Escape Timer: %*]]
 		v22:SetupDependencies({ { toggles.ParticlesT, true } })
 
 		v22:AddDropdown("ParticlesDropdown", {
-			Values = { "Circles", "Snowflakes", "Resonance", "Custom" },
+			Values = { "Circles", "Snowflakes", "Nexxyre Lite", "Custom" },
 			Multi = false,
 			Default = "Circles",
 			Searchable = true,
 			Text = "Texture",
 			Callback = function(arg)
-				if arg == "Resonance" then
-					fn27("Texture", "rbxassetid://79685990879972")
+				if arg == "Nexxyre Lite" then
+					fn27("Texture", "rbxassetid://110359575866013")
 				elseif arg == "Snowflakes" then
 					fn27("Texture", "rbxassetid://14443362047")
 				elseif arg == "Circles" then
@@ -43567,17 +44454,17 @@ Escape Timer: %*]]
 		local Notifications = tbl15.Settings:AddRightGroupbox("Notifications", "bell-ring")
 
 		local tbl16 = {
-			Default = 97643101798871,
+			Default = 133336949793666,
 			Pop = 124815381429574,
 			["Bubble Pop"] = 106994752352532,
 			Steam = 18317665126,
-			Loaded = 71450094482101,
+			Loaded = 124020581613675,
 		}
 
 		Notifications:AddToggle("NotificationMaster", {
 			Text = "Master Switch",
 			Default = true,
-			Tooltip = "Enables or disables every Resonance notification",
+			Tooltip = "Enables or disables every Nexxyre Lite notification",
 			Callback = function(enabled)
 				tbl7.NotificationSettings.Enabled = enabled
 			end,
@@ -43614,18 +44501,18 @@ Escape Timer: %*]]
 		Notifications:AddInput("CustomNotificationSound", {
 			Text = "Sound ID/MP3 Link",
 			Placeholder = "Roblox sound ID or direct .mp3 link",
-			Default = "97643101798871",
+			Default = "133336949793666",
 			ClearTextOnFocus = false,
 			Callback = function(arg)
 				tbl9.CustomNotificationSound = tostring(arg or "")
 
 				tbl12.ResolveAssetInput(tbl9.CustomNotificationSound, "NotificationSound", "sound", function(arg2, arg3)
-					n34 = arg2 or 97643101798871
+					n34 = arg2 or 133336949793666
 
 					if arg3 then
 						fn18("Successfully loaded notification MP3!")
 					end
-				end, 97643101798871, true)
+				end, 133336949793666, true)
 			end,
 		})
 
@@ -43918,7 +44805,7 @@ Rejoined: %rejoinedPlayer%, %listCount%]],
 	lib2:SetDefaultTheme({
 		BackgroundColor = Color3.fromRGB(15, 15, 15),
 		MainColor = Color3.fromRGB(25, 25, 25),
-		AccentColor = Color3.fromRGB(255, 255, 0),
+		AccentColor = Color3.fromRGB(255, 36, 0),
 		OutlineColor = Color3.fromRGB(70, 70, 70),
 		FontColor = Color3.fromRGB(255, 255, 255),
 		FontFace = "Code",
@@ -44083,6 +44970,7 @@ Rejoined: %rejoinedPlayer%, %listCount%]],
 		pcall(tbl12.WakeRuntimeGates)
 		pcall(tbl12.DisconnectRuntimeConnections)
 		pcall(tbl12.StopControlCharacter)
+		pcall(tbl12.StopSuperman)
 		pcall(tbl12.StopFly)
 		pcall(tbl10.CancelAll)
 		pcall(tbl13.ClearModels, true)
@@ -44235,11 +45123,11 @@ Rejoined: %rejoinedPlayer%, %listCount%]],
 		end)
 	end
 
-	fn18("Script loaded in " .. math.round((tick() - getgenv().LoadTime) * 100) / 100 .. " seconds", "Resonance", 71450094482101)
+	fn18("Script loaded in " .. math.round((tick() - getgenv().LoadTime) * 100) / 100 .. " seconds", "Nexxyre Lite", 124020581613675)
 	getgenv().LoadTime = nil
 
 	return {
-		copyright = "Copyright (c) 2026 Project Resonance. All rights reserved.",
+		copyright = "Copyright (c) 2026 Project Nexxyre Lite. All rights reserved.",
 	}
 end
 ]====]
@@ -44247,7 +45135,7 @@ sources.Bootstrap = [====[
 local sources = ...
 local env = getgenv and getgenv() or _G
 if env.ResonanceRunning or env.ResonanceStarting then
-    warn("Resonance is already running or starting")
+    warn("Nexxyre Lite is already running or starting")
 end
 assert(type(loadstring) == "function", "This executor does not support loadstring")
 assert(type(getgenv) == "function", "This executor does not support getgenv")
@@ -44276,7 +45164,7 @@ local ok, result = xpcall(function()
         local played, message = requireModule("Intro").Play()
         assert(played, message)
     end)
-    if not introOk then warn("Resonance intro: " .. tostring(introError)) end
+    if not introOk then warn("Nexxyre Lite intro: " .. tostring(introError)) end
     if type(writefile) == "function" and type(readfile) == "function" then
         local success = pcall(function()
             local lines = {"local sources = {}"}
@@ -44300,13 +45188,13 @@ env.ResonanceStarting = false
 if not ok then
     if cleanup then pcall(cleanup) end
     env.ResonanceRunning = false
-    warn("Resonance initialization failed: " .. tostring(result))
+    warn("Nexxyre Lite initialization failed: " .. tostring(result))
     return nil, result
 end
 return result
 ]====]
 sources.Notices = [====[
-Copyright (c) 2026 Project Resonance. All rights reserved.
+Copyright (c) 2026 Project Nexxyre Lite. All rights reserved.
 
 MIT License
 
